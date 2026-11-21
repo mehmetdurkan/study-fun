@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>More Math: Fraction Snacks</title>
+<title>More Math: Decimal Snow Day</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
 <style>
@@ -50,16 +50,16 @@ button.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
 <body>
 <div class="wrap">
   <a class="back" href="../">← Mina's activities</a>
-  <header><h1>🧮 More Math: Fraction Snacks</h1><span class="stars" id="stars">⭐ 0</span></header>
-  <span class="week">This week: Adding and subtracting fractions with the same denominator</span>
-  <p class="intro">5 quick fraction puzzles. When the bottom numbers match, the slices are the same size, so you only add or take away the top numbers!</p>
+  <header><h1>🧮 More Math: Decimal Snow Day</h1><span class="stars" id="stars">⭐ 0</span></header>
+  <span class="week">This week: Fractions and decimals: tenths and hundredths</span>
+  <p class="intro">5 quick decimal puzzles. Tenths go in the first spot after the dot, hundredths in the second spot!</p>
   <div class="dots" id="dots"></div>
   <div class="card" id="card"></div>
 </div>
 <script src="../../assets/log.js"></script>
 <script src="../../assets/more.js"></script>
 <script>
-const BANK=[{"q": "2/6 + 3/6 = ?", "o": ["5/6", "5/12", "6/6"], "a": 0, "why": "Yes! Same size slices (sixths), so 2 + 3 = 5 of them: 5/6."}, {"q": "7/8 − 3/8 = ?", "o": ["10/8", "4/8", "4/0"], "a": 1, "why": "Right! 7 eighths take away 3 eighths leaves 4/8. That is the same as one half."}, {"q": "Mina runs 3/10 of a mile, then 4/10 more. How far in all?", "o": ["7/20 of a mile", "1/10 of a mile", "7/10 of a mile"], "a": 2, "why": "Great! Tenths plus tenths: 3 + 4 = 7, so 7/10 of a mile."}, {"q": "A pizza has 8 slices (8/8). You eat 3/8. How much is left?", "o": ["5/8", "3/8", "11/8"], "a": 0, "why": "Yes! 8/8 − 3/8 = 5/8 left."}, {"q": "2/5 + 2/5 + 1/5 = ?", "o": ["5/15", "5/5, one whole!", "4/5"], "a": 1, "why": "Super! 2 + 2 + 1 = 5 fifths, and 5/5 is one whole."}, {"q": "4/9 + ?/9 = 7/9. What is the missing number?", "o": ["11", "3", "2"], "a": 1, "why": "Yes! 4 + 3 = 7, so the missing part is 3/9."}, {"q": "A water bottle is 9/10 full. You drink 6/10. How much is left?", "o": ["3/10", "15/10", "3/0"], "a": 0, "why": "Right! 9 − 6 = 3, so 3/10 is left."}, {"q": "Why is 1/4 + 2/4 NOT 3/8?", "o": ["Because quarters are bigger than eighths", "Because you add the bottoms too", "Because 3/8 is too big"], "a": 0, "why": "Exactly! The slices stay quarters. You only count how many: 3/4."}];
+const BANK=[{"q": "6/10 written as a decimal is…", "o": ["0.6", "6.10", "0.06"], "a": 0, "why": "Yes! Six tenths is 0.6."}, {"q": "How do you write 45/100 as a decimal?", "o": ["4.5", "0.45", "45.100"], "a": 1, "why": "Right! 45 hundredths is 0.45."}, {"q": "Which fraction is the same as 0.09?", "o": ["9/10", "90/100", "9/100"], "a": 2, "why": "Yes! The 9 is in the hundredths spot, so 0.09 = 9/100."}, {"q": "A dime is 1/10 of a dollar. What decimal part of a dollar are 6 dimes?", "o": ["$0.06", "$0.60", "$6.00"], "a": 1, "why": "Great! 6 dimes are 6 tenths of a dollar, which is 60 cents: $0.60."}, {"q": "Are 0.5 and 50/100 the same amount?", "o": ["Yes, they are equal", "No, 50/100 is bigger", "No, 0.5 is bigger"], "a": 0, "why": "Yes! 5 tenths = 50 hundredths, so they are equal."}, {"q": "A number line from 0 to 1 has 10 equal jumps. A dot is on the 8th mark. What decimal is it?", "o": ["0.08", "0.8", "8.0"], "a": 1, "why": "Right! 8 jumps of one tenth each is 0.8."}, {"q": "A hundred-square grid has 27 squares colored in. What decimal is colored?", "o": ["2.7", "0.027", "0.27"], "a": 2, "why": "Yes! 27 out of 100 is 27/100 = 0.27."}, {"q": "Which one is NOT the same as 2/10?", "o": ["0.2", "20/100", "0.02"], "a": 2, "why": "Good eye! 0.02 is only 2 hundredths. 2/10 = 0.2 = 20/100."}];
 const TITLE=document.querySelector('h1').textContent.replace(/^\S+\s/,'');
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 // 5 random questions; options shuffled, answer index remapped.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>More Reading & Writing: Prove It!</title>
+<title>More Reading: Real Life Stories</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
 <style>
@@ -50,16 +50,16 @@ button.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
 <body>
 <div class="wrap">
   <a class="back" href="../">← Mina's activities</a>
-  <header><h1>📖 More Reading & Writing: Prove It!</h1><span class="stars" id="stars">⭐ 0</span></header>
-  <span class="week">This week: Argument writing: claims, reasons and evidence</span>
-  <p class="intro">5 quick writing puzzles. A strong argument has a claim, reasons, and evidence that really supports it.</p>
+  <header><h1>📖 More Reading: Real Life Stories</h1><span class="stars" id="stars">⭐ 0</span></header>
+  <span class="week">This week: Biographies: true stories about real people</span>
+  <p class="intro">5 quick reading puzzles about biographies, true stories of real people’s lives.</p>
   <div class="dots" id="dots"></div>
   <div class="card" id="card"></div>
 </div>
 <script src="../../assets/log.js"></script>
 <script src="../../assets/more.js"></script>
 <script>
-const BANK=[{"q": "Which one is a CLAIM (an opinion you can argue)?", "o": ["Dogs have four legs", "Dogs make better pets than cats", "My dog is brown"], "a": 1, "why": "Yes! People can agree or disagree, so it is a claim."}, {"q": "Claim: “Recess should be longer.” Which is the best evidence?", "o": ["I really like recess", "Studies show kids focus better after playing", "Recess is at 11:00"], "a": 1, "why": "Great! It is a fact that supports the claim."}, {"q": "A counterclaim is…", "o": ["What someone on the other side might say", "Your favorite reason", "The title of your essay"], "a": 0, "why": "Right! Strong writers answer the other side, too."}, {"q": "Claim: “Our class should start a garden.” Which is the strongest reason?", "o": ["We could learn how plants grow", "Gardens exist", "I want one"], "a": 0, "why": "Yes! It explains why the garden helps the class."}, {"q": "Which word adds ANOTHER reason?", "o": ["But", "Also", "Never"], "a": 1, "why": "Right! “Also” adds a reason. “But” switches sides."}, {"q": "A good conclusion should…", "o": ["Start a brand-new topic", "Restate the claim", "List every word you know"], "a": 1, "why": "Yes! Remind the reader what you proved."}, {"q": "Good evidence must be…", "o": ["True and connected to the claim", "Long", "Funny"], "a": 0, "why": "Exactly! True facts that match your claim."}, {"q": "Which sentence gives EVIDENCE with a signal phrase?", "o": ["For example, our class read 20 books last month.", "I think reading is fun.", "Reading is the best."], "a": 0, "why": "Yes! “For example” tells the reader proof is coming, and 20 books is a fact you can check."}];
+const BANK=[{"q": "A biography is…", "o": ["A true story of a person’s life, written by someone else", "A made-up story with talking animals", "A list of steps for a recipe"], "a": 0, "why": "Yes! A biography tells the true story of a real person."}, {"q": "An autobiography is written by…", "o": ["A reporter", "The person it is about", "A friend of the person"], "a": 1, "why": "Right! “Auto” means self, so people write their own autobiography."}, {"q": "Biographies usually tell events in what order?", "o": ["Alphabetical order", "Random order", "Time order, from early life to later life"], "a": 2, "why": "Yes! Most biographies go in time order: childhood, growing up, big moments."}, {"q": "Which sentence would you find in a biography?", "o": ["She was born in 1917 in a small Texas town.", "Once upon a time, a dragon flew over the castle.", "Mix two cups of flour."], "a": 0, "why": "Great! It gives a real fact about a real person’s life."}, {"q": "Which text feature shows WHEN important things happened in a person’s life?", "o": ["A recipe card", "A timeline", "A rhyme"], "a": 1, "why": "Yes! A timeline puts dates and events in order."}, {"q": "A biography says “he” and “she” about the person. Why?", "o": ["Someone else is telling the story", "The person wrote it", "It is a poem"], "a": 0, "why": "Right! The author writes about the person, so it uses he or she."}, {"q": "Which is a primary source about a person?", "o": ["A cartoon about them drawn today", "A letter the person wrote", "A guess from a classmate"], "a": 1, "why": "Yes! A letter written by the person comes straight from them."}, {"q": "Why do authors write biographies?", "o": ["To give directions for a game", "To trick readers", "To tell about a real person’s life and why it matters"], "a": 2, "why": "Exactly! Biographies teach us about real people and what they did."}];
 const TITLE=document.querySelector('h1').textContent.replace(/^\S+\s/,'');
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 // 5 random questions; options shuffled, answer index remapped.

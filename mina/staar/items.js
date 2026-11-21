@@ -60,5 +60,48 @@ window.STAAR_ITEMS = [
 {id:'m1127', date:'2026-11-27', subject:'math', teks:'4.2G', level:'challenge', type:'multi',
  q:'Which TWO numbers have the same value as 7/10? Select TWO correct answers.',
  o:['0.7','0.07','70/100','7.10'], a:[0,2],
- why:'7/10 means seven tenths, which is written 0.7. Seven tenths is the same as seventy hundredths, 70/100. 0.07 is only seven hundredths.'}
+ why:'7/10 means seven tenths, which is written 0.7. Seven tenths is the same as seventy hundredths, 70/100. 0.07 is only seven hundredths.'},
+
+{id:'r1128', date:'2026-11-28', subject:'reading', teks:'4.9D', level:'easy', type:'mc',
+ title:'Bessie Coleman',
+ passage:'Bessie Coleman was born in Texas in 1892. As a girl, she picked cotton and walked a long way to a one-room school. She dreamed of flying airplanes, but no flight school in America would teach her. Bessie did not give up. She learned French, sailed to France, and earned her pilot’s license in 1921. She became the first African American woman to earn a pilot’s license.',
+ q:'What is the central idea of the paragraph?',
+ o:['Bessie Coleman worked hard to reach her dream of flying.','Bessie Coleman picked cotton in Texas.','France has many flight schools.','Airplanes were new in 1921.'], a:0,
+ why:'Most details show Bessie facing a problem and not giving up until she could fly. The other choices are small details, not the main idea.'},
+
+{id:'m1129', date:'2026-11-29', subject:'math', teks:'4.2H', level:'challenge', type:'mc',
+ q:'A number line goes from 0.30 to 0.40. It is divided into 10 equal parts. Point P is on the 4th mark after 0.30. What decimal is at point P?',
+ o:['0.34','0.38','3.4','0.43'], a:0,
+ why:'From 0.30 to 0.40 is 10 hundredths, so each mark is 1 hundredth. Four marks after 0.30 is 0.34.'},
+
+{id:'r1130', date:'2026-11-30', subject:'reading', teks:'4.11D', level:'easy', type:'mc',
+ q:'Which sentence uses capital letters correctly?',
+ o:['In 1836, texans signed the texas declaration of independence.','In 1836, Texans signed the Texas declaration of independence.','In 1836, Texans signed the Texas Declaration of Independence.','in 1836, Texans Signed the Texas Declaration of Independence.'], a:2,
+ why:'The name of a historic document gets capital letters on its important words: Texas Declaration of Independence. Texans is a proper noun, and the first word of a sentence is capitalized. Signed is not a name.'},
+
+{id:'m1201', date:'2026-12-01', subject:'math', teks:'4.2F', level:'challenge', type:'multi',
+ q:'Which TWO decimals are greater than 0.6? Select TWO correct answers.',
+ o:['0.59','0.62','0.06','0.7','0.506'], a:[1,3],
+ why:'Think in hundredths: 0.6 = 0.60. 0.62 and 0.70 are more than 0.60. 0.59, 0.06 and 0.506 are all less.'},
+
+{id:'r1202', date:'2026-12-02', subject:'reading', teks:'4.9D', level:'challenge', type:'ab',
+ title:'Ice Cream in a Bag', numbered:true,
+ passage:'Making ice cream in a bag is easy and fun.\nFirst, pour one cup of milk, a spoon of sugar and a little vanilla into a small zip bag.\nNext, fill a big bag with ice and six spoons of salt.\nThen put the small bag inside the big bag and seal both bags tightly.\nFinally, shake the bags for five minutes. Your ice cream is ready!',
+ parts:[
+  {q:'How is the passage organized?',
+   o:['Compare and contrast','Steps in order','Problem and solution','Cause and effect'], a:1},
+  {q:'Which words from the passage best support the answer to Part A?',
+   o:['easy and fun','milk, sugar and vanilla','First, Next, Then, Finally','ice and six spoons of salt'], a:2}
+ ],
+ why:'The passage tells how to do something one step at a time. Signal words like First, Next, Then and Finally show the steps in order.'},
+
+{id:'m1203', date:'2026-12-03', subject:'math', teks:'4.4C', level:'challenge', type:'entry',
+ q:'A ski lift carries 24 people on each trip. It makes 15 trips in the morning. How many people does the lift carry in the morning? Type your answer.',
+ a:'360',
+ why:'24 × 15: 24 × 10 = 240 and 24 × 5 = 120. 240 + 120 = 360 people.'},
+
+{id:'r1204', date:'2026-12-04', subject:'reading', teks:'4.9D', level:'easy', type:'multi',
+ q:'A student is reading a book about the life of Sam Houston. Which TWO parts of the book would help the student quickly find the year of the Battle of San Jacinto? Select TWO correct answers.',
+ o:['A timeline of his life','The index','The cover picture','A poem about Texas','The author’s thank-you note'], a:[0,1],
+ why:'A timeline lists dates and events in order. The index tells which page talks about San Jacinto. The other parts do not help find a date quickly.'}
 ];
