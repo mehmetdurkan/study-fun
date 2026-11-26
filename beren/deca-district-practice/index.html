@@ -72,9 +72,9 @@ svg .sm{fill:var(--muted);font-size:10.5px}
 <div class="wrap">
   <p style="margin:0"><a class="back" href="../">← Beren's activities</a></p>
   <header class="hero">
-    <div class="tag">DECA District Exam · 10 minutes</div>
+    <div class="tag">DECA District Exam · 12 minutes</div>
     <h1>Business Admin Core warm-up</h1>
-    <p>15 questions in the style of the DECA exam, across the big areas. Tap an answer to see why. Monday you've got this. 💼</p>
+    <p>15 questions in the style of the DECA exam, plus 4 bonus ones on your team project. Tap an answer to see why. Monday you've got this. 💼</p>
   </header>
 
   <section class="card">
@@ -133,6 +133,20 @@ svg .sm{fill:var(--muted);font-size:10.5px}
     <a class="send" id="sendScore" href="#">📲 Send Dad my score</a>
   </section>
 
+  <section id="bonus" class="card" style="display:flex;flex-direction:column;gap:20px">
+    <div><h2>Bonus: your team project</h2><p class="hint" style="margin:0">Project events are judged on these five phases. 4 quick ones using a toy drive as the example.</p></div>
+    <svg viewBox="0 0 340 78" role="img" aria-label="Five project phases in order: Initiating, Planning, Execution, Monitoring and controlling, Closing">
+      <g font-size="11">
+        <rect x="2" y="14" width="62" height="48" rx="10" fill="var(--accent)" opacity=".14"/><text x="33" y="35" text-anchor="middle" class="lbl" style="font-size:11px">1 Start</text><text x="33" y="51" text-anchor="middle" class="sm">Initiating</text>
+        <rect x="70" y="14" width="62" height="48" rx="10" fill="var(--accent)" opacity=".2"/><text x="101" y="35" text-anchor="middle" class="lbl" style="font-size:11px">2 Plan</text><text x="101" y="51" text-anchor="middle" class="sm">Planning</text>
+        <rect x="138" y="14" width="62" height="48" rx="10" fill="var(--accent)" opacity=".26"/><text x="169" y="35" text-anchor="middle" class="lbl" style="font-size:11px">3 Do</text><text x="169" y="51" text-anchor="middle" class="sm">Execution</text>
+        <rect x="206" y="14" width="62" height="48" rx="10" fill="var(--accent2)" opacity=".22"/><text x="237" y="35" text-anchor="middle" class="lbl" style="font-size:11px">4 Check</text><text x="237" y="51" text-anchor="middle" class="sm">Monitor</text>
+        <rect x="274" y="14" width="62" height="48" rx="10" fill="var(--accent2)" opacity=".32"/><text x="305" y="35" text-anchor="middle" class="lbl" style="font-size:11px">5 Wrap</text><text x="305" y="51" text-anchor="middle" class="sm">Closing</text>
+      </g>
+    </svg>
+    <div id="bonusScore" class="why" hidden></div>
+  </section>
+
   <p class="foot">Practice questions written in the DECA style, not official exam questions. Test tip: read all four choices before you pick. "Best answer" questions often have two that sound right.</p>
 </div>
 
@@ -184,30 +198,44 @@ const QS = [
 // "Send Dad my score": opens Messages with the score typed in. No recipient, no tracking.
 function smsHref(text){const t=encodeURIComponent(text);const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);return ios?`sms:&body=${t}`:`sms:?&body=${t}`}
 function setSend(score,total){document.getElementById("sendScore").href=smsHref(`Beren here. Got ${score}/${total} on the DECA practice ${score===total?"💯":"💼"}`)}
-const answers = new Array(QS.length).fill(null);
-const quiz = document.getElementById("quiz");
-QS.forEach((item,i)=>{
-  const box=document.createElement("div"); box.className="q";
-  box.innerHTML=`<div class="num"></div><p style="margin:0;font-weight:700"></p><div class="opts"></div><div class="why" hidden></div>`;
-  box.querySelector(".num").textContent=`Question ${i+1} of ${QS.length} · ${item.t}`;
-  box.querySelector("p").textContent=item.q;
-  const opts=box.querySelector(".opts"), why=box.querySelector(".why");
-  item.o.forEach((txt,j)=>{
-    const b=document.createElement("button"); b.className="opt"; b.id=`q${i}o${j}`; b.textContent=txt;
-    b.onclick=()=>{
-      if(answers[i]!==null) return;
-      answers[i]=j;
-      [...opts.children].forEach((c,k)=>{c.disabled=true; if(k===item.a) c.classList.add("right"); else if(k===j) c.classList.add("wrong");});
-      why.textContent=(j===item.a?"Yes! ":"Not quite. ")+item.w; why.hidden=false;
-      if(answers.every(x=>x!==null)) finish();
-    };
-    opts.appendChild(b);
+const BONUS = [
+  {t:"Initiating", q:"Your team decides to run a toy drive and writes down why it matters and what it will (and won't) include. Which phase is this?", o:["Initiating","Planning","Execution","Closing"], a:0, w:"Initiating is where you define the project, its purpose and its scope."},
+  {t:"Planning", q:"Making a timeline, deciding who does what and setting a budget for the drive happens in which phase?", o:["Initiating","Execution","Planning","Monitoring and controlling"], a:2, w:"Planning turns the idea into a schedule, roles, budget and goals."},
+  {t:"Monitoring", q:"Each week you compare toys collected against your goal and add a second drop-off box when you fall behind. That's…", o:["Closing","Monitoring and controlling","Initiating","Planning"], a:1, w:"Monitoring and controlling means tracking progress against the plan and fixing course."},
+  {t:"Closing", q:"Delivering the toys, thanking donors and listing what you'd do differently next year is which phase?", o:["Execution","Planning","Monitoring and controlling","Closing"], a:3, w:"Closing wraps up: deliver, thank people, measure results and record lessons learned."}
+];
+function build(list, host, before, onDone){
+  const ans=new Array(list.length).fill(null);
+  list.forEach((item,i)=>{
+    const box=document.createElement("div"); box.className="q";
+    box.innerHTML=`<div class="num"></div><p style="margin:0;font-weight:700"></p><div class="opts"></div><div class="why" hidden></div>`;
+    box.querySelector(".num").textContent=`Question ${i+1} of ${list.length} · ${item.t}`;
+    box.querySelector("p").textContent=item.q;
+    const opts=box.querySelector(".opts"), why=box.querySelector(".why");
+    item.o.forEach((txt,j)=>{
+      const b=document.createElement("button"); b.className="opt"; b.textContent=txt;
+      b.onclick=()=>{
+        if(ans[i]!==null) return;
+        ans[i]=j;
+        [...opts.children].forEach((c,k)=>{c.disabled=true; if(k===item.a) c.classList.add("right"); else if(k===j) c.classList.add("wrong");});
+        why.textContent=(j===item.a?"Yes! ":"Not quite. ")+item.w; why.hidden=false;
+        if(ans.every(x=>x!==null)) onDone(ans.filter((x,k)=>x===list[k].a).length);
+      };
+      opts.appendChild(b);
+    });
+    host.insertBefore(box, before||null);
   });
-  quiz.appendChild(box);
+}
+const quiz = document.getElementById("quiz");
+build(QS, quiz, null, finish);
+const bonusBox=document.getElementById("bonus");
+build(BONUS, bonusBox, document.getElementById("bonusScore"), score=>{
+  const el=document.getElementById("bonusScore"); el.hidden=false;
+  el.textContent=`Bonus: ${score}/${BONUS.length}. `+(score===BONUS.length?"You know your project phases.":"Check the five phases above once more.");
+  if(window.studyLog)studyLog("extra_finish",score,BONUS.length);
 });
 
-function finish(){
-  const score=answers.filter((x,i)=>x===QS[i].a).length;
+function finish(score){
   document.getElementById("scoreNum").textContent=`${score}/${QS.length}`;
   document.getElementById("scoreMsg").textContent= score===QS.length?"Perfect. You're ready for Monday.": score>=11?"Strong. Flip the vocab cards for the ones you missed.":"Good start. Read the why under each miss, flip the vocab cards, then try again.";
   document.getElementById("result").hidden=false;
