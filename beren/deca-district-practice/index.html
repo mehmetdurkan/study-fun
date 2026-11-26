@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DECA District Practice</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* Layout: one narrow phone column — hero, exam areas, 4 Ps picture, flip cards, quiz, score */
+:root{
+  --bg:#eef2fb; --card:#ffffff; --fg:#15203a; --muted:#5a6685;
+  --accent:#1f4fd1; --accent2:#e0a100; --good:#1aa37a; --bad:#e0485c; --line:#d8e0f2;
+  --display:"Fredoka","Nunito",system-ui,sans-serif; --body:"Nunito",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1424; --card:#161f36; --fg:#e8edf8; --muted:#9eabc8;
+  --accent:#6f95ff; --accent2:#ffc83d; --good:#3ccf9e; --bad:#ff6b7d; --line:#28324f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1424; --card:#161f36; --fg:#e8edf8; --muted:#9eabc8;
+  --accent:#6f95ff; --accent2:#ffc83d; --good:#3ccf9e; --bad:#ff6b7d; --line:#28324f; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:40px}
+[hidden]{display:none!important}
+.wrap{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.back{color:var(--muted);font-weight:800;text-decoration:none;font-size:15px}
+.back:hover{text-decoration:underline}
+.tag{font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2)}
+h1{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.15;margin:4px 0 6px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:600;font-size:20px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#1f4fd1,#5b3fd6);color:#fff;border-radius:22px;padding:20px}
+.hero .tag{color:#fff;opacity:.85}
+.hero p{margin:0;opacity:.95}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card p{margin:0 0 8px}
+.hint{font-size:14px;color:var(--muted)}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:var(--body);fill:var(--fg);font-size:12px}
+svg .lbl{font-family:var(--display);font-weight:600;font-size:13px}
+svg .sm{fill:var(--muted);font-size:10.5px}
+.flips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.flip{font:inherit;color:var(--fg);min-height:92px;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:transparent;cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.flip b{font-family:var(--display);font-weight:600;font-size:16px;color:var(--accent)}
+.flip span{font-size:13.5px;color:var(--muted)}
+.flip.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.flip.on span{color:var(--fg)}
+.flip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.q{display:flex;flex-direction:column;gap:8px}
+.q .num{font-family:var(--display);font-size:13px;color:var(--muted)}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.opt:disabled{cursor:default}
+.why{font-size:14px;color:var(--muted)}
+.score{text-align:center}
+.big{font-family:var(--display);font-size:44px;font-weight:700;color:var(--accent)}
+.send{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;width:100%;min-height:52px;padding:10px 16px;border-radius:14px;text-decoration:none;font-family:var(--display);font-weight:600;font-size:18px;color:#fff;background:linear-gradient(135deg,#1f4fd1,#5b3fd6)}
+.send:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;border:1.5px solid var(--line);color:var(--fg)}
+.chip b{color:var(--accent)}
+.foot{text-align:center;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.opt,.flip{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p style="margin:0"><a class="back" href="../">← Beren's activities</a></p>
+  <header class="hero">
+    <div class="tag">DECA District Exam · 10 minutes</div>
+    <h1>Business Admin Core warm-up</h1>
+    <p>15 questions in the style of the DECA exam, one from each big area. Tap an answer to see why. Monday you've got this. 💼</p>
+  </header>
+
+  <section class="card">
+    <h2>What the exam covers</h2>
+    <p class="hint" style="margin:0">The district exam is multiple choice. Most questions come from these areas of the Business Administration Core. Each chip shows how many of today's questions practice it.</p>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="card">
+    <h2>The marketing mix: 4 Ps</h2>
+    <svg viewBox="0 0 340 200" role="img" aria-label="The four Ps of the marketing mix around a customer: Product, what you sell; Price, what it costs; Place, where and how they get it; Promotion, how they hear about it">
+      <g>
+        <rect x="2" y="2" width="164" height="94" rx="14" fill="var(--accent)" opacity=".1"/>
+        <text x="16" y="30" class="lbl">📦 Product</text>
+        <text x="16" y="52" class="sm">What you sell: the item,</text>
+        <text x="16" y="66" class="sm">its features, brand, package</text>
+      </g>
+      <g>
+        <rect x="174" y="2" width="164" height="94" rx="14" fill="var(--accent2)" opacity=".16"/>
+        <text x="188" y="30" class="lbl">🏷️ Price</text>
+        <text x="188" y="52" class="sm">What it costs: list price,</text>
+        <text x="188" y="66" class="sm">discounts, payment terms</text>
+      </g>
+      <g>
+        <rect x="2" y="104" width="164" height="94" rx="14" fill="var(--accent2)" opacity=".16"/>
+        <text x="16" y="132" class="lbl">🚚 Place</text>
+        <text x="16" y="154" class="sm">How it gets to them: stores,</text>
+        <text x="16" y="168" class="sm">online, shipping (distribution)</text>
+      </g>
+      <g>
+        <rect x="174" y="104" width="164" height="94" rx="14" fill="var(--accent)" opacity=".1"/>
+        <text x="188" y="132" class="lbl">📣 Promotion</text>
+        <text x="188" y="154" class="sm">How they hear about it: ads,</text>
+        <text x="188" y="168" class="sm">social media, sales, PR</text>
+      </g>
+      <circle cx="170" cy="100" r="26" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="170" y="97" text-anchor="middle" class="lbl" style="font-size:11px">Target</text>
+      <text x="170" y="111" text-anchor="middle" class="lbl" style="font-size:11px">market</text>
+    </svg>
+    <p class="hint" style="margin-top:10px">Every P is aimed at one target market. If a question asks which P a decision belongs to, ask yourself: is it about the thing, the cost, the getting, or the telling?</p>
+  </section>
+
+  <section class="card">
+    <h2>Vocab flip</h2>
+    <p class="hint">Say the meaning in your head, then tap to check.</p>
+    <div class="flips" id="flips"></div>
+  </section>
+
+  <section id="quiz" class="card" style="display:flex;flex-direction:column;gap:20px">
+    <div><h2>Practice round</h2><p class="hint" style="margin:0">15 questions. Pick the best answer, like on the real test.</p></div>
+  </section>
+
+  <section id="result" class="card score" hidden>
+    <div class="big" id="scoreNum">0/15</div>
+    <p id="scoreMsg"></p>
+    <a class="send" id="sendScore" href="#">📲 Send Dad my score</a>
+  </section>
+
+  <p class="foot">Practice questions written in the DECA style, not official exam questions. Test tip: read all four choices before you pick. "Best answer" questions often have two that sound right.</p>
+</div>
+
+<script src="../../assets/log.js"></script>
+<script>
+const NOTE_ID = "2026-11-27-deca-district";
+const CARDS = [
+  ["Opportunity cost","The value of the next-best choice you give up."],
+  ["Law of demand","Price goes up, people buy less (and the reverse)."],
+  ["Limited liability","Owners can't lose more than they put into the business."],
+  ["Consideration","Something of value each side gives in a contract."],
+  ["Balance sheet","What a business owns, owes and is worth on one date."],
+  ["Income statement","Revenue minus expenses over a period = profit or loss."],
+  ["Target market","The specific group a business aims to sell to."],
+  ["Market segmentation","Splitting a market into groups with shared traits."],
+  ["Safety stock","Extra inventory kept in case demand jumps or deliveries are late."],
+  ["Self-awareness","Knowing your own emotions and how they affect you."]
+];
+const flips=document.getElementById("flips");
+CARDS.forEach(([term,def])=>{
+  const b=document.createElement("button"); b.className="flip"; b.setAttribute("aria-pressed","false");
+  b.innerHTML=`<b></b><span hidden></span>`;
+  b.querySelector("b").textContent=term; b.querySelector("span").textContent=def;
+  b.onclick=()=>{const on=b.classList.toggle("on"); b.setAttribute("aria-pressed",on); b.querySelector("span").hidden=!on;};
+  flips.appendChild(b);
+});
+
+const QS = [
+  {t:"Economics", q:"A store raises the price of its sneakers and sells fewer pairs. Which principle explains this?", o:["Law of supply","Law of demand","Law of diminishing returns","Opportunity cost"], a:1, w:"When price goes up, the quantity people want to buy goes down. That's the law of demand."},
+  {t:"Economics", q:"You could earn $40 babysitting on Saturday or go to a volleyball clinic. You pick the clinic. What is the $40?", o:["Sunk cost","Fixed cost","Opportunity cost","Profit"], a:2, w:"The value of the next-best option you gave up is the opportunity cost."},
+  {t:"Economics", q:"Which is an example of capital as a factor of production?", o:["The land a bakery is built on","A bakery's delivery truck","The baker's skills","The owner's idea for a new cupcake"], a:1, w:"Capital means man-made tools and equipment used to produce goods and services. Land, labor and entrepreneurship are the other three factors."},
+  {t:"Business law", q:"Which is NOT required for a contract to be legally binding?", o:["An offer and acceptance","Consideration","Parties who are legally competent","A notary's stamp"], a:3, w:"A valid contract needs agreement (offer and acceptance), consideration, competent parties and a legal purpose. Most contracts don't need a notary."},
+  {t:"Business law", q:"Which form of business ownership protects the owners' personal savings if the business can't pay its debts?", o:["Sole proprietorship","General partnership","Corporation","Doing business under a trade name (DBA)"], a:2, w:"A corporation is a separate legal entity, so owners have limited liability. Sole proprietors and general partners are personally on the hook."},
+  {t:"Communication", q:"Which is the best example of active listening?", o:["Planning your reply while they're still talking","Saying \"mm-hmm\" while checking your phone","Jumping in to fix the problem fast","Nodding and repeating back what you heard in your own words"], a:3, w:"Active listening means showing you're paying attention and checking you understood, like paraphrasing back."},
+  {t:"Customer relations", q:"A customer is upset that their order is late. What should you do first?", o:["Listen and acknowledge how they feel","Explain the store's shipping policy","Offer a big discount right away","Pass them to a manager"], a:0, w:"Start by listening and showing you understand. People calm down when they feel heard, then you can solve the problem."},
+  {t:"Emotional intelligence", q:"Recognizing your own emotions and how they affect your behavior is called…", o:["Empathy","Assertiveness","Conflict resolution","Self-awareness"], a:3, w:"Self-awareness is knowing your own feelings. Empathy is understanding someone else's."},
+  {t:"Ethics", q:"A coworker running late texts you to clock them in. What's the ethical choice?", o:["Do it just this once","Do it if the manager won't notice","Politely say no","Do it if they owe you a favor"], a:2, w:"Clocking someone in when they're not there is falsifying a time record. A polite no is the ethical choice."},
+  {t:"Financial analysis", q:"A business has $8,000 in revenue and $6,000 in expenses this month. What is its profit?", o:["$14,000","$8,000","$6,000","$2,000"], a:3, w:"Profit = revenue minus expenses. $8,000 − $6,000 = $2,000."},
+  {t:"Financial analysis", q:"Which financial statement shows what a business owns, what it owes and the owner's equity on one date?", o:["Income statement","Cash flow statement","Balance sheet","Budget"], a:2, w:"The balance sheet is a snapshot: assets = liabilities + owner's equity. The income statement covers profit over a period."},
+  {t:"Marketing", q:"The marketing mix is product, price, place and…", o:["Promotion","People","Profit","Planning"], a:0, w:"The 4 Ps are product, price, place and promotion."},
+  {t:"Marketing", q:"A company groups its customers by age, income and gender. What kind of market segmentation is this?", o:["Geographic","Psychographic","Demographic","Behavioral"], a:2, w:"Age, income, gender and education are demographics. Psychographic is about lifestyles and values; geographic is about location."},
+  {t:"Operations", q:"Why do businesses keep safety stock in inventory?", o:["To avoid running out if demand jumps or a delivery is late","To raise prices later","To lower the business's taxes","To make the warehouse look full"], a:0, w:"Safety stock is extra inventory that protects against stockouts when demand or delivery times are uncertain."},
+  {t:"Professional development", q:"Which goal is a SMART goal?", o:["Get better at volleyball","Practice more this season","Raise my serve-receive passing average from 2.0 to 2.3 by January 31","Be the best libero on the team"], a:2, w:"SMART = Specific, Measurable, Achievable, Relevant, Time-bound. Only this one has a number and a deadline."}
+];
+// Chips: count of today's questions per area
+(function(){const c={};QS.forEach(x=>c[x.t]=(c[x.t]||0)+1);const box=document.getElementById("chips");
+  Object.keys(c).forEach(k=>{const s=document.createElement("span");s.className="chip";s.innerHTML=`<span></span> <b></b>`;s.querySelector("span").textContent=k;s.querySelector("b").textContent=c[k];box.appendChild(s);});})();
+
+// "Send Dad my score": opens Messages with the score typed in. No recipient, no tracking.
+function smsHref(text){const t=encodeURIComponent(text);const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);return ios?`sms:&body=${t}`:`sms:?&body=${t}`}
+function setSend(score,total){document.getElementById("sendScore").href=smsHref(`Beren here. Got ${score}/${total} on the DECA practice ${score===total?"💯":"💼"}`)}
+const answers = new Array(QS.length).fill(null);
+const quiz = document.getElementById("quiz");
+QS.forEach((item,i)=>{
+  const box=document.createElement("div"); box.className="q";
+  box.innerHTML=`<div class="num"></div><p style="margin:0;font-weight:700"></p><div class="opts"></div><div class="why" hidden></div>`;
+  box.querySelector(".num").textContent=`Question ${i+1} of ${QS.length} · ${item.t}`;
+  box.querySelector("p").textContent=item.q;
+  const opts=box.querySelector(".opts"), why=box.querySelector(".why");
+  item.o.forEach((txt,j)=>{
+    const b=document.createElement("button"); b.className="opt"; b.id=`q${i}o${j}`; b.textContent=txt;
+    b.onclick=()=>{
+      if(answers[i]!==null) return;
+      answers[i]=j;
+      [...opts.children].forEach((c,k)=>{c.disabled=true; if(k===item.a) c.classList.add("right"); else if(k===j) c.classList.add("wrong");});
+      why.textContent=(j===item.a?"Yes! ":"Not quite. ")+item.w; why.hidden=false;
+      if(answers.every(x=>x!==null)) finish();
+    };
+    opts.appendChild(b);
+  });
+  quiz.appendChild(box);
+});
+
+function finish(){
+  const score=answers.filter((x,i)=>x===QS[i].a).length;
+  document.getElementById("scoreNum").textContent=`${score}/${QS.length}`;
+  document.getElementById("scoreMsg").textContent= score===QS.length?"Perfect. You're ready for Monday.": score>=11?"Strong. Flip the vocab cards for the ones you missed.":"Good start. Read the why under each miss, flip the vocab cards, then try again.";
+  document.getElementById("result").hidden=false;
+  setSend(score,QS.length);
+  if(window.studyLog)studyLog("finish",score,QS.length);
+  try{localStorage.setItem("nn-"+NOTE_ID,JSON.stringify({score,total:QS.length,at:new Date().toISOString()}));}catch(e){}
+}
+try{const prev=JSON.parse(localStorage.getItem("nn-"+NOTE_ID)||"null");
+  if(prev){document.getElementById("result").hidden=false;
+    document.getElementById("scoreNum").textContent=`${prev.score}/${prev.total}`;
+    document.getElementById("scoreMsg").textContent="Your last score. Answer again above for another go.";
+    setSend(prev.score,prev.total);}}catch(e){}
+</script>
+</body>
+</html>
