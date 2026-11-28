@@ -6,6 +6,7 @@
 //   date:    the day the page went live, Central time, "YYYY-MM-DD"
 //   blurb:   one short line (optional)
 window.MINA_PAGES = [
+  {url:'2026-11-28.html', title:'Splash Park Snack Shack', subject:'math', date:'2026-11-28', blurb:'Run the water park snack shack with money decimals'},
   {url:'2026-11-27.html', title:'Biography Detective', subject:'reading', date:'2026-11-27', blurb:'Read a true Alamo story and crack 5 clues'},
   {url:'2026-11-21.html', title:'Ski Lodge Decimals', subject:'math', date:'2026-11-21', blurb:'5 snowy puzzles: turn tenths and hundredths into decimals'},
   {url:'2026-11-20.html', title:'Snowflake Slope', subject:'social', date:'2026-11-20', blurb:'Friday fun: dodge trees, catch snowflakes'},

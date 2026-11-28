@@ -103,5 +103,44 @@ window.STAAR_ITEMS = [
 {id:'r1204', date:'2026-12-04', subject:'reading', teks:'4.9D', level:'easy', type:'multi',
  q:'A student is reading a book about the life of Sam Houston. Which TWO parts of the book would help the student quickly find the year of the Battle of San Jacinto? Select TWO correct answers.',
  o:['A timeline of his life','The index','The cover picture','A poem about Texas','The author’s thank-you note'], a:[0,1],
- why:'A timeline lists dates and events in order. The index tells which page talks about San Jacinto. The other parts do not help find a date quickly.'}
+ why:'A timeline lists dates and events in order. The index tells which page talks about San Jacinto. The other parts do not help find a date quickly.'},
+
+{id:'m1205', date:'2026-12-05', subject:'math', teks:'4.3E', level:'easy', type:'mc',
+ q:'Ava ate 2/8 of a pizza. Ben ate 3/8 of the same pizza. What fraction of the pizza did they eat in all?',
+ o:['5/16','5/8','1/8','6/8'], a:1,
+ why:'The pieces are the same size (eighths), so add the tops: 2 + 3 = 5. Together they ate 5/8. The bottom number stays 8.'},
+
+{id:'r1206', date:'2026-12-06', subject:'reading', teks:'4.3B', level:'easy', type:'mc',
+ title:'The New Puppy',
+ passage:'The puppy was so timid that it hid under the bed whenever visitors came. It would only peek out when the house was quiet again.',
+ q:'What does the word timid mean in this paragraph?',
+ o:['Brave','Shy and easily scared','Sleepy','Noisy'], a:1,
+ why:'Clues: the puppy hid when visitors came and only peeked out when it was quiet. That shows it was shy and easily scared.'},
+
+{id:'m1207', date:'2026-12-07', subject:'math', teks:'4.5D', level:'easy', type:'entry',
+ q:'Leo puts a fence around a square dog pen. Each side of the pen is 7 meters long. How many meters of fence does Leo need? Type your answer.',
+ a:'28',
+ why:'A square has 4 equal sides. Perimeter = 4 × 7 = 28 meters, or 7 + 7 + 7 + 7 = 28.'},
+
+{id:'r1208', date:'2026-12-08', subject:'reading', teks:'4.11D', level:'easy', type:'mc',
+ q:'Which sentence is written correctly?',
+ o:['The dogs runs fast.','The dog run fast.','The dogs run fast.','The dog are running fast.'], a:2,
+ why:'Dogs is plural, so it goes with run (no s). One dog would go with runs or is running.'},
+
+{id:'m1209', date:'2026-12-09', subject:'math', teks:'4.4F', level:'challenge', type:'entry',
+ q:'Four friends share 96 stickers equally. How many stickers does each friend get? Type your answer.',
+ a:'24',
+ why:'96 ÷ 4: 80 ÷ 4 = 20 and 16 ÷ 4 = 4, so 20 + 4 = 24. Check: 4 × 24 = 96.'},
+
+{id:'r1210', date:'2026-12-10', subject:'reading', teks:'4.6F', level:'easy', type:'mc',
+ title:'Cloudy Morning',
+ passage:'Maya grabbed her umbrella and rain boots before she left. She looked up at the dark gray clouds and frowned.',
+ q:'What can the reader infer from this paragraph?',
+ o:['Maya is going swimming.','It will probably rain soon.','Maya lost her shoes.','It is a hot, sunny day.'], a:1,
+ why:'The umbrella, rain boots and dark gray clouds are clues that rain is coming, even though the paragraph never says it.'},
+
+{id:'m1211', date:'2026-12-11', subject:'math', teks:'4.2D', level:'easy', type:'multi',
+ q:'Which TWO numbers round to 500 when rounded to the nearest hundred? Select TWO correct answers.',
+ o:['452','549','551','449','650'], a:[0,1],
+ why:'Look at the tens digit. 452 and 549 are closer to 500. 551 rounds up to 600, 449 rounds down to 400, and 650 rounds to 700.'}
 ];
