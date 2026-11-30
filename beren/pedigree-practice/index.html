@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pedigree Detective</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* Layout: one narrow phone column. Hero, symbol key, genotype vs phenotype, 5 chart questions, score, bonus odds, drawing checklist */
+:root{
+  --bg:#f3f1fb; --card:#ffffff; --fg:#1f1b33; --muted:#6b6585;
+  --accent:#7b4dff; --accent2:#ff5fa2; --good:#1aa37a; --bad:#e0485c; --line:#e3def5;
+  --display:"Fredoka","Nunito",system-ui,sans-serif; --body:"Nunito",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141122; --card:#1f1b33; --fg:#f2efff; --muted:#a59fc4;
+  --accent:#a585ff; --accent2:#ff7db5; --good:#3ccf9e; --bad:#ff6b7d; --line:#332c52; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141122; --card:#1f1b33; --fg:#f2efff; --muted:#a59fc4;
+  --accent:#a585ff; --accent2:#ff7db5; --good:#3ccf9e; --bad:#ff6b7d; --line:#332c52; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:40px}
+[hidden]{display:none!important}
+.wrap{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.back{color:var(--muted);font-weight:800;text-decoration:none;font-size:15px}
+.back:hover{text-decoration:underline}
+.tag{font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2)}
+h1{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.15;margin:4px 0 6px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:600;font-size:20px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-radius:22px;padding:20px}
+.hero .tag{color:#fff;opacity:.85}
+.hero p{margin:0;opacity:.95}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card p{margin:0 0 8px}
+.hint{color:var(--muted);font-size:14px}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:var(--body);fill:var(--fg);font-size:12px}
+svg .gen{font-family:var(--display);font-weight:600;fill:var(--muted);font-size:13px}
+svg .num{fill:var(--muted);font-size:11px}
+.ped{background:color-mix(in srgb,var(--accent) 5%,transparent);border-radius:12px;padding:4px}
+.gp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.gp div{border:2px solid var(--line);border-radius:12px;padding:10px}
+.gp b{display:block;font-family:var(--display);font-weight:600;color:var(--accent)}
+.gp span{font-size:14px}
+.facts{display:grid;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+.facts li{display:flex;gap:10px}
+.facts b{color:var(--accent);min-width:28px}
+.q{display:flex;flex-direction:column;gap:8px}
+.q .num{font-family:var(--display);font-size:13px;color:var(--muted)}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.opt:disabled{cursor:default}
+.why{font-size:14px;color:var(--muted)}
+.score{text-align:center}
+.big{font-family:var(--display);font-size:44px;font-weight:700;color:var(--accent)}
+.send{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;width:100%;min-height:52px;padding:10px 16px;border-radius:14px;text-decoration:none;font-family:var(--display);font-weight:600;font-size:18px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.send:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.check li::before{content:"☐ ";color:var(--accent);font-weight:800}
+.foot{text-align:center;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.opt{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p style="margin:0"><a class="back" href="../">← Beren's activities</a></p>
+  <header class="hero">
+    <div class="tag">Bio · 10 minutes · pedigrees</div>
+    <h1>Pedigree Detective 🔍</h1>
+    <p>Five family charts, five mysteries. Read the shapes, crack the pattern. Warm-up for your pedigree project and next week's test.</p>
+  </header>
+
+  <section class="card">
+    <h2>The symbol key</h2>
+    <div class="ped" id="key"></div>
+    <ul class="facts">
+      <li><b>½</b><span>Carrier = one hidden copy of the allele, no trait.</span></li>
+      <li><b>I, II</b><span>Roman numerals are generations. People are numbered left to right in each row.</span></li>
+      <li><b>—</b><span>A line between two people means they're parents together. The line down leads to their kids.</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Genotype vs. phenotype</h2>
+    <div class="gp">
+      <div><b>Phenotype</b><span>What you can <em>see</em>. On a chart: shaded or not shaded.</span></div>
+      <div><b>Genotype</b><span>The allele <em>letters</em>: AA, Aa or aa.</span></div>
+    </div>
+    <p class="hint" style="margin:10px 0 0">The trick: an unshaded person can still hide an <b>a</b>. Same phenotype (unaffected), different genotype (AA or Aa).</p>
+  </section>
+
+  <section id="quiz" class="card" style="display:flex;flex-direction:column;gap:22px"></section>
+
+  <section id="result" class="card score" hidden>
+    <div class="big" id="scoreNum">0/5</div>
+    <p id="scoreMsg"></p>
+    <a class="send" id="sendScore" href="#">📲 Send Dad my score</a>
+  </section>
+
+  <section id="bonus" class="card" style="display:flex;flex-direction:column;gap:20px">
+    <div><h2>Bonus: what are the odds?</h2><p class="hint" style="margin:0">Three quick probability ones. Sketch a tiny Punnett square if it helps.</p></div>
+    <div id="bonusScore" class="why" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2>Drawing yours by hand</h2>
+    <p class="hint">A quick check before you hand it in. Follow your teacher's sheet if it says something different.</p>
+    <ul class="check">
+      <li>Squares for males, circles for females</li>
+      <li>Shaded = has the trait. Half-shaded = carrier (if you show carriers)</li>
+      <li>A key in the corner that explains your symbols</li>
+      <li>Roman numerals on the left for each generation</li>
+      <li>Each person numbered left to right</li>
+      <li>Parents joined by a line, kids hanging from one line below</li>
+      <li>Genotypes written under people when you can work them out</li>
+    </ul>
+  </section>
+
+  <p class="foot">Made-up families for practice, not your class's charts. You've got this. 🧬</p>
+</div>
+
+<script src="../../assets/log.js"></script>
+<script>
+const NOTE_ID = "2026-11-30-bio-pedigree";
+// ---- Pedigree drawing ----
+// p: [id, gen(0..), x, sex 'm'|'f', status 0 unaffected | 1 affected | 2 carrier]
+// fam: [parentId1, parentId2, [childIds]]
+const ROMAN=["I","II","III","IV"], GAP=86, TOP=30, R=12;
+function ped(spec, label){
+  const P={}; spec.p.forEach(([id,g,x,s,a])=>P[id]={g,x,s,a,y:TOP+g*GAP});
+  const gens=Math.max(...spec.p.map(p=>p[1]))+1, H=TOP+(gens-1)*GAP+34;
+  let lines="", shapes="", text="";
+  for(let g=0;g<gens;g++) text+=`<text class="gen" x="12" y="${TOP+g*GAP+5}">${ROMAN[g]}</text>`;
+  (spec.fam||[]).forEach(([a,b,kids])=>{
+    const A=P[a],B=P[b], y=A.y, l=Math.min(A.x,B.x)+R, r=Math.max(A.x,B.x)-R, mid=(A.x+B.x)/2;
+    lines+=`<path d="M${l} ${y}H${r}"/>`;
+    if(kids&&kids.length){
+      const ky=y+GAP/2, xs=kids.map(k=>P[k].x);
+      lines+=`<path d="M${mid} ${y}V${ky}"/><path d="M${Math.min(...xs,mid)} ${ky}H${Math.max(...xs,mid)}"/>`;
+      kids.forEach(k=>lines+=`<path d="M${P[k].x} ${ky}V${P[k].y-R}"/>`);
+    }
+  });
+  const count={};
+  spec.p.forEach(([id])=>{
+    const p=P[id]; count[p.g]=(count[p.g]||0)+1;
+    const fill=p.a===1?"var(--accent)":"var(--card)";
+    if(p.s==="m"){
+      shapes+=`<rect x="${p.x-R}" y="${p.y-R}" width="${2*R}" height="${2*R}" fill="${fill}"/>`;
+      if(p.a===2) shapes+=`<rect x="${p.x-R}" y="${p.y-R}" width="${R}" height="${2*R}" fill="var(--accent)" stroke="none"/>`;
+    }else{
+      shapes+=`<circle cx="${p.x}" cy="${p.y}" r="${R}" fill="${fill}"/>`;
+      if(p.a===2) shapes+=`<path d="M${p.x} ${p.y-R}A${R} ${R} 0 0 0 ${p.x} ${p.y+R}Z" fill="var(--accent)" stroke="none"/>`;
+    }
+    // redraw outline on top of half-shading
+    if(p.a===2) shapes+=p.s==="m"?`<rect x="${p.x-R}" y="${p.y-R}" width="${2*R}" height="${2*R}" fill="none"/>`:`<circle cx="${p.x}" cy="${p.y}" r="${R}" fill="none"/>`;
+    text+=`<text class="num" x="${p.x}" y="${p.y+R+14}" text-anchor="middle">${count[p.g]}</text>`;
+  });
+  return `<svg viewBox="0 0 340 ${H}" role="img" aria-label="${label}"><g stroke="var(--fg)" stroke-width="1.6" fill="none">${lines}</g><g stroke="var(--fg)" stroke-width="1.6">${shapes}</g>${text}</svg>`;
+}
+document.getElementById("key").innerHTML=
+`<svg viewBox="0 0 340 108" role="img" aria-label="Key: square male, circle female, shaded has the trait, half-shaded carrier">
+ <text x="18" y="12" class="num">unaffected</text>
+ <text x="128" y="12" class="num">affected</text>
+ <text x="238" y="12" class="num">carrier</text>
+ <g stroke="var(--fg)" stroke-width="1.6">
+  <rect x="18" y="26" width="24" height="24" fill="var(--card)"/><circle cx="30" cy="84" r="12" fill="var(--card)"/>
+  <rect x="128" y="26" width="24" height="24" fill="var(--accent)"/><circle cx="140" cy="84" r="12" fill="var(--accent)"/>
+  <rect x="238" y="26" width="12" height="24" fill="var(--accent)" stroke="none"/><rect x="238" y="26" width="24" height="24" fill="none"/>
+  <path d="M250 72A12 12 0 0 0 250 96Z" fill="var(--accent)" stroke="none"/><circle cx="250" cy="84" r="12" fill="none"/>
+ </g>
+ <text x="50" y="43">male</text><text x="50" y="89">female</text>
+ <text x="160" y="43">male</text><text x="160" y="89">female</text>
+ <text x="270" y="43">male</text><text x="270" y="89">female</text>
+</svg>`;
+
+// ---- Families ----
+const F_SYMBOLS={p:[["a",0,120,"m",0],["b",0,220,"f",2],["c",1,70,"m",0],["d",1,170,"f",2],["e",1,270,"m",1]],fam:[["a","b",["c","d","e"]]]};
+const F_REC={p:[["a",0,120,"m",0],["b",0,220,"f",0],["c",1,70,"m",0],["d",1,170,"f",1],["e",1,270,"m",0]],fam:[["a","b",["c","d","e"]]]};
+const F_DOM={p:[["a",0,120,"m",1],["b",0,220,"f",0],["d",1,60,"f",0],["e",1,130,"m",1],["c",1,210,"f",1],["s",1,280,"m",0],["f",2,210,"m",1],["g",2,280,"f",0]],
+  fam:[["a","b",["d","e","c"]],["c","s",["f","g"]]]};
+const F_XL={p:[["a",0,120,"m",0],["b",0,220,"f",0],["c",1,50,"m",1],["e",1,130,"m",0],["d",1,210,"f",0],["s",1,280,"m",0],["f",2,210,"m",1],["g",2,280,"f",0]],
+  fam:[["a","b",["c","e","d"]],["d","s",["f","g"]]]};
+
+const QS = [
+  {t:"Reading symbols", chart:[F_SYMBOLS,"Two parents and three children. Mother I-2 and daughter II-2 are half-shaded, son II-3 is fully shaded."],
+   q:"What does the half-shaded circle (I-2) tell you about her?", o:["She has the trait","She's a carrier: one hidden copy, no trait","She's male","She has two copies of the allele"], a:1,
+   w:"Half-shaded = carrier. She has one recessive allele (heterozygous) but doesn't show the trait. Fully shaded (II-3) means he shows it."},
+  {t:"Pattern", chart:[F_REC,"Two unshaded parents with three children. Only the daughter II-2 is shaded."],
+   q:"Which inheritance pattern fits this family best?", o:["Autosomal dominant","Autosomal recessive","X-linked recessive","Y-linked"], a:1,
+   w:"Two unaffected parents had an affected kid, so both were hiding the allele: recessive. It can't be X-linked recessive, because an affected daughter needs an affected dad, and I-1 isn't shaded."},
+  {t:"Pattern", chart:[F_DOM,"Three generations. Shaded father I-1, shaded son II-2 and daughter II-3, shaded grandson III-1. Every shaded person has a shaded parent."],
+   q:"The trait shows up in every generation. Which pattern is most likely?", o:["Autosomal recessive","X-linked recessive","Autosomal dominant","Y-linked"], a:2,
+   w:"Dominant traits don't skip generations, and every affected kid has an affected parent. Bonus clue: dad I-1 passes it to son II-2, which X-linked traits can't do (dads give sons a Y, not an X). Y-linked is out too, because daughter II-3 has it."},
+  {t:"Pattern", chart:[F_XL,"Three generations. Only males are shaded: son II-1 and grandson III-1. Their mothers are unshaded."],
+   q:"Only boys show it, and it skips a generation. Most likely pattern?", o:["Autosomal dominant","X-linked recessive","X-linked dominant","Y-linked"], a:1,
+   w:"Skipping a generation means recessive. Mostly males affected, passed down through unaffected mothers (carriers): X-linked recessive. Y-linked would go dad to son, but these dads aren't shaded."},
+  {t:"Genotype vs phenotype", chart:[F_REC,"Same family as case 2. Daughter II-2 is shaded."],
+   q:"Same family as case 2. The trait is recessive (a). What is dad I-1's genotype?", o:["AA","Aa","aa","Can't tell, he's unaffected"], a:1,
+   w:"His phenotype is unaffected. But daughter II-2 is aa, and she got one a from each parent. So dad has an a, and since he doesn't show the trait, his other allele is A: Aa."}
+];
+const BONUS = [
+  {t:"Odds", q:"Two carriers (Aa × Aa) have another baby. What's the chance the baby has the recessive trait?", o:["1/2","1/4","3/4","0"], a:1,
+   w:"Punnett square: AA, Aa, Aa, aa. Only aa shows it: 1 out of 4."},
+  {t:"Odds", q:"In the case 2 family, son II-1 is unaffected. What's the chance he's a carrier?", o:["1/2","1/4","2/3","3/4"], a:2,
+   w:"Classic test trick. He's unaffected, so cross out aa. That leaves AA, Aa, Aa, and 2 of those 3 are carriers: 2/3."},
+  {t:"Odds", q:"A carrier mom (XᴬXᵃ) and an unaffected dad (XᴬY) have a son. Chance he's affected?", o:["0","1/4","1/2","All sons"], a:2,
+   w:"Sons get the Y from dad and one of mom's two X's. Half the time it's Xᵃ: 1/2."}
+];
+
+// "Send Dad my score": opens Messages with the score typed in. No recipient, no tracking.
+function smsHref(text){const t=encodeURIComponent(text);const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);return ios?`sms:&body=${t}`:`sms:?&body=${t}`}
+function setSend(score,total){document.getElementById("sendScore").href=smsHref(`Beren here. Got ${score}/${total} on Pedigree Detective ${score===total?"💯":"🧬"}`)}
+
+function build(list, host, before, onDone){
+  const ans=new Array(list.length).fill(null);
+  list.forEach((item,i)=>{
+    const box=document.createElement("div"); box.className="q";
+    box.innerHTML=`<div class="num"></div>${item.chart?'<div class="ped"></div>':''}<p style="margin:0;font-weight:700"></p><div class="opts"></div><div class="why" hidden></div>`;
+    box.querySelector(".num").textContent=`${before?'Bonus':'Case'} ${i+1} of ${list.length} · ${item.t}`;
+    if(item.chart) box.querySelector(".ped").innerHTML=ped(item.chart[0], item.chart[1]);
+    box.querySelector("p").textContent=item.q;
+    const opts=box.querySelector(".opts"), why=box.querySelector(".why");
+    item.o.forEach((txt,j)=>{
+      const b=document.createElement("button"); b.className="opt"; b.textContent=txt;
+      b.onclick=()=>{
+        if(ans[i]!==null) return;
+        ans[i]=j;
+        [...opts.children].forEach((c,k)=>{c.disabled=true; if(k===item.a) c.classList.add("right"); else if(k===j) c.classList.add("wrong");});
+        why.textContent=(j===item.a?"Case closed! ":"Not quite. ")+item.w; why.hidden=false;
+        if(ans.every(x=>x!==null)) onDone(ans.filter((x,k)=>x===list[k].a).length);
+      };
+      opts.appendChild(b);
+    });
+    host.insertBefore(box, before||null);
+  });
+}
+build(QS, document.getElementById("quiz"), null, finish);
+build(BONUS, document.getElementById("bonus"), document.getElementById("bonusScore"), score=>{
+  const el=document.getElementById("bonusScore"); el.hidden=false;
+  el.textContent=`Bonus: ${score}/${BONUS.length}. `+(score===BONUS.length?"You can do the odds too. Test-ready.":"Draw the Punnett square for the ones you missed.");
+  if(window.studyLog)studyLog("extra_finish",score,BONUS.length);
+});
+
+function finish(score){
+  document.getElementById("scoreNum").textContent=`${score}/${QS.length}`;
+  document.getElementById("scoreMsg").textContent= score===QS.length?"Every case cracked. Try the bonus odds below.": score>=3?"Nice detective work. Reread the why on the ones you missed.":"Good try. Look at the symbol key and the genotype box again, then retry.";
+  document.getElementById("result").hidden=false;
+  setSend(score,QS.length);
+  if(window.studyLog)studyLog("finish",score,QS.length);
+  try{localStorage.setItem("nn-"+NOTE_ID,JSON.stringify({score,total:QS.length,at:new Date().toISOString()}));}catch(e){}
+}
+try{const prev=JSON.parse(localStorage.getItem("nn-"+NOTE_ID)||"null");
+  if(prev){document.getElementById("result").hidden=false;
+    document.getElementById("scoreNum").textContent=`${prev.score}/${prev.total}`;
+    document.getElementById("scoreMsg").textContent="Your last score. Answer again above for another go.";
+    setSend(prev.score,prev.total);}}catch(e){}
+</script>
+</body>
+</html>
