@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tejano Hero Timeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{
+  --bg:#eef5fb; --paper:#ffffff; --ink:#1b2a3a; --muted:#566b80;
+  --accent:#2a6fb0; --accent-ink:#fff; --sun:#ffd34d; --sun-ink:#3a2a00;
+  --good:#1f9d63; --good-bg:#dcf5e8; --bad:#c9432b; --bad-bg:#fde4de; --line:#d3e2ef;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif; color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;
+  padding:max(20px,env(safe-area-inset-top,0px)) 16px 40px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.back{color:var(--muted);font-weight:800;text-decoration:none;font-size:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-size:clamp(28px,6vw,38px);margin:0}
+.stars{font-family:var(--display);font-size:22px;color:var(--muted)}
+.intro{margin:0;color:var(--muted)}
+.trail{display:flex;gap:6px;align-items:center}
+.step{flex:1;height:12px;border-radius:999px;background:var(--line)}
+.step.on{background:var(--sun)} .step.done{background:var(--good)}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.tag{align-self:flex-start;background:var(--sun);color:var(--sun-ink);font-weight:800;font-size:14px;border-radius:999px;padding:2px 12px}
+.q{font-family:var(--display);font-size:23px;font-weight:600;margin:0}
+.scene{font-size:54px;text-align:center;line-height:1.1}
+.opts{display:flex;flex-direction:column;gap:10px}
+button.opt{font:inherit;font-weight:800;text-align:left;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:56px;cursor:pointer}
+button.opt:focus-visible,.next:focus-visible,.send:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+button.opt.right{background:var(--good-bg);border-color:var(--good)}
+button.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.fb{margin:0;font-weight:700;min-height:1.4em}
+.next,.send{font:inherit;font-family:var(--display);font-size:22px;font-weight:700;border:0;border-radius:18px;padding:16px;background:var(--accent);color:var(--accent-ink);text-align:center;text-decoration:none;cursor:pointer}
+.next[hidden]{display:none}
+.ask{font-family:var(--display);font-size:22px;font-weight:600;margin:0}
+.choice{display:flex;flex-direction:column;gap:12px}
+.choice button{font:inherit;font-family:var(--display);font-size:24px;font-weight:700;min-height:64px;border-radius:18px;border:0;cursor:pointer}
+.yes{background:var(--sun);color:var(--sun-ink)}
+.no{background:var(--paper);color:var(--ink);border:2px solid var(--line)!important}
+.choice button:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
+.talk{background:var(--paper);border:2px dashed var(--line);border-radius:18px;padding:16px}
+.talk h2{font-family:var(--display);font-size:20px;margin:0 0 6px}
+.talk p{margin:0}
+.story{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px 20px}
+.story h2{font-family:var(--display);font-size:21px;margin:0 0 8px}
+.story p{margin:0 0 10px}.story p:last-child{margin:0}
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tl li{display:flex;gap:10px;align-items:baseline}.tl b{font-family:var(--display);min-width:3.2em;color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Mina's activities</a>
+  <header><h1>🐎 Tejano Hero Timeline</h1><span class="stars" id="stars">⭐ 0</span></header>
+  <p class="intro">Read a short biography of a Texas hero and look at his timeline. Then answer 5 questions!</p>
+  <div class="story">
+    <h2>📜 Juan Seguín: Rider for Texas</h2>
+    <p>Juan Seguín was born in San Antonio in 1806. He was a Tejano, a Texan whose family came from Mexico. As a young man, he became a leader in his town.</p>
+    <p>In 1836, Juan was inside the Alamo with the Texan soldiers. The Mexican army was close, and the Texans needed more men. Their commander, William Travis, sent Juan out as a courier. A courier carries an important message, often very fast. Juan rode away with a letter asking for help, so he was not inside when the Alamo fell.</p>
+    <p>A few weeks later, Juan led a group of Tejano soldiers at the Battle of San Jacinto, where Texas won its freedom. Later, he served in the Texas Senate and became mayor of San Antonio. The town of Seguin, Texas, was named in his honor.</p>
+  </div>
+  <div class="story">
+    <h2>🗓️ Timeline</h2>
+    <ul class="tl">
+      <li><b>1806</b> Born in San Antonio</li>
+      <li><b>1836</b> Rides out of the Alamo as a courier</li>
+      <li><b>1836</b> Leads Tejano soldiers at San Jacinto</li>
+      <li><b>1839</b> Town of Seguin is named for him</li>
+      <li><b>1841</b> Becomes mayor of San Antonio</li>
+    </ul>
+  </div>
+  <div class="trail" id="trail"></div>
+  <div class="card" id="card"></div>
+  <div class="talk"><h2>💬 Dinner-table question</h2><p>Juan helped Texas by carrying a message. What is one way a kid can help their family or class without being the "star"?</p></div>
+</div>
+<script src="../assets/log.js"></script>
+<script src="../assets/more.js"></script>
+<script>
+const Q=[
+ {tag:'Question 1: Word clue',scene:'🔤🤠',q:'The story says Juan was a "Tejano." What does Tejano mean?',
+  o:['A soldier from Tennessee','A Texan whose family came from Mexico','A man who rides fast horses'],a:1,
+  why:'Yes! The words right after it tell you: "a Texan whose family came from Mexico." That is a context clue.'},
+ {tag:'Question 2: Text feature',scene:'🗓️👀',q:'How does the TIMELINE help a reader?',
+  o:['It shows the main events and their years in order','It tells what Juan looked like','It lists the names of every soldier'],a:0,
+  why:'Right! A timeline lets you see the big events and when they happened, all at once.'},
+ {tag:'Question 3: Why did it happen?',scene:'✉️🐎',q:'WHY did Juan leave the Alamo before the battle?',
+  o:['He was scared of the army','He wanted to go home to San Antonio','Travis sent him to carry a letter asking for help'],a:2,
+  why:'Correct! The text says Travis sent him as a courier because the Texans needed more men.'},
+ {tag:'Question 4: Author\u2019s purpose',scene:'✍️🎯',q:'Why did the author MOST LIKELY write this biography?',
+  o:['To tell readers about a Tejano who helped Texas','To get readers to visit San Antonio','To make readers laugh with a silly story'],a:0,
+  why:'Yes! The author gives true facts to inform readers about Juan Seguín and how he helped Texas.'},
+ {tag:'Question 5: Big idea',scene:'💡⭐',q:'Which detail BEST supports the idea that Texans respected Juan?',
+  o:['He was born in 1806.','The town of Seguin was named in his honor.','The Mexican army was close to the Alamo.'],a:1,
+  why:'Great! Naming a town after someone is a way to show respect.'}
+];
+const B=[
+ {tag:'Bonus: Word clue',scene:'📨🏃',q:'What is a "courier"?',
+  o:['A kind of horse','A person who carries an important message','A soldier who guards a fort'],a:1,
+  why:'Right! The next sentence explains it: a courier carries an important message, often very fast.'},
+ {tag:'Bonus: Read the timeline',scene:'🧮🗓️',q:'Use the timeline. About how old was Juan in 1836?',
+  o:['20 years old','30 years old','40 years old'],a:1,
+  why:'Yes! 1836 \u2212 1806 = 30. Timelines can help you do math, too.'},
+ {tag:'Bonus: What came last?',scene:'🔚🏛️',q:'Which event on the timeline happened LAST?',
+  o:['He became mayor of San Antonio','He led soldiers at San Jacinto','The town of Seguin was named for him'],a:0,
+  why:'Correct! 1841 is the latest year on the timeline.'},
+ {tag:'Bonus: Two meanings',scene:'🏅🙇',q:'"Named in his HONOR." Here, honor means\u2026',
+  o:['a good grade on a test','to keep a promise','to show respect for someone'],a:2,
+  why:'Great! Honor has more than one meaning. Here it means showing respect.'},
+ {tag:'Bonus: Think it through',scene:'🤔🐎',q:'Why was it a GOOD thing for the Texans that Juan rode out?',
+  o:['He could tell others the Alamo needed help, and he later fought at San Jacinto','He took the horses away from the army','He got to see San Antonio again'],a:0,
+  why:'Exactly! He carried the message and lived to help Texas win at San Jacinto.'}
+];
+let round='main',list=Q,i=0,score=0,mainScore=0;
+const card=document.getElementById('card'),trail=document.getElementById('trail'),stars=document.getElementById('stars');
+function drawTrail(){trail.innerHTML=list.map((_,k)=>`<span class="step ${k<i?'done':k===i?'on':''}"></span>`).join('')+'<span aria-hidden="true">🐎</span>'}
+function smsHref(t){t=encodeURIComponent(t);const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);return ios?`sms:&body=${t}`:`sms:?&body=${t}`}
+function log(e,s,t){if(window.studyLog)studyLog(e,s,t)}
+function sendBtn(text){return `<a class="send" href="${smsHref(text)}">Send Dad my score</a>`}
+function mainEnd(){
+  mainScore=score;log('finish',score,Q.length);
+  try{localStorage.setItem('tejanoTimelineBest',Math.max(score,+localStorage.getItem('tejanoTimelineBest')||0))}catch(e){}
+  card.innerHTML=`<span class="tag">Ride complete!</span><p class="q">You got ${score} of ${Q.length} stars! ${score>=4?'🌟 Super reader!':'🐎 Nice reading ride!'}</p><p class="ask">Want 5 bonus questions?</p><div class="choice"><button class="yes" id="yes">Yes, more! 🚀</button><button class="no" id="no">I'm done</button></div>`;
+  document.getElementById('yes').onclick=()=>{log('extra_yes');round='bonus';list=B;i=0;score=0;stars.textContent='⭐ 0';show()};
+  document.getElementById('no').onclick=()=>{log('extra_no');
+    card.innerHTML=`<span class="tag">All done!</span><p class="q">You got ${mainScore} of ${Q.length} stars! Great reading today 📖</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} stars on Tejano Hero Timeline 🎉`)};
+  document.getElementById('yes').focus();
+}
+function bonusEnd(){
+  log('extra_finish',score,B.length);
+  card.innerHTML=`<span class="tag">Bonus done!</span><p class="q">Bonus round: ${score} of ${B.length} stars! ${score>=4?'🏆 Timeline champ!':'💪 Way to keep going!'}</p><p class="intro">Main round: ${mainScore} of ${Q.length}</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} on Tejano Hero Timeline and ${score}/${B.length} on the bonus round 🎉`);
+}
+function show(){
+  drawTrail();
+  if(i>=list.length){return round==='main'?mainEnd():bonusEnd()}
+  const x=list[i];
+  card.innerHTML=`<span class="tag">${x.tag}</span><div class="scene" aria-hidden="true">${x.scene}</div><p class="q">${x.q}</p><div class="opts">${x.o.map((t,k)=>`<button class="opt" data-k="${k}">${t}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><button class="next" id="next" hidden>Next ➜</button>`;
+  let done=false,first=true;
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(done)return;const k=+b.dataset.k;
+    if(k===x.a){done=true;b.classList.add('right');if(first){score++;stars.textContent='⭐ '+score}
+      document.getElementById('fb').textContent=x.why;const n=document.getElementById('next');n.hidden=false;n.focus()}
+    else{first=false;b.classList.add('wrong');b.disabled=true;document.getElementById('fb').textContent='Hmm, not quite. Try another one!'}
+  });
+  document.getElementById('next').onclick=()=>{i++;show()};
+}
+show();
+</script>
+</body>
+</html>
