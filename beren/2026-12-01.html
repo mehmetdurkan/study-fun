@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beren's Night Notes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* One phone column: hero, pedigree diagram, 5 taps, score */
+:root{
+  --bg:#eef8f6; --card:#ffffff; --fg:#14302c; --muted:#557570;
+  --accent:#0f8f80; --accent2:#e98a2b; --good:#1aa37a; --bad:#c43a52; --line:#d3ebe6;
+  --display:"Fredoka","Nunito",system-ui,sans-serif; --body:"Nunito",system-ui,sans-serif;
+  color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1d1b; --card:#172a27; --fg:#e7f6f3; --muted:#a3c4be;
+  --accent:#3fd0bd; --accent2:#ffb15c; --good:#3ccf9e; --bad:#ff6b7d; --line:#2a433f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1d1b; --card:#172a27; --fg:#e7f6f3; --muted:#a3c4be;
+  --accent:#3fd0bd; --accent2:#ffb15c; --good:#3ccf9e; --bad:#ff6b7d; --line:#2a433f; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;
+  padding:max(20px,env(safe-area-inset-top,0px)) 16px 40px}
+[hidden]{display:none!important}
+.wrap{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.tag{font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2)}
+h1{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.15;margin:4px 0 6px;text-wrap:balance}
+p{margin:0}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:var(--body);fill:var(--fg);font-size:13px}
+.q{display:flex;flex-direction:column;gap:10px}
+.num{font-family:var(--display);font-size:13px;color:var(--muted)}
+.prompt{font-weight:800;font-size:18px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{flex:1 1 30%;font:inherit;font-weight:800;font-size:18px;min-height:52px;padding:10px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.opts button.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 15%,transparent)}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.opts button:disabled{cursor:default}
+.why{padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.score{text-align:center}
+.big{font-family:var(--display);font-size:44px;font-weight:700;color:var(--accent)}
+.send{display:inline-flex;align-items:center;justify-content:center;margin-top:6px;width:100%;min-height:52px;padding:10px 16px;border-radius:14px;text-decoration:none;font-family:var(--display);font-weight:600;font-size:18px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.foot{text-align:center;font-size:13px;color:var(--muted)}
+button:focus-visible,.send:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="card">
+    <span class="tag">Biology · 2-minute quiz</span>
+    <h1>Read the family tree 🌙</h1>
+    <p>A pedigree is a family tree for one trait. Learn to read it here before your pedigree project. 5 quick taps, then sleep.</p>
+  </section>
+  <section class="card">
+    <svg viewBox="0 0 340 200" role="img" aria-label="Pedigree. Generation one: an unshaded square (father) and an unshaded circle (mother) joined by a line. Generation two, their three children: an unshaded square, a shaded circle, and an unshaded square. Key: square is male, circle is female, shaded means the person shows the trait.">
+      <text x="8" y="45" font-weight="800">I</text>
+      <text x="8" y="125" font-weight="800">II</text>
+      <rect x="88" y="28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="222" cy="40" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
+      <line x1="112" y1="40" x2="210" y2="40" stroke="currentColor" stroke-width="2"/>
+      <line x1="161" y1="40" x2="161" y2="82" stroke="currentColor" stroke-width="2"/>
+      <line x1="80" y1="82" x2="242" y2="82" stroke="currentColor" stroke-width="2"/>
+      <line x1="80" y1="82" x2="80" y2="108" stroke="currentColor" stroke-width="2"/>
+      <line x1="161" y1="82" x2="161" y2="108" stroke="currentColor" stroke-width="2"/>
+      <line x1="242" y1="82" x2="242" y2="108" stroke="currentColor" stroke-width="2"/>
+      <rect x="68" y="108" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="161" cy="120" r="12" fill="#e98a2b" stroke="currentColor" stroke-width="2"/>
+      <rect x="230" y="108" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"/>
+      <rect x="20" y="160" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="40" y="172">male</text>
+      <circle cx="107" cy="167" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="120" y="172">female</text>
+      <circle cx="197" cy="167" r="7" fill="#e98a2b" stroke="currentColor" stroke-width="1.5"/><text x="210" y="172">shows the trait</text>
+      <text x="20" y="194">Horizontal line between two people = parents</text>
+    </svg>
+  </section>
+  <section class="card q" id="game"></section>
+  <section class="card score" id="done" hidden>
+    <div class="big" id="big"></div>
+    <p id="msg"></p>
+    <a class="send" id="sendScore" href="#">Send Dad my score</a>
+  </section>
+  <p class="foot">Review only. Sleep well!</p>
+</div>
+<script src="../assets/log.js"></script>
+<script src="../assets/wish.js"></script>
+<script>
+const Q=[
+ {p:'In a pedigree, a square stands for…',o:['a female','a male','a carrier'],a:1,why:'Squares are males, circles are females.'},
+ {p:'What does a shaded (filled) shape mean?',o:['That person shows the trait','That person has died','That person is the oldest'],a:0,why:'Shaded means the trait shows in that person (their phenotype).'},
+ {p:'In the tree, neither parent shows the trait, but their daughter does. The trait is most likely…',o:['dominant','recessive'],a:1,why:'A recessive trait can hide in parents who carry one copy and show up in a child who gets two.'},
+ {p:'Then the two parents must both be…',o:['AA','Aa (carriers)','aa'],a:1,why:'Each parent passed one hidden a to the daughter (aa), but each also has an A, so neither shows it.'},
+ {p:'Two carriers (Aa × Aa) have another child. Chance the child shows the trait?',o:['1 in 4','1 in 2','3 in 4'],a:0,why:'Punnett square: AA, Aa, Aa, aa. Only aa shows a recessive trait, so 1 in 4 (25%).'}
+];
+let i=0,score=0;const g=document.getElementById('game');
+function smsHref(t){t=encodeURIComponent(t);const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);return ios?`sms:&body=${t}`:`sms:?&body=${t}`}
+function show(){
+  if(i>=Q.length){g.hidden=true;const d=document.getElementById('done');d.hidden=false;
+    document.getElementById('big').textContent=`${score}/${Q.length}`;
+    document.getElementById('msg').textContent=score>=4?'Nice! You can read a pedigree.':'Good practice. Look at the key one more time before bed.';
+    document.getElementById('sendScore').href=smsHref(`Beren here: ${score}/${Q.length} on tonight's Biology pedigree quiz`);
+    if(window.studyLog)studyLog('finish',score,Q.length);
+    try{localStorage.setItem('nn-2026-12-01',score)}catch(e){}return}
+  const x=Q[i];
+  g.innerHTML=`<span class="num">${i+1} of ${Q.length}</span><p class="prompt">${x.p}</p><div class="opts">${x.o.map((t,k)=>`<button data-k="${k}">${t}</button>`).join('')}</div><p class="why" id="why" hidden></p>`;
+  g.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.k;g.querySelectorAll('.opts button').forEach(z=>z.disabled=true);
+    g.querySelector(`[data-k="${x.a}"]`).classList.add('right');
+    if(k===x.a)score++;else b.classList.add('wrong');
+    const w=document.getElementById('why');w.hidden=false;w.textContent=(k===x.a?'✅ ':'Almost! ')+x.why;
+    setTimeout(()=>{i++;show()},1800);
+  });
+}
+show();
+</script>
+</body>
+</html>
