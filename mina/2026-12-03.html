@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Matter Detective</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{
+  --bg:#eef5fb; --paper:#ffffff; --ink:#1b2a3a; --muted:#566b80;
+  --accent:#2a6fb0; --accent-ink:#fff; --sun:#ffd34d; --sun-ink:#3a2a00;
+  --good:#1f9d63; --good-bg:#dcf5e8; --bad:#c9432b; --bad-bg:#fde4de; --line:#d3e2ef;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif; color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;
+  padding:max(20px,env(safe-area-inset-top,0px)) 16px 40px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.back{color:var(--muted);font-weight:800;text-decoration:none;font-size:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-size:clamp(28px,6vw,38px);margin:0}
+.stars{font-family:var(--display);font-size:22px;color:var(--muted)}
+.intro{margin:0;color:var(--muted)}
+.trail{display:flex;gap:6px;align-items:center}
+.step{flex:1;height:12px;border-radius:999px;background:var(--line)}
+.step.on{background:var(--sun)} .step.done{background:var(--good)}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.tag{align-self:flex-start;background:var(--sun);color:var(--sun-ink);font-weight:800;font-size:14px;border-radius:999px;padding:2px 12px}
+.q{font-family:var(--display);font-size:23px;font-weight:600;margin:0}
+.scene{font-size:54px;text-align:center;line-height:1.1}
+.opts{display:flex;flex-direction:column;gap:10px}
+button.opt{font:inherit;font-weight:800;text-align:left;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:56px;cursor:pointer}
+button.opt:focus-visible,.next:focus-visible,.send:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+button.opt.right{background:var(--good-bg);border-color:var(--good)}
+button.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.fb{margin:0;font-weight:700;min-height:1.4em}
+.next,.send{font:inherit;font-family:var(--display);font-size:22px;font-weight:700;border:0;border-radius:18px;padding:16px;background:var(--accent);color:var(--accent-ink);text-align:center;text-decoration:none;cursor:pointer}
+.next[hidden]{display:none}
+.ask{font-family:var(--display);font-size:22px;font-weight:600;margin:0}
+.choice{display:flex;flex-direction:column;gap:12px}
+.choice button{font:inherit;font-family:var(--display);font-size:24px;font-weight:700;min-height:64px;border-radius:18px;border:0;cursor:pointer}
+.yes{background:var(--sun);color:var(--sun-ink)}
+.no{background:var(--paper);color:var(--ink);border:2px solid var(--line)!important}
+.choice button:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
+.talk{background:var(--paper);border:2px dashed var(--line);border-radius:18px;padding:16px}
+.talk h2{font-family:var(--display);font-size:20px;margin:0 0 6px}
+.talk p{margin:0}
+.story{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px 20px}
+.story h2{font-family:var(--display);font-size:21px;margin:0 0 8px}
+.story p{margin:0 0 10px}.story p:last-child{margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Mina's activities</a>
+  <header><h1>🔍 Matter Detective</h1><span class="stars" id="stars">⭐ 0</span></header>
+  <p class="intro">Detectives sort things by their clues: magnets, floating, solid or liquid, mass and temperature. Crack 5 clues!</p>
+  <div class="trail" id="trail"></div>
+  <div class="card" id="card"></div>
+  <div class="talk"><h2>💬 Dinner-table question</h2><p>Pick 5 things in the kitchen. Guess first: will each one float or sink? Then test them in a bowl of water!</p></div>
+</div>
+<script src="../assets/log.js"></script>
+<script src="../assets/more.js"></script>
+<script>
+const Q=[
+ {tag:'Clue 1: Magnet test',scene:'🧲📎',q:'You hold a magnet over a paper clip, a plastic spoon and a wooden pencil. Which one jumps up to the magnet?',
+  o:['The plastic spoon','The steel paper clip','The wooden pencil'],a:1,
+  why:'Yes! Magnets pull on some metals like steel and iron. Plastic and wood are not magnetic.'},
+ {tag:'Clue 2: Float or sink',scene:'🪵🪙💧',q:'You drop a cork and a coin into a bowl of water. The coin sinks. What does the cork do?',
+  o:['It floats on top','It sinks faster than the coin','It dissolves'],a:0,
+  why:'Right! The cork is less dense than water, so it floats. The coin is more dense, so it sinks.'},
+ {tag:'Clue 3: Solid, liquid or gas?',scene:'🍲♨️',q:'Hot soup has steam rising off it. What state of matter is the steam?',
+  o:['Solid','Liquid','Gas'],a:2,
+  why:'Correct! Steam is water as a gas. It spreads out to fill the space around it.'},
+ {tag:'Clue 4: Pick the tool',scene:'⚖️🍎',q:'A detective wants to find the MASS of an apple. Which tool should she use?',
+  o:['A balance or a digital scale','A thermometer','A meter stick'],a:0,
+  why:'Great! A balance or scale measures mass. A thermometer measures temperature, and a meter stick measures length.'},
+ {tag:'Clue 5: Hot or cold',scene:'🌡️☕🧊',q:'One cup reads 60 °C on the thermometer. The other reads 5 °C. Which cup is the hot cocoa?',
+  o:['The 5 °C cup','The 60 °C cup','You cannot tell from a thermometer'],a:1,
+  why:'Yes! A bigger number on a Celsius thermometer means a higher temperature, so 60 °C is the warm cocoa.'}
+];
+const B=[
+ {tag:'Bonus: What did she test?',scene:'🔩📎🧽',q:'A detective holds a magnet near a nail, a paper clip, an eraser and a sponge. Only the nail and the paper clip stick. Which property did she test?',
+  o:['Magnetism','Temperature','Physical state'],a:0,
+  why:'Right! Checking what a magnet pulls is a test of magnetism.'},
+ {tag:'Bonus: Big log, small rock',scene:'🪵🪨🌊',q:'A huge log floats in the lake, but a tiny pebble sinks. What does that show?',
+  o:['Big things always sink','Floating depends on what an object is made of, not just its size','Small things always float'],a:1,
+  why:'Great thinking! Wood is less dense than water and rock is more dense. Size alone does not decide it.'},
+ {tag:'Bonus: Melting',scene:'🧊✋💧',q:'An ice cube melts in your warm hand. What change of state happened?',
+  o:['Liquid to gas','Solid to liquid','Gas to solid'],a:1,
+  why:'Yes! The solid ice warmed up and became liquid water.'},
+ {tag:'Bonus: Balance',scene:'⚖️🍎🍡',q:'You put an apple on one side of a balance and a marshmallow on the other. The apple side goes DOWN. Which has more mass?',
+  o:['The marshmallow','The apple','They have the same mass'],a:1,
+  why:'Correct! The side with more mass goes down, so the apple has more mass.'},
+ {tag:'Bonus: Pour it out',scene:'🥛➡️🥣',q:'You pour juice from a tall glass into a wide bowl. What happens to the juice?',
+  o:['It keeps the shape of the glass','It takes the shape of the bowl, and the amount stays the same','It turns into a solid'],a:1,
+  why:'Right! A liquid takes the shape of its container, but the amount of liquid does not change.'}
+];
+let round='main',list=Q,i=0,score=0,mainScore=0;
+const card=document.getElementById('card'),trail=document.getElementById('trail'),stars=document.getElementById('stars');
+function drawTrail(){trail.innerHTML=list.map((_,k)=>`<span class="step ${k<i?'done':k===i?'on':''}"></span>`).join('')+'<span aria-hidden="true">🔍</span>'}
+function smsHref(t){t=encodeURIComponent(t);const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);return ios?`sms:&body=${t}`:`sms:?&body=${t}`}
+function log(e,s,t){if(window.studyLog)studyLog(e,s,t)}
+function sendBtn(text){return `<a class="send" href="${smsHref(text)}">Send Dad my score</a>`}
+function mainEnd(){
+  mainScore=score;log('finish',score,Q.length);
+  try{localStorage.setItem('matterDetectiveBest',Math.max(score,+localStorage.getItem('matterDetectiveBest')||0))}catch(e){}
+  card.innerHTML=`<span class="tag">Case closed!</span><p class="q">You got ${score} of ${Q.length} stars! ${score>=4?'🌟 Super detective!':'💪 Nice sleuthing!'}</p><p class="ask">Want 5 bonus questions?</p><div class="choice"><button class="yes" id="yes">Yes, more! 🚀</button><button class="no" id="no">I'm done</button></div>`;
+  document.getElementById('yes').onclick=()=>{log('extra_yes');round='bonus';list=B;i=0;score=0;stars.textContent='⭐ 0';show()};
+  document.getElementById('no').onclick=()=>{log('extra_no');
+    card.innerHTML=`<span class="tag">All done!</span><p class="q">You got ${mainScore} of ${Q.length} stars! Great science today 🔬</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} stars on Matter Detective 🎉`)};
+  document.getElementById('yes').focus();
+}
+function bonusEnd(){
+  log('extra_finish',score,B.length);
+  card.innerHTML=`<span class="tag">Bonus done!</span><p class="q">Bonus round: ${score} of ${B.length} stars! ${score>=4?'🏆 Detective boss!':'🔍 Way to keep going!'}</p><p class="intro">Main round: ${mainScore} of ${Q.length}</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} on Matter Detective and ${score}/${B.length} on the bonus round 🎉`);
+}
+function show(){
+  drawTrail();
+  if(i>=list.length){return round==='main'?mainEnd():bonusEnd()}
+  const x=list[i];
+  card.innerHTML=`<span class="tag">${x.tag}</span><div class="scene" aria-hidden="true">${x.scene}</div><p class="q">${x.q}</p><div class="opts">${x.o.map((t,k)=>`<button class="opt" data-k="${k}">${t}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><button class="next" id="next" hidden>Next ➜</button>`;
+  let done=false,first=true;
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(done)return;const k=+b.dataset.k;
+    if(k===x.a){done=true;b.classList.add('right');if(first){score++;stars.textContent='⭐ '+score}
+      document.getElementById('fb').textContent=x.why;const n=document.getElementById('next');n.hidden=false;n.focus()}
+    else{first=false;b.classList.add('wrong');b.disabled=true;document.getElementById('fb').textContent='Hmm, not quite. Try another one!'}
+  });
+  document.getElementById('next').onclick=()=>{i++;show()};
+}
+show();
+</script>
+</body>
+</html>
