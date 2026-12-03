@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beren's Night Notes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* One phone column: hero, two-triangle diagram, 5 true/myth taps, score */
+:root{
+  --bg:#eef8f6; --card:#ffffff; --fg:#14302c; --muted:#557570;
+  --accent:#0f8f80; --accent2:#e98a2b; --good:#1aa37a; --bad:#c43a52; --line:#d3ebe6;
+  --display:"Fredoka","Nunito",system-ui,sans-serif; --body:"Nunito",system-ui,sans-serif;
+  color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1d1b; --card:#172a27; --fg:#e7f6f3; --muted:#a3c4be;
+  --accent:#3fd0bd; --accent2:#ffb15c; --good:#3ccf9e; --bad:#ff6b7d; --line:#2a433f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1d1b; --card:#172a27; --fg:#e7f6f3; --muted:#a3c4be;
+  --accent:#3fd0bd; --accent2:#ffb15c; --good:#3ccf9e; --bad:#ff6b7d; --line:#2a433f; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;
+  padding:max(20px,env(safe-area-inset-top,0px)) 16px 40px}
+[hidden]{display:none!important}
+.wrap{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.tag{font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2)}
+h1{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.15;margin:4px 0 6px;text-wrap:balance}
+p{margin:0}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:var(--body);fill:var(--fg);font-size:13px}
+.q{display:flex;flex-direction:column;gap:10px}
+.num{font-family:var(--display);font-size:13px;color:var(--muted)}
+.prompt{font-weight:800;font-size:18px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{flex:1 1 30%;font:inherit;font-weight:800;font-size:18px;min-height:52px;padding:10px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.opts button.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 15%,transparent)}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.opts button:disabled{cursor:default}
+.why{padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.score{text-align:center}
+.big{font-family:var(--display);font-size:44px;font-weight:700;color:var(--accent)}
+.send{display:inline-flex;align-items:center;justify-content:center;margin-top:6px;width:100%;min-height:52px;padding:10px 16px;border-radius:14px;text-decoration:none;font-family:var(--display);font-weight:600;font-size:18px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.foot{text-align:center;font-size:13px;color:var(--muted)}
+button:focus-visible,.send:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="card">
+    <span class="tag">Geometry · fact or myth</span>
+    <h1>Twins or not? 🌙</h1>
+    <p>Friday's quiz is on similar triangles. 5 quick claims: tap True or Myth, then sleep.</p>
+  </section>
+  <section class="card">
+    <svg viewBox="0 0 340 170" role="img" aria-label="A small triangle with sides 3, 4, 5 and a big triangle with sides 6, 8, 10. Every side is doubled, scale factor 2. The three similarity shortcuts are AA, SSS similarity and SAS similarity.">
+      <polygon points="20,110 84,110 20,62" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="46" y="128" font-weight="800">4</text><text x="6" y="90" font-weight="800">3</text><text x="56" y="82" font-weight="800">5</text>
+      <polygon points="160,140 288,140 160,44" fill="none" stroke="#0f8f80" stroke-width="2.5"/>
+      <text x="218" y="158" font-weight="800" fill="#0f8f80">8</text><text x="144" y="96" font-weight="800" fill="#0f8f80">6</text><text x="230" y="86" font-weight="800" fill="#0f8f80">10</text>
+      <text x="98" y="104" font-weight="800" fill="#e98a2b">× 2 →</text>
+      <text x="6" y="164">Shortcuts: <tspan font-weight="800" fill="#0f8f80">AA · SSS~ · SAS~</tspan></text>
+    </svg>
+  </section>
+  <section class="card q" id="game"></section>
+  <section class="card score" id="done" hidden>
+    <div class="big" id="big"></div>
+    <p id="msg"></p>
+    <a class="send" id="sendScore" href="#">Send Dad my score</a>
+  </section>
+  <p class="foot">Review only. Sleep well!</p>
+</div>
+<script src="../assets/log.js"></script>
+<script src="../assets/wish.js"></script>
+<script>
+const Q=[
+ {p:'Two pairs of angles match, so the triangles are similar.',o:['True','Myth'],a:0,why:'That is AA. If two angles match, the third one has to match too.'},
+ {p:'Triangles with sides 3, 4, 5 and 6, 8, 10 are similar.',o:['True','Myth'],a:0,why:'Every side doubles (6/3 = 8/4 = 10/5 = 2). That is SSS~.'},
+ {p:'Triangles with sides 2, 3, 4 and 4, 6, 9 are similar.',o:['True','Myth'],a:1,why:'4/2 = 2 and 6/3 = 2, but 9/4 = 2.25. One ratio breaks it, so not similar.'},
+ {p:'Sides 4 and 6 with a 50° angle between them, and sides 6 and 9 with a 50° angle between them: similar.',o:['True','Myth'],a:0,why:'6/4 = 9/6 = 1.5 and the angle between them matches. That is SAS~.'},
+ {p:'A line parallel to one side of a triangle cuts the other two sides into equal pieces.',o:['True','Myth'],a:1,why:'Not equal, proportional. Triangle Proportionality: the pieces keep the same ratio on both sides.'}
+];
+let i=0,score=0;const g=document.getElementById('game');
+function smsHref(t){t=encodeURIComponent(t);const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);return ios?`sms:&body=${t}`:`sms:?&body=${t}`}
+function show(){
+  if(i>=Q.length){g.hidden=true;const d=document.getElementById('done');d.hidden=false;
+    document.getElementById('big').textContent=`${score}/${Q.length}`;
+    document.getElementById('msg').textContent=score>=4?'Nice! You can spot similar triangles. Friday is yours.':'Good practice. One more look at AA, SSS~ and SAS~ before bed.';
+    document.getElementById('sendScore').href=smsHref(`Beren here: ${score}/${Q.length} on tonight's Geometry similar triangles note`);
+    if(window.studyLog)studyLog('finish',score,Q.length);
+    try{localStorage.setItem('nn-2026-12-02',score)}catch(e){}return}
+  const x=Q[i];
+  g.innerHTML=`<span class="num">${i+1} of ${Q.length}</span><p class="prompt">${x.p}</p><div class="opts">${x.o.map((t,k)=>`<button data-k="${k}">${t}</button>`).join('')}</div><p class="why" id="why" hidden></p>`;
+  g.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.k;g.querySelectorAll('.opts button').forEach(z=>z.disabled=true);
+    g.querySelector(`[data-k="${x.a}"]`).classList.add('right');
+    if(k===x.a)score++;else b.classList.add('wrong');
+    const w=document.getElementById('why');w.hidden=false;w.textContent=(k===x.a?'✅ ':'Almost! ')+x.why;
+    setTimeout(()=>{i++;show()},2200);
+  });
+}
+show();
+</script>
+</body>
+</html>
