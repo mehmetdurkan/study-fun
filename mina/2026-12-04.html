@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Who Am I? Texas Heroes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{
+  --bg:#eef5fb; --paper:#ffffff; --ink:#1b2a3a; --muted:#566b80;
+  --accent:#2a6fb0; --accent-ink:#fff; --sun:#ffd34d; --sun-ink:#3a2a00;
+  --good:#1f9d63; --good-bg:#dcf5e8; --bad:#c9432b; --bad-bg:#fde4de; --line:#d3e2ef;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif; color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;
+  padding:max(20px,env(safe-area-inset-top,0px)) 16px 40px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.back{color:var(--muted);font-weight:800;text-decoration:none;font-size:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-size:clamp(28px,6vw,38px);margin:0}
+.stars{font-family:var(--display);font-size:22px;color:var(--muted)}
+.intro{margin:0;color:var(--muted)}
+.trail{display:flex;gap:6px;align-items:center}
+.step{flex:1;height:12px;border-radius:999px;background:var(--line)}
+.step.on{background:var(--sun)} .step.done{background:var(--good)}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.tag{align-self:flex-start;background:var(--sun);color:var(--sun-ink);font-weight:800;font-size:14px;border-radius:999px;padding:2px 12px}
+.q{font-family:var(--display);font-size:23px;font-weight:600;margin:0}
+.scene{font-size:54px;text-align:center;line-height:1.1}
+.opts{display:flex;flex-direction:column;gap:10px}
+button.opt{font:inherit;font-weight:800;text-align:left;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:56px;cursor:pointer}
+button.opt:focus-visible,.next:focus-visible,.send:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+button.opt.right{background:var(--good-bg);border-color:var(--good)}
+button.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.fb{margin:0;font-weight:700;min-height:1.4em}
+.next,.send{font:inherit;font-family:var(--display);font-size:22px;font-weight:700;border:0;border-radius:18px;padding:16px;background:var(--accent);color:var(--accent-ink);text-align:center;text-decoration:none;cursor:pointer}
+.next[hidden]{display:none}
+.ask{font-family:var(--display);font-size:22px;font-weight:600;margin:0}
+.choice{display:flex;flex-direction:column;gap:12px}
+.choice button{font:inherit;font-family:var(--display);font-size:24px;font-weight:700;min-height:64px;border-radius:18px;border:0;cursor:pointer}
+.yes{background:var(--sun);color:var(--sun-ink)}
+.no{background:var(--paper);color:var(--ink);border:2px solid var(--line)!important}
+.choice button:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
+.talk{background:var(--paper);border:2px dashed var(--line);border-radius:18px;padding:16px}
+.talk h2{font-family:var(--display);font-size:20px;margin:0 0 6px}
+.talk p{margin:0}
+.story{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px 20px}
+.story h2{font-family:var(--display);font-size:21px;margin:0 0 8px}
+.story p{margin:0 0 10px}.story p:last-child{margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Mina's activities</a>
+  <header><h1>🤠 Who Am I? Texas Heroes</h1><span class="stars" id="stars">⭐ 0</span></header>
+  <p class="intro">People from the Texas Revolution are giving you clues about themselves. Read each clue and guess who is talking!</p>
+  <div class="trail" id="trail"></div>
+  <div class="card" id="card"></div>
+  <div class="talk"><h2>💬 Dinner-table question</h2><p>Play "Who am I?" at dinner: give clues about a Texas hero and let your family guess. Which hero would you most like to meet, and why?</p></div>
+</div>
+<script src="../assets/log.js"></script>
+<script src="../assets/more.js"></script>
+<script>
+const Q=[
+ {tag:'Mystery 1',scene:'👩‍👧🏚️',q:'"I was inside the Alamo with my baby daughter. After the battle, Santa Anna let us go, and I carried the news to Sam Houston\'s army." Who am I?',
+  o:['Susanna Dickinson','Ann Richards','Juan Seguín'],a:0,
+  why:'Yes! Susanna Dickinson survived the Alamo and told the Texian army what had happened there.'},
+ {tag:'Mystery 2',scene:'✉️🏰',q:'"I was the young commander at the Alamo. I wrote a famous letter asking for help that ended with the words Victory or Death." Who am I?',
+  o:['Stephen F. Austin','William B. Travis','Anson Jones'],a:1,
+  why:'Right! William B. Travis wrote his letter "To the People of Texas" while the Alamo was surrounded.'},
+ {tag:'Mystery 3',scene:'🖋️📜',q:'"I signed the Texas Declaration of Independence and became the first vice president of the new Republic of Texas." Who am I?',
+  o:['Lorenzo de Zavala','Davy Crockett','Santa Anna'],a:0,
+  why:'Correct! Lorenzo de Zavala helped write the rules for the new republic and served as its first vice president.'},
+ {tag:'Mystery 4',scene:'🎖️🐎',q:'"I was the president and top general of Mexico. I led my army to the Alamo, but I was captured after the Battle of San Jacinto." Who am I?',
+  o:['Sam Houston','James Bowie','Antonio López de Santa Anna'],a:2,
+  why:'Yes! Santa Anna led the Mexican army. After San Jacinto, he was taken prisoner.'},
+ {tag:'Mystery 5',scene:'🌵📜',q:'"I was born in San Antonio. I was one of only two Texas-born men who signed the Texas Declaration of Independence." Who am I?',
+  o:['William B. Travis','José Antonio Navarro','Susanna Dickinson'],a:1,
+  why:'Great! José Antonio Navarro was a Tejano leader who later helped Texas become a state too.'}
+];
+const B=[
+ {tag:'Bonus mystery 1',scene:'🔪🛏️',q:'"A big knife is named after me. I shared command at the Alamo, but I was very sick in bed during the battle." Who am I?',
+  o:['James Bowie','Mirabeau Lamar','Lorenzo de Zavala'],a:0,
+  why:'Right! James Bowie was famous for the Bowie knife and fought at the Alamo.'},
+ {tag:'Bonus mystery 2',scene:'🧢🎻',q:'"I was a frontiersman and a congressman from Tennessee. I came to Texas and died defending the Alamo." Who am I?',
+  o:['Anson Jones','David Crockett','José Antonio Navarro'],a:1,
+  why:'Yes! David "Davy" Crockett was already famous before he came to Texas.'},
+ {tag:'Bonus mystery 3',scene:'🐎💨',q:'"I was a Tejano rancher from Victoria. I led a group of riders for Texas and rode out to warn people that Santa Anna\'s army was coming." Who am I?',
+  o:['Santa Anna','Susanna Dickinson','Plácido Benavides'],a:2,
+  why:'Correct! Plácido Benavides is sometimes called "the Paul Revere of Texas."'},
+ {tag:'Bonus mystery 4',scene:'💣🚩',q:'"I am a small cannon in Gonzales. Mexican soldiers came to take me back, and the Texians waved a flag that said COME AND TAKE IT." What did I start?',
+  o:['The first battle of the Texas Revolution','The end of the Texas Revolution','The building of the Alamo'],a:0,
+  why:'Yes! The Battle of Gonzales in October 1835 was the first fight of the Texas Revolution.'},
+ {tag:'Bonus mystery 5',scene:'⭐🇺🇸',q:'"I was the LAST president of the Republic of Texas. While I led, Texas joined the United States." Who am I?',
+  o:['Sam Houston','Anson Jones','William B. Travis'],a:1,
+  why:'Great! Anson Jones was the last president. In 1845 Texas became a state.'}
+];
+let round='main',list=Q,i=0,score=0,mainScore=0;
+const card=document.getElementById('card'),trail=document.getElementById('trail'),stars=document.getElementById('stars');
+function drawTrail(){trail.innerHTML=list.map((_,k)=>`<span class="step ${k<i?'done':k===i?'on':''}"></span>`).join('')+'<span aria-hidden="true">🤠</span>'}
+function smsHref(t){t=encodeURIComponent(t);const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);return ios?`sms:&body=${t}`:`sms:?&body=${t}`}
+function log(e,s,t){if(window.studyLog)studyLog(e,s,t)}
+function sendBtn(text){return `<a class="send" href="${smsHref(text)}">Send Dad my score</a>`}
+function mainEnd(){
+  mainScore=score;log('finish',score,Q.length);
+  try{localStorage.setItem('whoAmITexasBest',Math.max(score,+localStorage.getItem('whoAmITexasBest')||0))}catch(e){}
+  card.innerHTML=`<span class="tag">All 5 solved!</span><p class="q">You got ${score} of ${Q.length} stars! ${score>=4?'🌟 Texas history star!':'💪 Nice guessing!'}</p><p class="ask">Want 5 bonus questions?</p><div class="choice"><button class="yes" id="yes">Yes, more! 🚀</button><button class="no" id="no">I'm done</button></div>`;
+  document.getElementById('yes').onclick=()=>{log('extra_yes');round='bonus';list=B;i=0;score=0;stars.textContent='⭐ 0';show()};
+  document.getElementById('no').onclick=()=>{log('extra_no');
+    card.innerHTML=`<span class="tag">All done!</span><p class="q">You got ${mainScore} of ${Q.length} stars! Great history today 🤠</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} stars on Who Am I? Texas Heroes 🎉`)};
+  document.getElementById('yes').focus();
+}
+function bonusEnd(){
+  log('extra_finish',score,B.length);
+  card.innerHTML=`<span class="tag">Bonus done!</span><p class="q">Bonus round: ${score} of ${B.length} stars! ${score>=4?'🏆 History boss!':'🤠 Way to keep going!'}</p><p class="intro">Main round: ${mainScore} of ${Q.length}</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} on Who Am I? Texas Heroes and ${score}/${B.length} on the bonus round 🎉`);
+}
+function show(){
+  drawTrail();
+  if(i>=list.length){return round==='main'?mainEnd():bonusEnd()}
+  const x=list[i];
+  card.innerHTML=`<span class="tag">${x.tag}</span><div class="scene" aria-hidden="true">${x.scene}</div><p class="q">${x.q}</p><div class="opts">${x.o.map((t,k)=>`<button class="opt" data-k="${k}">${t}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><button class="next" id="next" hidden>Next ➜</button>`;
+  let done=false,first=true;
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(done)return;const k=+b.dataset.k;
+    if(k===x.a){done=true;b.classList.add('right');if(first){score++;stars.textContent='⭐ '+score}
+      document.getElementById('fb').textContent=x.why;const n=document.getElementById('next');n.hidden=false;n.focus()}
+    else{first=false;b.classList.add('wrong');b.disabled=true;document.getElementById('fb').textContent='Hmm, not quite. Try another one!'}
+  });
+  document.getElementById('next').onclick=()=>{i++;show()};
+}
+show();
+</script>
+</body>
+</html>

@@ -6,6 +6,7 @@
 //   date:    the day the page went live, Central time, "YYYY-MM-DD"
 //   blurb:   one short line (optional)
 window.MINA_PAGES = [
+  {url:'2026-12-04.html', title:'Who Am I? Texas Heroes', subject:'social', date:'2026-12-04', blurb:'Texas Revolution heroes give you clues. Guess who is talking!'},
   {url:'2026-12-03.html', title:'Matter Detective', subject:'science', date:'2026-12-03', blurb:'Use magnets, water and a thermometer to crack 5 matter clues'},
   {url:'2026-12-02.html', title:'Sled Hill Number Line', subject:'math', date:'2026-12-02', blurb:'Find where 5 sleds stop on a decimal number line'},
   {url:'2026-12-01.html', title:'Tejano Hero Timeline', subject:'reading', date:'2026-12-01', blurb:'Read about Juan Segu\u00edn and use his timeline to crack 5 questions'},
