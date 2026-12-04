@@ -7,22 +7,22 @@
 <title>Script Drill</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap">
 <style>
-/* One phone column: hero, part chips, drill card (cue, hints, reveal, rate), results, full run */
+/* One phone column: hero, turn chips, drill card (handoff cue -> slide-by-slide lines -> rate), results, full run */
 :root{
   --bg:#eef2fb; --card:#ffffff; --fg:#15203a; --muted:#5a6685;
   --accent:#1f4fd1; --accent2:#e0a100; --good:#1aa37a; --mid:#d98a00; --bad:#e0485c; --line:#d8e0f2;
-  --cue:#f4f0ff; --cueline:#7b5cf0;
+  --cue:#f4f0ff; --cueline:#7b5cf0; --slide:#e8f4ef; --slideline:#1aa37a;
   --display:"Fredoka","Nunito",system-ui,sans-serif; --body:"Nunito",system-ui,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0e1424; --card:#161f36; --fg:#e8edf8; --muted:#9eabc8;
   --accent:#6f95ff; --accent2:#ffc83d; --good:#3ccf9e; --mid:#ffb547; --bad:#ff6b7d; --line:#28324f;
-  --cue:#211d3c; --cueline:#a48cff; color-scheme:dark}}
+  --cue:#211d3c; --cueline:#a48cff; --slide:#132a26; --slideline:#3ccf9e; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0e1424; --card:#161f36; --fg:#e8edf8; --muted:#9eabc8;
   --accent:#6f95ff; --accent2:#ffc83d; --good:#3ccf9e; --mid:#ffb547; --bad:#ff6b7d; --line:#28324f;
-  --cue:#211d3c; --cueline:#a48cff; color-scheme:dark}
+  --cue:#211d3c; --cueline:#a48cff; --slide:#132a26; --slideline:#3ccf9e; color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
@@ -45,31 +45,42 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:0 0 6px}
 .chip{font:inherit;font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;min-height:40px}
 .chip.on{border-color:var(--accent);color:var(--accent)}
 .chip .st{margin-left:4px}
-.cue{background:var(--cue);border-left:5px solid var(--cueline);border-radius:12px;padding:12px 14px;margin:10px 0}
-.cue small{display:block;font-weight:800;color:var(--cueline);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
-.cue q{font-style:italic;quotes:"\201C" "\201D"}
-.ptitle{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:4px}
-.ptitle b{font-family:var(--display);font-weight:600;font-size:19px}
-.ptitle span{font-size:14px;color:var(--muted);white-space:nowrap}
+.turnhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.turnhead b{font-family:var(--display);font-weight:600;font-size:20px}
+.turnhead span{font-size:14px;color:var(--muted);white-space:nowrap}
+.cue{background:var(--cue);border-left:5px solid var(--cueline);border-radius:12px;padding:12px 14px;margin:12px 0 0}
+.cue small,.slide small{display:block;font-weight:800;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.cue small{color:var(--cueline)}
+.cue .before{color:var(--muted);font-size:14.5px;font-style:italic}
+.cue .last{font-weight:800;font-style:italic}
+.watch{margin:8px 0 0;font-size:14.5px}
+.watch b{color:var(--cueline)}
+.slide{background:var(--slide);border-left:5px solid var(--slideline);border-radius:12px;padding:10px 14px;margin:12px 0 0}
+.slide small{color:var(--slideline)}
+.slide .st{font-family:var(--display);font-weight:600;font-size:18px}
+.slide .act{font-size:14px;color:var(--muted)}
 .btn{font:inherit;font-weight:800;font-size:15px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;min-height:44px}
 .btn:focus-visible,.chip:focus-visible,.tab:focus-visible,.rate:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.text{margin-top:12px;font-size:16.5px;line-height:1.6}
-.text p{margin:0 0 8px}
-.stage{display:block;font-size:13.5px;font-weight:800;color:var(--accent2);margin:0 0 8px}
-.letters{font-family:ui-monospace,Menlo,monospace;font-size:15px;letter-spacing:.04em;word-spacing:.25em}
+.say{margin:12px 0 0;font-size:17px;line-height:1.6}
 .keys{margin:10px 0 0;padding:10px 12px;border-radius:12px;border:1.5px dashed var(--line);font-size:14.5px}
 .keys b{color:var(--accent)}
-.timer{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
-.clock{font-family:var(--display);font-size:28px;font-weight:700;min-width:70px}
-.verdict{font-size:14px;font-weight:800}
+.note{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--accent2) 16%,transparent);font-size:13.5px}
+.outro{margin-top:14px;font-size:14px;color:var(--muted)}
+.outro b{color:var(--fg)}
+.dots{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dot.done{background:var(--good)} .dot.now{background:var(--accent)}
 .rates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .rate{font:inherit;font-weight:800;font-size:14.5px;padding:10px 6px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;min-height:56px}
 .rate.g{border-color:var(--good)} .rate.m{border-color:var(--mid)} .rate.b{border-color:var(--bad)}
 .score{text-align:center}
 .big{font-family:var(--display);font-size:44px;font-weight:700;color:var(--accent)}
 .send{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;width:100%;min-height:52px;padding:10px 16px;border-radius:14px;text-decoration:none;font-family:var(--display);font-weight:600;font-size:18px;color:#fff;background:linear-gradient(135deg,#1f4fd1,#5b3fd6)}
+.clock{font-family:var(--display);font-size:28px;font-weight:700;min-width:70px}
+.timer{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
 .splits{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:6px;text-align:left}
 .splits li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:4px;font-size:15px}
 .ok{color:var(--good)} .warn{color:var(--mid)}
@@ -82,8 +93,8 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:0 0 6px}
   <p style="margin:0"><a class="back" href="../">← Beren's activities</a></p>
   <header class="hero">
     <div class="tag">DECA · Tuesday</div>
-    <h1>Your 5 parts, cue by cue</h1>
-    <p>Read the line a teammate says right before you, say your part out loud, then check yourself. About 10 minutes. You're a good speaker, this is just reps. 🎤</p>
+    <h1>Know when you're on</h1>
+    <p>You speak in 5 turns. For each one: hear the teammate line that hands it to you, watch the slide change, then say your line. The slide title is your memory hook. 🎤</p>
   </header>
 
   <div class="tabs" role="tablist">
@@ -94,32 +105,41 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:0 0 6px}
   <!-- DRILL -->
   <section id="drill" class="wrap" style="gap:16px;margin:0">
     <div class="card">
-      <p class="hint" style="margin-bottom:8px">Pick a part, or go through all 5. Stars show how your last try went.</p>
+      <p class="hint" style="margin-bottom:8px">Pick a turn, or go through all 5 in order. Stars show how your last try went.</p>
       <div class="chips" id="chips"></div>
     </div>
 
     <div class="card" id="drillCard">
       <div class="hint" id="pos"></div>
-      <div class="cue"><small>Teammate says</small><q id="cueText"></q></div>
-      <div class="ptitle"><b id="pTitle"></b><span id="pTime"></span></div>
-      <p class="hint" style="margin-top:6px">Your turn. Say it out loud before you peek.</p>
+      <div class="turnhead"><b id="tTitle"></b><span id="tPages"></span></div>
 
-      <div class="timer">
-        <button class="btn" id="tBtn">▶ Time me</button>
-        <span class="clock" id="tClock">0:00</span>
-        <span class="verdict" id="tVerdict"></span>
+      <div class="cue" id="cueBox">
+        <small id="cueWho"></small>
+        <div class="before" id="cueBefore"></div>
+        <div class="last" id="cueLast"></div>
+        <p class="watch" id="cueWatch"></p>
       </div>
 
+      <div class="slide" id="slideBox">
+        <small id="slidePage"></small>
+        <div class="st" id="slideTitle"></div>
+        <div class="act" id="slideAct"></div>
+      </div>
+      <div class="dots" id="dots"></div>
+
+      <p class="hint" style="margin-top:10px" id="sayPrompt">Your line. Say it out loud before you peek.</p>
       <div class="row">
-        <button class="btn" id="hStart">Hint: first words</button>
-        <button class="btn" id="hLetters">First letters</button>
-        <button class="btn primary" id="hShow">Show my part</button>
+        <button class="btn" id="bKeys">Key points</button>
+        <button class="btn primary" id="bShow">Show my line</button>
+        <button class="btn primary" id="bNext" hidden>Next slide →</button>
       </div>
       <div class="keys" id="keys" hidden></div>
-      <div class="text" id="pText" aria-live="polite"></div>
+      <div class="say" id="say" aria-live="polite"></div>
+      <div class="note" id="note" hidden></div>
 
       <div id="rateBox" hidden>
-        <p class="hint" style="margin-top:12px">How did that go?</p>
+        <p class="outro" id="outro"></p>
+        <p class="hint" style="margin-top:12px">How did that whole turn go?</p>
         <div class="rates">
           <button class="rate g" data-r="3">🎯 Nailed it</button>
           <button class="rate m" data-r="2">👍 Almost</button>
@@ -143,21 +163,22 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:0 0 6px}
   <!-- FULL RUN -->
   <section id="run" class="wrap" style="gap:16px;margin:0" hidden>
     <div class="card" id="runIntro">
-      <h2>Full run, all 5 parts</h2>
-      <p class="hint">The clock runs only while you speak. Tap Start, say your part, tap Done. Your 5 parts together should land near <b>4:20</b>. Stand up and say it like Tuesday.</p>
+      <h2>Full run, all 5 turns</h2>
+      <p class="hint">You get only the handoff line and the slide. Tap Start when you begin, Done when you finish your turn. The clock runs only while you speak. All your turns together take about <b id="estTotal"></b> at an easy pace.</p>
       <div class="row"><button class="btn primary" id="runStart">Start the run</button></div>
     </div>
     <div class="card" id="runCard" hidden>
       <div class="hint" id="runPos"></div>
-      <div class="cue"><small>Teammate says</small><q id="runCue"></q></div>
-      <div class="ptitle"><b id="runTitle"></b><span id="runTarget"></span></div>
+      <div class="turnhead"><b id="runTitle"></b><span id="runTarget"></span></div>
+      <div class="cue"><small id="runWho"></small><div class="last" id="runCue"></div><p class="watch" id="runWatch"></p></div>
+      <div class="slide"><small id="runPage"></small><div class="st" id="runSlide"></div></div>
       <div class="timer">
         <button class="btn primary" id="runBtn">▶ Start</button>
         <span class="clock" id="runClock">0:00</span>
-        <span class="verdict hint" id="runTotal"></span>
+        <span class="hint" id="runTotal"></span>
       </div>
-      <div class="row"><button class="btn" id="runPeek">Peek at the first words</button></div>
-      <div class="text" id="runPeekText"></div>
+      <div class="row"><button class="btn" id="runPeek">Peek at the slide order</button></div>
+      <div class="say" id="runPeekText"></div>
     </div>
     <div class="card score" id="runResult" hidden>
       <div class="tag">Run done</div>
@@ -169,68 +190,67 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:0 0 6px}
     </div>
   </section>
 
-  <p class="foot">Practice copy of your parts only. Your stars stay on this phone.</p>
+  <p class="foot">Practice copy of your lines from the slide-by-slide script. First names only. Your stars stay on this phone.</p>
 </div>
 
 <script src="../../assets/log.js"></script>
 <script>
-const PAGE_ID="deca-script-drill";
-// Her five parts with the teammate line just before each. [..] = slide cue.
-const PARTS=[
- {n:3,title:"Project Scope & Mission",secs:45,
-  cue:"That question became the foundation of Play It Forward.",
-  keys:"<b>5 things we collect:</b> board games, toys, books, puzzles, recreational supplies.<br><b>3 things we left out:</b> money, clothing, handing items straight to kids.",
-  text:["Our mission is to bring joy, comfort, and normalcy to children and teenagers in foster care by providing thoughtfully selected, age-appropriate recreational items.",
-   "However, we wanted Play It Forward to be more than a traditional donation drive.",
-   "We developed a structured system that connects community donors, schools, local businesses, and foster-care organizations through organized collection, quality control, inventory management, and coordinated distribution.",
-   "To maintain a realistic and manageable project scope, we focused specifically on board games, toys, books, puzzles, and recreational supplies.",
-   "We excluded monetary donations, clothing, and direct distribution to minors, allowing our team to prioritize safety, efficiency, and accountability.",
-   "By establishing these boundaries early, we ensured that our resources remained focused on our primary mission."]},
- {n:6,title:"Quality & Risk Management",secs:60,
-  cue:"We utilized a Gantt chart, task checklists, and weekly team meetings to maintain accountability and ensure that our milestones remained on schedule.",
-  stage:"Slide: quality plan and risk matrix",
-  keys:"<b>4 quality areas (M-H-I-P):</b> Material integrity, Hygiene and safety, Inventory accuracy, Partner satisfaction.<br><b>Inspect for:</b> damage, cleanliness, missing pieces, age.<br><b>5 risks:</b> too few donations, damaged boxes, low engagement, transportation, surprise costs.<br><b>2 examples:</b> overflowing boxes → regular checks; partner trouble → backup organizations.",
-  text:["Collecting a large number of donations was important, but ensuring their quality was equally essential.",
-   "We established a Quality Management Plan focused on four areas: material integrity, hygiene and safety, inventory accuracy, and partner satisfaction.",
-   "Each donated item was subject to inspection for damage, cleanliness, missing components, and age appropriateness.",
-   "Incomplete board games were separated into a spare-parts inventory rather than being distributed as unusable sets. Items that failed safety inspections were removed from distribution.",
-   "We also developed a Risk Management Plan that categorized potential challenges according to their likelihood and severity.",
-   "Some of our identified risks included insufficient donations, damaged collection containers, limited community engagement, transportation difficulties, and unexpected expenses.",
-   "For each risk, we established a mitigation strategy before execution.",
-   "For example, to prevent overflowing donation boxes, we scheduled regular collection-site inspections. To address potential partnership difficulties, we explored alternative organizations and distribution opportunities.",
-   "This proactive approach allowed us to respond to challenges efficiently rather than waiting until they disrupted our project."]},
- {n:8,title:"Execution: Plan & Prepare",secs:50,
-  cue:"These results demonstrate that meaningful community impact does not necessarily require a large financial investment. It requires effective resource management.",
-  keys:"<b>3 priorities:</b> accessibility, donation quality, long-term impact.<br><b>Research → benefits:</b> creativity, teamwork, communication, social interaction.<br><b>We built 4 things:</b> guidelines, collection procedures, partner list, inventory system.",
-  text:["With our project framework established, we transitioned into execution.",
-   "Our first stage, Plan and Prepare, focused on three priorities: accessibility, donation quality, and long-term impact.",
-   "We researched foster-care organizations, examined their donation requirements, and identified which recreational resources could best support children of different age groups.",
-   "Our research also highlighted the potential benefits of recreational activities, including creativity, teamwork, communication, and positive social interaction.",
-   "Using these findings, we developed donation guidelines, established collection procedures, identified potential partners, and created an organized inventory system.",
-   "Rather than simply collecting whatever was available, we focused on providing items that were appropriate, useful, and aligned with the needs of our intended recipients."]},
- {n:10,title:"Execution: Partnerships & Donation Collection",secs:60,
-  cue:"These adjustments helped us reach over 1,500 individuals and exceed our original goal of 200 social media followers.",
-  stage:"Slide: partner logo and donation photos",
-  keys:"<b>Who:</b> community groups, businesses, foster-care organizations, and The Beat Foster &amp; Adoption Closet.<br><b>How:</b> branded boxes, collection schedules, shared Google Sheets inventory.<br><b>Then 4 steps:</b> inspect, clean, categorize, organize.",
-  text:["Community partnerships were essential to transforming our outreach into tangible results.",
-   "We connected with local community groups, businesses, and foster-care organizations to establish collection opportunities and identify appropriate distribution channels.",
-   "One of our community connections was The Beat Foster & Adoption Closet.",
-   "Through these collaborations, we strengthened our understanding of donation requirements and created opportunities for our collected resources to reach their intended recipients.",
-   "To streamline collection, we prepared branded donation containers and coordinated collection schedules.",
-   "Every donation was recorded through our shared Google Sheets inventory system, allowing us to monitor progress toward our collection goal.",
-   "We then inspected, cleaned, categorized, and organized the donations according to their condition and age appropriateness.",
-   "This structured process ensured that Play It Forward operated as an organized community giving initiative rather than an unstructured collection campaign."]},
- {n:13,title:"Lessons Learned",secs:45,
-  cue:"Each donated item represents an opportunity for recreation, creativity, connection, and enjoyment.",
-  keys:"<b>First</b> keep promoting (not one big push). <b>Second</b> partners need persistence. <b>Third</b> know what recipients accept first. <b>Finally</b> clear roles and communication.",
-  text:["While Play It Forward achieved several of its original objectives, our challenges provided some of our most valuable learning experiences.",
-   "First, we learned that consistent promotion is more effective than relying on a single awareness campaign.",
-   "Second, we discovered that partnership development requires persistence, flexibility, and professional communication.",
-   "Third, we learned the importance of understanding recipient requirements before collecting donations, particularly when organizations have restrictions on gently used items.",
-   "Finally, we recognized that successful teamwork depends on clearly defined responsibilities, accountability, and consistent communication.",
-   "These lessons have strengthened our ability to manage projects and will directly influence how we approach the next phase of Play It Forward."]}
+const PAGE_ID="deca-script-drill2";
+// Her 5 turns from the slide-by-slide script. handoff = what the teammate says just before her.
+const TURNS=[
+ {id:"hook",title:"Opening hook",pages:"Page 2",
+  handoff:{who:"Gianna",before:"(Sophia holds up the game and asks what it makes you think of.)",last:"For a child entering an unfamiliar home, that same game could offer comfort, a reason to laugh, and a chance to connect.",
+    watch:"Same slide (page 2). You're holding the game: <b>set it down</b>, then speak."},
+  steps:[{page:"Page 2",slide:"Opening",act:"Set the game down",
+    say:"What if something we no longer use could make a meaningful difference in another child's life? That question inspired our project.",
+    k:"<b>Question, then answer:</b> \"What if…\" → \"That question inspired our project.\""}],
+  next:{who:"Sophia",line:"My name is Sophia."}},
+ {id:"intro",title:"Introductions",pages:"Page 2",
+  handoff:{who:"Gianna",before:"Sophia: \"My name is Sophia.\"",last:"My name is Gianna.",
+    watch:"Still page 2. You're third: <b>Sophia, Gianna, you</b>. Then all three together."},
+  steps:[{page:"Page 2",slide:"Introduce",act:"Your name",say:"And my name is Beren (full name).",k:"Start with <b>\"And\"</b>, it ties the three names together."},
+         {page:"Page 2",slide:"Reveal title",act:"All three, together",say:"Together, we are Play It Forward.",k:"Say it <b>with</b> Sophia and Gianna. Look up, not at the slide."}],
+  next:{who:"Gianna",line:"Foster care provides temporary homes for children who cannot safely remain with their families. (page 3)"}},
+ {id:"plan",title:"Milestones and Plan & Prepare",pages:"Pages 24 to 32",
+  handoff:{who:"Sophia",before:"Page 23, Applications: We used social media for outreach, Google Forms for feedback, Google Docs for planning, Google Sheets for inventory and expenses,",last:"…and video editors for promotional content.",
+    watch:"When Sophia says <b>\"video editors\"</b>, the slide moves to <b>page 24: Milestones</b>. That's you, for 9 slides in a row."},
+  steps:[
+   {page:"Page 24",slide:"Milestones divider",say:"With our tools established, we created a schedule for implementation.",k:"Sophia just finished the <b>tools</b> → you start the <b>schedule</b>."},
+   {page:"Page 25",slide:"Milestones title",say:"Our milestones break the project into manageable stages.",k:"<b>Milestones</b> = manageable stages."},
+   {page:"Page 26",slide:"Timeline",say:"The project runs from September 2026 through May 2027. Planning began in September, awareness in October, and collection and evaluation in November. Daily reminders, Sunday meetings, and monthly performance reviews help us stay on schedule.",
+    k:"<b>Sept to May.</b> Sept planning, Oct awareness, Nov collection + evaluation.<br><b>3 habits, small to big:</b> daily reminders, Sunday meetings, monthly reviews."},
+   {page:"Page 27",slide:"Plan and Prepare divider",say:"Before collecting donations, we needed to understand the problem.",k:"Before <b>collecting</b> → <b>understand</b>."},
+   {page:"Page 28",slide:"Guiding questions",say:"We asked three questions: Why do foster youth lack recreational items? How does play support well-being? And how can our community provide safe, quality donations?",
+    k:"<b>3 questions: Why, How, How.</b> Why they lack items · how play helps · how we give safely."},
+   {page:"Page 29",slide:"Access to recreation",say:"Sudden placements, limited belongings, disrupted routines, and tight budgets can reduce access to familiar recreational activities.",
+    k:"Answers question 1. <b>4 causes:</b> sudden placements, limited belongings, disrupted routines, tight budgets."},
+   {page:"Page 30",slide:"Benefits of play",say:"Play can provide emotional relief, encourage social bonding, support problem-solving skills, and help restore a sense of normalcy.",
+    k:"Answers question 2. <b>4 benefits:</b> emotional relief, social bonding, problem-solving, normalcy."},
+   {page:"Page 31",slide:"Safe donations",say:"Our solution combines donation boxes, social media drives, local partnerships, sanitation, and age and component checks. Distribution is coordinated through our partner organizations.",
+    k:"Answers question 3. <b>Collect</b> (boxes, social media, partners) → <b>check</b> (sanitation, age, components) → <b>deliver</b> (partner organizations)."},
+   {page:"Page 32",slide:"Applying research",say:"We applied this research through targeted outreach, clear donation guidelines, age-appropriate items, and organized delivery. We wanted every accepted item to be useful, safe, and ready for play.",
+    k:"<b>4 ways:</b> outreach, guidelines, age-appropriate, delivery. End on <b>useful, safe, ready for play</b>."}],
+  next:{who:"Gianna",line:"Next, we introduced our project to the community. (page 33)"}},
+ {id:"results",title:"Results",pages:"Pages 46 and 47",
+  handoff:{who:"Sophia",before:"Page 45, Digital performance: We also monitored online engagement. The earlier screenshot shows 242 followers, compared with our final 278.",last:"Tracking growth helped us evaluate outreach and identify opportunities to improve our promotion.",
+    watch:"When Sophia says <b>\"improve our promotion\"</b>, the slide moves to <b>page 46: Results</b>."},
+  steps:[
+   {page:"Page 46",slide:"Results divider",say:"Now, let us return to our PLAY goals and compare them with our results.",k:"Back to the <b>PLAY goals</b> Sophia showed earlier."},
+   {page:"Page 47",slide:"Results and lessons",say:"We collected 261 donations, achieving 104.4 percent of our target. We gained 278 followers, reaching 139 percent of our follower goal, and established one nonprofit partnership. Our satisfaction survey was designed to measure our service against a target of 50 responses and a rating above 4.5 stars. One memorable accomplishment was our piano donation. We learned that combining outreach methods, dividing responsibilities, and adapting to partner requirements were essential to our progress.",
+    k:"<b>Numbers in PLAY order:</b> 261 donations (104.4%) · 278 followers (139%) · 1 partner · survey (goal 50 responses, above 4.5 stars).<br><b>Story:</b> the piano.<br><b>3 lessons:</b> combine outreach, divide responsibilities, adapt to partners.",
+    note:"The team's script says the survey sentence will be swapped for checked results before competition. Practice it as written; it may change."}],
+  next:{who:"Sophia",line:"Our goal is to continue this impact beyond one campaign. (page 48)"}},
+ {id:"close",title:"Closing",pages:"Page 52",
+  handoff:{who:"Sophia",before:"Page 51, Overall impact: …We also established a process for evaluating participant satisfaction and improving future campaigns.",last:"These results show what organized planning and community participation can accomplish together.",
+    watch:"When Sophia says <b>\"accomplish together\"</b>, the slide moves to <b>page 52</b>. <b>Pick up the original game</b>, then speak."},
+  steps:[{page:"Page 52",slide:"Closing",act:"Pick up the original game",
+    say:"We hope you now see more than just a game. You see comfort, connection, and the power of community. Every child deserves the opportunity to play.",
+    k:"Same <b>3 C's</b> as the mission: comfort, connection, community. Then the big line: <b>every child deserves the opportunity to play.</b>"}],
+  next:{who:"Gianna",line:"Because something forgotten by one family can become something valued by another. Then all three: \"Small donations. Meaningful impact.\""}}
 ];
-const TARGET=PARTS.reduce((a,p)=>a+p.secs,0); // 260 s = 4:20
+const words=s=>s.split(/\s+/).filter(Boolean).length;
+TURNS.forEach(t=>t.secs=Math.max(5,Math.round(t.steps.reduce((a,s)=>a+words(s.say),0)/140*60)+t.steps.length-1));
+const TARGET=TURNS.reduce((a,t)=>a+t.secs,0);
 
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
@@ -249,139 +269,131 @@ $("tabDrill").onclick=()=>showTab(false);
 $("tabRun").onclick=()=>showTab(true);
 
 /* ---------- drill ---------- */
-let stars=load("stars",{});        // {n: 1..3} last rating per part
-let queue=[], firstTry={}, retried={}, roundSize=0, mode="all", cur=null, hintLevel=0;
+let stars=load("stars",{});
+let queue=[], firstTry={}, retried={}, roundSize=0, mode="all", cur=null, si=0;
 const STAR={3:"★★★",2:"★★☆",1:"★☆☆"};
 function renderChips(active){
   const c=$("chips"); c.innerHTML="";
   const all=document.createElement("button"); all.className="chip"+(active==="all"?" on":""); all.textContent="All 5";
-  all.onclick=()=>startDrill(PARTS.map(p=>p.n),"all"); c.appendChild(all);
-  PARTS.forEach(p=>{
-    const b=document.createElement("button"); b.className="chip"+(active===p.n?" on":"");
-    b.innerHTML="#"+p.n+(stars[p.n]?`<span class="st" aria-label="last try ${stars[p.n]} of 3">${STAR[stars[p.n]]}</span>`:"");
-    b.onclick=()=>startDrill([p.n],p.n); c.appendChild(b);
+  all.onclick=()=>startDrill(TURNS.map(t=>t.id),"all"); c.appendChild(all);
+  TURNS.forEach((t,i)=>{
+    const b=document.createElement("button"); b.className="chip"+(active===t.id?" on":"");
+    b.innerHTML=(i+1)+". "+esc(t.title.split(" ")[0])+(stars[t.id]?`<span class="st" aria-label="last try ${stars[t.id]} of 3">${STAR[stars[t.id]]}</span>`:"");
+    b.onclick=()=>startDrill([t.id],t.id); c.appendChild(b);
   });
 }
 function startDrill(list,active){
   queue=list.slice(); firstTry={}; retried={}; roundSize=list.length; mode=active;
   $("result").hidden=true; $("drillCard").hidden=false;
-  renderChips(active); next();
+  renderChips(active); nextTurn();
 }
-function next(){
+function nextTurn(){
   if(!queue.length) return finishDrill();
-  cur=PARTS.find(p=>p.n===queue[0]);
-  const done=Object.keys(firstTry).length;
-  $("pos").textContent=(cur.n in firstTry)?"One more try on this one":`Part ${done+1} of ${roundSize}`;
-  $("cueText").textContent=cur.cue;
-  $("pTitle").textContent=`#${cur.n} ${cur.title}`;
-  $("pTime").textContent=`about ${fmt(cur.secs)}`;
-  hintLevel=0; $("pText").innerHTML=""; $("keys").hidden=true; $("rateBox").hidden=true;
-  ["hStart","hLetters","hShow"].forEach(id=>$(id).disabled=false);
-  resetTimer();
+  cur=TURNS.find(t=>t.id===queue[0]); si=0;
+  const done=Object.keys(firstTry).length, n=TURNS.indexOf(cur)+1;
+  $("pos").textContent=(cur.id in firstTry)?`Turn ${n} · one more try`:`Turn ${n} of 5`;
+  $("tTitle").textContent=cur.title; $("tPages").textContent=cur.pages;
+  const h=cur.handoff;
+  $("cueWho").textContent=`${h.who} says, just before you`;
+  $("cueBefore").textContent=h.before; $("cueLast").textContent=h.last;
+  $("cueWatch").innerHTML="👀 "+h.watch;
+  $("cueBox").hidden=false; $("rateBox").hidden=true;
+  showStep();
 }
-function stageHtml(){return cur.stage?`<span class="stage">[${esc(cur.stage)}]</span>`:""}
-$("hStart").onclick=()=>{
-  hintLevel=Math.max(hintLevel,1);
-  $("pText").innerHTML=stageHtml()+cur.text.map(s=>{const w=s.split(" ");return `<p>${esc(w.slice(0,3).join(" "))} …</p>`}).join("");
-  $("keys").innerHTML=cur.keys; $("keys").hidden=false;
+function showStep(){
+  const s=cur.steps[si];
+  $("cueBox").hidden = si>0;  // after the first slide, your own previous line is the cue
+  $("slidePage").textContent=(si>0?"Next slide · ":"")+s.page;
+  $("slideTitle").textContent=s.slide;
+  $("slideAct").textContent=s.act?"Do: "+s.act:"";
+  $("dots").innerHTML=cur.steps.length>1?cur.steps.map((_,i)=>`<span class="dot ${i<si?"done":i===si?"now":""}"></span>`).join(""):"";
+  $("sayPrompt").textContent= si>0 ? `You just finished "${tail(cur.steps[si-1].say)}". Slide changes. Your next line?` : "Your line. Say it out loud before you peek.";
+  $("say").innerHTML=""; $("keys").hidden=true; $("note").hidden=true;
+  $("bKeys").disabled=false; $("bShow").disabled=false; $("bShow").hidden=false; $("bNext").hidden=true;
+}
+function tail(s){const w=s.split(" ");return "…"+w.slice(-4).join(" ")}
+$("bKeys").onclick=()=>{$("keys").innerHTML=cur.steps[si].k;$("keys").hidden=false;};
+$("bShow").onclick=()=>{
+  const s=cur.steps[si];
+  $("say").innerHTML=`<p style="margin:0">${esc(s.say)}</p>`;
+  if(s.note){$("note").textContent="Heads-up: "+s.note;$("note").hidden=false}
+  $("keys").innerHTML=s.k; $("keys").hidden=false; $("bShow").hidden=true;
+  if(si<cur.steps.length-1){ $("bNext").hidden=false; }
+  else{
+    $("outro").innerHTML=`Then <b>${esc(cur.next.who)}</b> takes over: "${esc(cur.next.line)}"`;
+    $("rateBox").hidden=false; $("rateBox").scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
 };
-$("hLetters").onclick=()=>{
-  hintLevel=Math.max(hintLevel,2);
-  $("pText").innerHTML=stageHtml()+cur.text.map(s=>`<p class="letters">${esc(s.split(" ").map(w=>{const m=w.match(/^([^A-Za-z0-9]*)([A-Za-z0-9])[^\s]*?([.,:;?!]*)$/);return m?m[1]+m[2]+m[3]:w}).join(" "))}</p>`).join("");
-  $("keys").innerHTML=cur.keys; $("keys").hidden=false;
-};
-$("hShow").onclick=()=>{
-  stopTimer();
-  $("pText").innerHTML=stageHtml()+cur.text.map(s=>`<p>${esc(s)}</p>`).join("");
-  $("keys").innerHTML=cur.keys; $("keys").hidden=false;
-  $("rateBox").hidden=false; $("hShow").disabled=true;
-  $("rateBox").scrollIntoView({behavior:"smooth",block:"nearest"});
-};
+$("bNext").onclick=()=>{si++;showStep();$("slideBox").scrollIntoView({behavior:"smooth",block:"center"})};
 document.querySelectorAll(".rate").forEach(b=>b.onclick=()=>{
-  const r=+b.dataset.r, n=cur.n;
-  if(!(n in firstTry)) firstTry[n]=r;
-  stars[n]=r; save("stars",stars);
+  const r=+b.dataset.r, id=cur.id;
+  if(!(id in firstTry)) firstTry[id]=r;
+  stars[id]=r; save("stars",stars);
   queue.shift();
-  if(r===1 && !retried[n]){retried[n]=true; queue.push(n);} // "Again" comes back once at the end
-  renderChips(mode);
-  next();
+  if(r===1 && !retried[id]){retried[id]=true; queue.push(id);} // "Again" comes back once at the end
+  renderChips(mode); nextTurn();
   $("drillCard").scrollIntoView({behavior:"smooth",block:"start"});
 });
 function finishDrill(){
   $("drillCard").hidden=true;
-  const ns=Object.keys(firstTry), nailed=ns.filter(n=>firstTry[n]===3).length, total=ns.length;
+  const ids=Object.keys(firstTry), nailed=ids.filter(i=>firstTry[i]===3).length, total=ids.length;
   $("scoreNum").textContent=`${nailed}/${total}`;
-  $("scoreMsg").textContent= nailed===total ? (total===5?"All 5 nailed on the first try. Go do a full run.":"Nailed it. Try another part or all 5.")
+  $("scoreMsg").textContent= nailed===total ? (total===5?"All 5 turns nailed. Go do a full run.":"Nailed it. Try another turn or all 5.")
     : nailed>=total-1 ? "So close. Drill the tricky one again, then do a full run."
-    : "Good reps. Use the first-letter hint on the tricky ones, then try again.";
+    : "Good reps. Use Key points on the tricky turns, then go again.";
   $("result").hidden=false;
-  $("sendScore").href=smsHref(`Beren here. Nailed ${nailed}/${total} of my DECA parts on the first try 🎤`);
+  $("sendScore").href=smsHref(`Beren here. Nailed ${nailed}/${total} of my DECA turns on the first try 🎤`);
   if(window.studyLog) studyLog("finish",nailed,total);
   save("last",{nailed,total,at:new Date().toISOString()});
   $("result").scrollIntoView({behavior:"smooth",block:"start"});
 }
 $("again").onclick=()=>{
-  const tricky=PARTS.map(p=>p.n).filter(n=>(stars[n]||0)<3);
-  startDrill(tricky.length?tricky:PARTS.map(p=>p.n),tricky.length===1?tricky[0]:"all");
+  const tricky=TURNS.map(t=>t.id).filter(id=>(stars[id]||0)<3);
+  startDrill(tricky.length?tricky:TURNS.map(t=>t.id),tricky.length===1?tricky[0]:"all");
 };
 $("goRun").onclick=()=>{showTab(true);window.scrollTo({top:0,behavior:"smooth"})};
 
-/* timer inside the drill */
-let tStart=0, tId=null, tSecs=0;
-function resetTimer(){stopTimer();tSecs=0;$("tClock").textContent="0:00";$("tVerdict").textContent="";$("tBtn").textContent="▶ Time me"}
-function stopTimer(){if(tId){clearInterval(tId);tId=null;tSecs=(Date.now()-tStart)/1000;verdict()}}
-function verdict(){
-  const d=tSecs-cur.secs, el=$("tVerdict");
-  if(tSecs<3){el.textContent="";return}
-  el.className="verdict "+(Math.abs(d)<=10?"ok":"warn");
-  el.textContent=Math.abs(d)<=10?"Right on time":d<0?`${Math.round(-d)}s short: slow down a little`:`${Math.round(d)}s long: keep it moving`;
-}
-$("tBtn").onclick=()=>{
-  if(tId){stopTimer();$("tBtn").textContent="↺ Again"}
-  else{tStart=Date.now();$("tVerdict").textContent="";$("tBtn").textContent="■ Stop";
-    tId=setInterval(()=>{$("tClock").textContent=fmt((Date.now()-tStart)/1000)},250)}
-};
-
 /* ---------- full run ---------- */
+$("estTotal").textContent=fmt(TARGET);
 let ri=0, rStart=0, rId=null, splits=[];
-$("runStart").onclick=()=>{ri=0;splits=[];$("runIntro").hidden=true;$("runResult").hidden=true;$("runCard").hidden=false;showRunPart()};
+$("runStart").onclick=()=>{ri=0;splits=[];$("runIntro").hidden=true;$("runResult").hidden=true;$("runCard").hidden=false;showRunTurn()};
 $("runAgain").onclick=()=>$("runStart").onclick();
-function showRunPart(){
-  const p=PARTS[ri];
-  $("runPos").textContent=`Part ${ri+1} of ${PARTS.length}`;
-  $("runCue").textContent=p.cue;
-  $("runTitle").textContent=`#${p.n} ${p.title}`;
-  $("runTarget").textContent=`about ${fmt(p.secs)}`;
-  $("runClock").textContent="0:00"; $("runBtn").textContent="▶ Start";
-  $("runPeekText").innerHTML="";
-  const tot=splits.reduce((a,b)=>a+b,0);
-  $("runTotal").textContent=ri?`Total so far ${fmt(tot)}`:"";
+function showRunTurn(){
+  const t=TURNS[ri], s=t.steps[0];
+  $("runPos").textContent=`Turn ${ri+1} of ${TURNS.length}`;
+  $("runTitle").textContent=t.title; $("runTarget").textContent=`about ${fmt(t.secs)}`;
+  $("runWho").textContent=`${t.handoff.who} says`; $("runCue").textContent=t.handoff.last;
+  $("runWatch").innerHTML="👀 "+t.handoff.watch;
+  $("runPage").textContent=s.page; $("runSlide").textContent=s.slide+(s.act?` · ${s.act}`:"");
+  $("runClock").textContent="0:00"; $("runBtn").textContent="▶ Start"; $("runPeekText").innerHTML="";
+  $("runPeek").hidden=t.steps.length<2;
+  const tot=splits.reduce((a,b)=>a+b,0); $("runTotal").textContent=ri?`Total so far ${fmt(tot)}`:"";
 }
 $("runBtn").onclick=()=>{
   if(!rId){rStart=Date.now();$("runBtn").textContent="■ Done";
     rId=setInterval(()=>{$("runClock").textContent=fmt((Date.now()-rStart)/1000)},250);return}
   clearInterval(rId);rId=null;splits.push((Date.now()-rStart)/1000);
-  ri++; if(ri<PARTS.length) showRunPart(); else finishRun();
+  ri++; if(ri<TURNS.length) showRunTurn(); else finishRun();
 };
-$("runPeek").onclick=()=>{const p=PARTS[ri];$("runPeekText").innerHTML=`<p>${esc(p.text[0].split(" ").slice(0,6).join(" "))} …</p>`};
+$("runPeek").onclick=()=>{const t=TURNS[ri];$("runPeekText").innerHTML=`<p style="margin:0">${t.steps.map(s=>esc(s.slide)).join(" → ")}</p>`};
 function finishRun(){
   $("runCard").hidden=true;
   const tot=splits.reduce((a,b)=>a+b,0), d=tot-TARGET;
-  const inTime=splits.filter((s,i)=>Math.abs(s-PARTS[i].secs)<=10).length;
+  const inTime=splits.filter((s,i)=>Math.abs(s-TURNS[i].secs)<=Math.max(8,TURNS[i].secs*.25)).length;
   $("runBig").textContent=fmt(tot);
-  $("runMsg").textContent=Math.abs(d)<=20?"Right around 4:20. That's presentation pace.":d<0?`About ${fmt(-d)} under 4:20. Breathe and slow down a touch.`:`About ${fmt(d)} over 4:20. Tighten the parts marked below.`;
-  $("splits").innerHTML=splits.map((s,i)=>{const p=PARTS[i],dd=s-p.secs,ok=Math.abs(dd)<=10;
-    return `<li><span>#${p.n} ${esc(p.title)}</span><span class="${ok?"ok":"warn"}">${fmt(s)} / ${fmt(p.secs)}</span></li>`}).join("");
+  $("runMsg").textContent=Math.abs(d)<=20?`Right around ${fmt(TARGET)}. That's presentation pace.`:d<0?`About ${fmt(-d)} quicker than an easy pace. Breathe and slow down a touch.`:`About ${fmt(d)} slower than an easy pace. Keep it moving on the turns marked below.`;
+  $("splits").innerHTML=splits.map((s,i)=>{const t=TURNS[i],ok=Math.abs(s-t.secs)<=Math.max(8,t.secs*.25);
+    return `<li><span>${i+1}. ${esc(t.title)}</span><span class="${ok?"ok":"warn"}">${fmt(s)} / ${fmt(t.secs)}</span></li>`}).join("");
   $("runResult").hidden=false;
-  $("sendRun").href=smsHref(`Beren here. Full DECA run: ${fmt(tot)} (goal 4:20) 🎤`);
-  if(window.studyLog) studyLog("extra_finish",inTime,PARTS.length);
+  $("sendRun").href=smsHref(`Beren here. Full DECA run: ${fmt(tot)} for my 5 turns 🎤`);
+  if(window.studyLog) studyLog("extra_finish",inTime,TURNS.length);
   save("run",{tot,splits,at:new Date().toISOString()});
 }
 const lastRun=load("run",null);
 if(lastRun) $("runIntro").querySelector(".hint").insertAdjacentHTML("beforeend",` Your last run: <b>${fmt(lastRun.tot)}</b>.`);
 
 renderChips("all");
-startDrill(PARTS.map(p=>p.n),"all");
+startDrill(TURNS.map(t=>t.id),"all");
 </script>
 </body>
 </html>
