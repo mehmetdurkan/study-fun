@@ -98,12 +98,18 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:0 0 6px}
   </header>
 
   <div class="tabs" role="tablist">
-    <button class="tab on" id="tabDrill" role="tab" aria-selected="true">Cue drill</button>
+    <button class="tab on" id="tabLines" role="tab" aria-selected="true">My lines 📜</button>
+    <button class="tab" id="tabDrill" role="tab" aria-selected="false">Cue drill</button>
     <button class="tab" id="tabRun" role="tab" aria-selected="false">Full run ⏱</button>
   </div>
 
   <!-- DRILL -->
-  <section id="drill" class="wrap" style="gap:16px;margin:0">
+  <section id="lines" class="wrap" style="gap:16px;margin:0">
+    <div class="card"><p class="hint" style="margin:0">Every word you say, in order, exactly as in the team script. Grey is the teammate line right before you; that's your signal.</p></div>
+    <div id="linesList" style="display:grid;gap:16px"></div>
+  </section>
+
+  <section id="drill" class="wrap" style="gap:16px;margin:0" hidden>
     <div class="card">
       <p class="hint" style="margin-bottom:8px">Pick a turn, or go through all 5 in order. Stars show how your last try went.</p>
       <div class="chips" id="chips"></div>
@@ -260,13 +266,21 @@ function load(k,d){try{const v=JSON.parse(localStorage.getItem(PAGE_ID+"-"+k)||"
 function save(k,v){try{localStorage.setItem(PAGE_ID+"-"+k,JSON.stringify(v))}catch(e){}}
 
 /* ---------- tabs ---------- */
-function showTab(run){
-  $("drill").hidden=run; $("run").hidden=!run;
-  $("tabDrill").classList.toggle("on",!run); $("tabRun").classList.toggle("on",run);
-  $("tabDrill").setAttribute("aria-selected",!run); $("tabRun").setAttribute("aria-selected",run);
+function showTab(which){
+  if(which===true)which="run"; else if(which===false)which="drill";
+  [["lines","tabLines"],["drill","tabDrill"],["run","tabRun"]].forEach(([s,b])=>{
+    const on=s===which; $(s).hidden=!on; $(b).classList.toggle("on",on); $(b).setAttribute("aria-selected",on);});
 }
-$("tabDrill").onclick=()=>showTab(false);
-$("tabRun").onclick=()=>showTab(true);
+$("tabLines").onclick=()=>showTab("lines");
+$("tabDrill").onclick=()=>showTab("drill");
+$("tabRun").onclick=()=>showTab("run");
+$("linesList").innerHTML=TURNS.map((t,i)=>`<div class="card">
+  <div class="turnhead"><b>${i+1}. ${t.title}</b><span>${t.pages}</span></div>
+  <div class="cue"><small>${t.handoff.who} says, just before you</small><div class="last">${esc(t.handoff.last)}</div><p class="watch">👀 ${t.handoff.watch}</p></div>
+  ${t.steps.map(s=>`<div class="say" style="display:block;margin-top:12px"><small style="display:block;opacity:.7;font-size:13px;margin-bottom:4px">${s.page} · ${s.slide}${s.act?" · "+s.act:""}</small>${esc(s.say)}</div>`).join("")}
+  ${t.steps.some(s=>s.note)?`<div class="note">${t.steps.find(s=>s.note).note}</div>`:""}
+  <p class="hint" style="margin:10px 0 0">Then ${t.next.who}: ${esc(t.next.line)}</p>
+</div>`).join("");
 
 /* ---------- drill ---------- */
 let stars=load("stars",{});
