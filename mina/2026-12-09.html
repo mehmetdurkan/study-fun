@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sky Queen Biography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{
+  --bg:#eef5fb; --paper:#ffffff; --ink:#1b2a3a; --muted:#566b80;
+  --accent:#2a6fb0; --accent-ink:#fff; --sun:#ffd34d; --sun-ink:#3a2a00;
+  --good:#1f9d63; --good-bg:#dcf5e8; --bad:#c9432b; --bad-bg:#fde4de; --line:#d3e2ef;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif; color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;
+  padding:max(20px,env(safe-area-inset-top,0px)) 16px 40px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.back{color:var(--muted);font-weight:800;text-decoration:none;font-size:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-size:clamp(28px,6vw,38px);margin:0}
+.stars{font-family:var(--display);font-size:22px;color:var(--muted)}
+.intro{margin:0;color:var(--muted)}
+.trail{display:flex;gap:6px;align-items:center}
+.step{flex:1;height:12px;border-radius:999px;background:var(--line)}
+.step.on{background:var(--sun)} .step.done{background:var(--good)}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.tag{align-self:flex-start;background:var(--sun);color:var(--sun-ink);font-weight:800;font-size:14px;border-radius:999px;padding:2px 12px}
+.q{font-family:var(--display);font-size:23px;font-weight:600;margin:0}
+.scene{font-size:54px;text-align:center;line-height:1.1}
+.opts{display:flex;flex-direction:column;gap:10px}
+button.opt{font:inherit;font-weight:800;text-align:left;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:56px;cursor:pointer}
+button.opt:focus-visible,.next:focus-visible,.send:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+button.opt.right{background:var(--good-bg);border-color:var(--good)}
+button.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.fb{margin:0;font-weight:700;min-height:1.4em}
+.next,.send{font:inherit;font-family:var(--display);font-size:22px;font-weight:700;border:0;border-radius:18px;padding:16px;background:var(--accent);color:var(--accent-ink);text-align:center;text-decoration:none;cursor:pointer}
+.next[hidden]{display:none}
+.ask{font-family:var(--display);font-size:22px;font-weight:600;margin:0}
+.choice{display:flex;flex-direction:column;gap:12px}
+.choice button{font:inherit;font-family:var(--display);font-size:24px;font-weight:700;min-height:64px;border-radius:18px;border:0;cursor:pointer}
+.yes{background:var(--sun);color:var(--sun-ink)}
+.no{background:var(--paper);color:var(--ink);border:2px solid var(--line)!important}
+.choice button:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
+.talk{background:var(--paper);border:2px dashed var(--line);border-radius:18px;padding:16px}
+.talk h2{font-family:var(--display);font-size:20px;margin:0 0 6px}
+.talk p{margin:0}
+.story{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px 20px}
+.story h2{font-family:var(--display);font-size:21px;margin:0 0 8px}
+.story p{margin:0 0 10px}.story p:last-child{margin:0}
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tl li{display:flex;gap:10px;align-items:baseline}.tl b{font-family:var(--display);min-width:3.2em;color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Mina's activities</a>
+  <header><h1>✈️ Sky Queen Biography</h1><span class="stars" id="stars">⭐ 0</span></header>
+  <p class="intro">A biography is a true story of a real person's life, written by someone else. Read about a pilot who grew up in Texas, then answer 5 questions!</p>
+  <div class="story">
+    <h2>📜 Bessie Coleman: Born to Fly</h2>
+    <p>Bessie Coleman was born in 1892 in Atlanta, Texas. She grew up in Waxahachie, Texas, with many brothers and sisters. Her family picked cotton to earn money, and Bessie walked miles to a one-room school. She loved math and reading.</p>
+    <p>In 1915, Bessie moved to Chicago. She heard stories from soldiers about airplanes, and she decided she wanted to fly. But flight schools in America would not let her in because she was a woman and because she was Black.</p>
+    <p>Bessie did not give up. She saved her money, learned French, and sailed to France, where a flight school accepted her. In 1921, she earned her pilot's license. She was the first Black woman to earn one.</p>
+    <p>Back home, Bessie flew loops and dives in air shows, and crowds called her "Queen Bess." She was very brave. She dreamed of opening a flight school so other Black Americans could learn to fly. She died in a plane accident in 1926, but her dream helped inspire many pilots who came after her.</p>
+  </div>
+  <div class="story">
+    <h2>🗓️ Timeline</h2>
+    <ul class="tl">
+      <li><b>1892</b> Born in Atlanta, Texas</li>
+      <li><b>1915</b> Moves to Chicago</li>
+      <li><b>1920</b> Sails to France to learn to fly</li>
+      <li><b>1921</b> Earns her pilot's license</li>
+      <li><b>1922</b> Flies in her first air show in America</li>
+    </ul>
+  </div>
+  <div class="trail" id="trail"></div>
+  <div class="card" id="card"></div>
+  <div class="talk"><h2>💬 Dinner-table question</h2><p>If someone wrote YOUR biography one day, what is one thing you hope it would say you did?</p></div>
+</div>
+<script src="../assets/log.js"></script>
+<script src="../assets/more.js"></script>
+<script>
+const Q=[
+ {tag:'Question 1: What makes a biography?',scene:'📖🔍',q:'How can you tell this text is a BIOGRAPHY?',
+  o:['Bessie tells her own story using "I" and "me"','It tells true events from a real person\u2019s life, written by someone else','It has talking animals and magic'],a:1,
+  why:'Yes! A biography is true, about a real person, and written by someone else. The writer uses "she," not "I."'},
+ {tag:'Question 2: Order of events',scene:'🔢✈️',q:'What did Bessie do RIGHT AFTER American flight schools would not let her in?',
+  o:['She saved money, learned French and went to France','She flew in air shows','She moved to Chicago'],a:0,
+  why:'Right! The biography tells events in time order. After she was turned away, she saved, learned French and sailed to France.'},
+ {tag:'Question 3: Cause and effect',scene:'🇫🇷🗣️',q:'WHY did Bessie learn French?',
+  o:['She wanted to be a French teacher','The flight school that accepted her was in France','Her family spoke French at home'],a:1,
+  why:'Correct! She was going to a flight school in France, so learning French helped her take the classes.'},
+ {tag:'Question 4: Fact or opinion?',scene:'⚖️🤔',q:'Which sentence from the biography is an OPINION?',
+  o:['She was very brave.','In 1921, she earned her pilot\u2019s license.','Bessie moved to Chicago in 1915.'],a:0,
+  why:'Great! "Very brave" is what the writer thinks. The other two can be checked, so they are facts.'},
+ {tag:'Question 5: Central idea',scene:'💡⭐',q:'What is the CENTRAL idea of this biography?',
+  o:['Airplanes were new in the 1920s.','Bessie Coleman worked hard and never gave up on her dream to fly.','Waxahachie is a town in Texas.'],a:1,
+  why:'Yes! Most of the details show how Bessie kept going until she could fly. That is the big idea.'}
+];
+const B=[
+ {tag:'Bonus: Read the timeline',scene:'🧮🗓️',q:'Use the timeline. How old was Bessie when she earned her pilot\u2019s license in 1921?',
+  o:['19 years old','29 years old','39 years old'],a:1,
+  why:'Right! 1921 \u2212 1892 = 29.'},
+ {tag:'Bonus: Word clue',scene:'🎡🛩️',q:'Bessie "flew loops and dives in air shows." What were the air shows?',
+  o:['Shows where pilots did tricks in the sky for crowds','TV shows about the weather','Classes where people learned French'],a:0,
+  why:'Yes! The clues "loops and dives" and "crowds" tell you people came to watch her do tricks in the sky.'},
+ {tag:'Bonus: Character trait',scene:'💪🧗',q:'Which word BEST describes Bessie?',
+  o:['Lazy','Determined','Shy'],a:1,
+  why:'Correct! Determined means you keep trying even when it\u2019s hard. She was turned away and still found a way.'},
+ {tag:'Bonus: Text feature',scene:'🏷️📜',q:'Why did the author give the story the heading "Born to Fly"?',
+  o:['To show that flying was a big part of her life','Because Bessie was born on an airplane','To tell readers how to fly a plane'],a:0,
+  why:'Great! A heading gives a clue about the main idea. Flying was her big dream.'},
+ {tag:'Bonus: Think it through',scene:'🌱✈️',q:'How did Bessie\u2019s dream help people even after 1926?',
+  o:['It made airplanes faster','It inspired many pilots who came after her','It moved her school to Chicago'],a:1,
+  why:'Exactly! The last sentence says her dream helped inspire many pilots who came after her.'}
+];
+let round='main',list=Q,i=0,score=0,mainScore=0;
+const card=document.getElementById('card'),trail=document.getElementById('trail'),stars=document.getElementById('stars');
+function drawTrail(){trail.innerHTML=list.map((_,k)=>`<span class="step ${k<i?'done':k===i?'on':''}"></span>`).join('')+'<span aria-hidden="true">✈️</span>'}
+function smsHref(t){t=encodeURIComponent(t);const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);return ios?`sms:&body=${t}`:`sms:?&body=${t}`}
+function log(e,s,t){if(window.studyLog)studyLog(e,s,t)}
+function sendBtn(text){return `<a class="send" href="${smsHref(text)}">Send Dad my score</a>`}
+function mainEnd(){
+  mainScore=score;log('finish',score,Q.length);
+  try{localStorage.setItem('skyQueenBest',Math.max(score,+localStorage.getItem('skyQueenBest')||0))}catch(e){}
+  card.innerHTML=`<span class="tag">Flight complete!</span><p class="q">You got ${score} of ${Q.length} stars! ${score>=4?'🌟 Super reader!':'✈️ Nice reading flight!'}</p><p class="ask">Want 5 bonus questions?</p><div class="choice"><button class="yes" id="yes">Yes, more! 🚀</button><button class="no" id="no">I'm done</button></div>`;
+  document.getElementById('yes').onclick=()=>{log('extra_yes');round='bonus';list=B;i=0;score=0;stars.textContent='⭐ 0';show()};
+  document.getElementById('no').onclick=()=>{log('extra_no');
+    card.innerHTML=`<span class="tag">All done!</span><p class="q">You got ${mainScore} of ${Q.length} stars! Great reading today 📖</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} stars on Sky Queen Biography 🎉`)};
+  document.getElementById('yes').focus();
+}
+function bonusEnd(){
+  log('extra_finish',score,B.length);
+  card.innerHTML=`<span class="tag">Bonus done!</span><p class="q">Bonus round: ${score} of ${B.length} stars! ${score>=4?'🏆 Biography champ!':'💪 Way to keep going!'}</p><p class="intro">Main round: ${mainScore} of ${Q.length}</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} on Sky Queen Biography and ${score}/${B.length} on the bonus round 🎉`);
+}
+function show(){
+  drawTrail();
+  if(i>=list.length){return round==='main'?mainEnd():bonusEnd()}
+  const x=list[i];
+  card.innerHTML=`<span class="tag">${x.tag}</span><div class="scene" aria-hidden="true">${x.scene}</div><p class="q">${x.q}</p><div class="opts">${x.o.map((t,k)=>`<button class="opt" data-k="${k}">${t}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><button class="next" id="next" hidden>Next ➜</button>`;
+  let done=false,first=true;
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(done)return;const k=+b.dataset.k;
+    if(k===x.a){done=true;b.classList.add('right');if(first){score++;stars.textContent='⭐ '+score}
+      document.getElementById('fb').textContent=x.why;const n=document.getElementById('next');n.hidden=false;n.focus()}
+    else{first=false;b.classList.add('wrong');b.disabled=true;document.getElementById('fb').textContent='Hmm, not quite. Try another one!'}
+  });
+  document.getElementById('next').onclick=()=>{i++;show()};
+}
+show();
+</script>
+</body>
+</html>

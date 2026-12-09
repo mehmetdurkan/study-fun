@@ -142,5 +142,50 @@ window.STAAR_ITEMS = [
 {id:'m1211', date:'2026-12-11', subject:'math', teks:'4.2D', level:'easy', type:'multi',
  q:'Which TWO numbers round to 500 when rounded to the nearest hundred? Select TWO correct answers.',
  o:['452','549','551','449','650'], a:[0,1],
- why:'Look at the tens digit. 452 and 549 are closer to 500. 551 rounds up to 600, 449 rounds down to 400, and 650 rounds to 700.'}
+ why:'Look at the tens digit. 452 and 549 are closer to 500. 551 rounds up to 600, 449 rounds down to 400, and 650 rounds to 700.'},
+
+{id:'r1212', date:'2026-12-12', subject:'reading', teks:'4.9D', level:'easy', type:'mc',
+ title:'Owls at Night',
+ passage:'Owls hunt at night. Their large eyes help them see in the dark. Their soft feathers let them fly without making noise. Their sharp hearing helps them find mice hiding under leaves.',
+ q:'What is the central idea of this paragraph?',
+ o:['Owls have soft feathers.','Owls have body parts that help them hunt at night.','Mice hide under leaves.','Owls sleep during the day.'], a:1,
+ why:'Every sentence tells about a body part (eyes, feathers, hearing) that helps owls hunt at night. That is the big idea the details support.'},
+
+{id:'m1213', date:'2026-12-13', subject:'math', teks:'4.2G', level:'easy', type:'mc',
+ q:'Which decimal is equal to the fraction 7/10?',
+ o:['7.10','0.07','0.7','70.0'], a:2,
+ why:'7/10 means 7 tenths. In decimal form, 7 tenths is 0.7 (the 7 is in the tenths place).'},
+
+{id:'r1214', date:'2026-12-14', subject:'reading', teks:'4.11D', level:'easy', type:'mc',
+ q:'Read the sentence: "Our class visited austin, texas, on a field trip." Which correction is needed?',
+ o:['Change "class" to "Class"','Change "austin, texas" to "Austin, Texas"','Change "field trip" to "Field Trip"','No correction is needed'], a:1,
+ why:'Names of cities and states are proper nouns, so they start with capital letters: Austin, Texas.'},
+
+{id:'m1215', date:'2026-12-15', subject:'math', teks:'4.2E', level:'challenge', type:'entry',
+ q:'A hundredths grid has 100 squares. Lily shades 36 of the squares. What decimal names the shaded part? Type your answer.',
+ a:'0.36',
+ why:'36 out of 100 squares is 36 hundredths, written 0.36.'},
+
+{id:'r1216', date:'2026-12-16', subject:'reading', teks:'4.6F', level:'challenge', type:'ab',
+ title:'The Science Fair',
+ passage:'Jamal set up his volcano and stepped back. His hands shook a little as the judges walked toward his table. He took a deep breath, smiled, and began to explain how it worked.',
+ parts:[
+  {q:'How does Jamal MOST LIKELY feel when the judges walk toward him?',
+   o:['Bored','Nervous','Angry','Sleepy'], a:1},
+  {q:'Which detail BEST supports the answer to Part A?',
+   o:['He set up his volcano.','His hands shook a little.','The judges walked toward his table.','He explained how it worked.'], a:1}
+ ],
+ why:'Shaking hands are a clue that Jamal feels nervous. He takes a deep breath to calm down before he starts.'},
+
+{id:'m1217', date:'2026-12-17', subject:'math', teks:'4.2F', level:'easy', type:'multi',
+ q:'Which TWO decimals are greater than 0.5? Select TWO correct answers.',
+ o:['0.45','0.62','0.09','0.8','0.38'], a:[1,3],
+ why:'Compare tenths first. 0.62 has 6 tenths and 0.8 has 8 tenths, both more than 5 tenths. 0.45, 0.09 and 0.38 have fewer than 5 tenths.'},
+
+{id:'r1218', date:'2026-12-18', subject:'reading', teks:'4.3B', level:'easy', type:'mc',
+ title:'Snow Day',
+ passage:'The snow was so deep that the road was impassable. No cars could get through, so the school buses stayed home.',
+ q:'What does the word impassable mean in this paragraph?',
+ o:['Very cold','Not able to be traveled on','Covered in ice skaters','Easy to drive on'], a:1,
+ why:'The clue is "No cars could get through." Impassable means you cannot pass along it.'}
 ];
