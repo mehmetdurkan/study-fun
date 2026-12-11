@@ -6,6 +6,7 @@
 //   date:    the day the page went live, Central time, "YYYY-MM-DD"
 //   blurb:   one short line (optional)
 window.MINA_PAGES = [
+  {url:'2026-12-11.html', title:'Mixture Escape Room', subject:'science', date:'2026-12-11', blurb:'Use magnets, sieves and filters to pull mixtures apart and escape 5 doors'},
   {url:'2026-12-10.html', title:'Snow Shop Coins', subject:'math', date:'2026-12-10', blurb:'Dimes and pennies are secret decimals. Shop and solve 5 money puzzles'},
   {url:'2026-12-09.html', title:'Sky Queen Biography', subject:'reading', date:'2026-12-09', blurb:'Read the true story of a Texas girl who learned to fly, then crack 5 questions'},
   {url:'2026-12-04.html', title:'Who Am I? Texas Heroes', subject:'social', date:'2026-12-04', blurb:'Texas Revolution heroes give you clues. Guess who is talking!'},
