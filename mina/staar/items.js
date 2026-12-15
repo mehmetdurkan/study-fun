@@ -187,5 +187,48 @@ window.STAAR_ITEMS = [
  passage:'The snow was so deep that the road was impassable. No cars could get through, so the school buses stayed home.',
  q:'What does the word impassable mean in this paragraph?',
  o:['Very cold','Not able to be traveled on','Covered in ice skaters','Easy to drive on'], a:1,
- why:'The clue is "No cars could get through." Impassable means you cannot pass along it.'}
+ why:'The clue is "No cars could get through." Impassable means you cannot pass along it.'},
+
+{id:'m1219', date:'2026-12-19', subject:'math', teks:'4.10A', level:'easy', type:'mc',
+ q:'The Lopez family pays $45 every month for internet. The amount is the same each month. What kind of expense is this?',
+ o:['A fixed expense','A variable expense','A profit','A savings account'], a:0,
+ why:'An expense that stays the same each time is a fixed expense. An expense that changes, like groceries, is variable.'},
+
+{id:'r1220', date:'2026-12-20', subject:'reading', teks:'4.9D', level:'easy', type:'mc',
+ title:'Winter Birds',
+ passage:'Many birds fly south when winter comes. Food is hard to find in the cold north. Warmer places have more seeds and insects. Flying south helps these birds survive the winter.',
+ q:'What is the main idea of this paragraph?',
+ o:['Insects live in warm places.','Some birds fly south in winter to find food and stay alive.','The north is very cold.','Birds eat seeds.'], a:1,
+ why:'Every sentence explains why birds fly south: the north has little food, and the south has more. That is the main idea.'},
+
+{id:'m1221', date:'2026-12-21', subject:'math', teks:'4.10B', level:'challenge', type:'entry',
+ q:'Ava sells 12 bracelets for $3 each. Her beads and string cost $14 in all. What is her profit, in dollars? Type your answer.',
+ a:'22',
+ why:'She earns 12 × $3 = $36. Profit is money earned minus costs: $36 − $14 = $22.'},
+
+{id:'r1222', date:'2026-12-22', subject:'reading', teks:'4.11D', level:'easy', type:'mc',
+ q:'Read the sentence: "On december 24 we will visit grandma at her house." Which correction is needed?',
+ o:['Change "december" to "December"','Change "visit" to "Visit"','Change "house" to "House"','No correction is needed'], a:0,
+ why:'Months of the year are proper nouns, so December needs a capital D.'},
+
+{id:'m1223', date:'2026-12-23', subject:'math', teks:'4.2B', level:'easy', type:'multi',
+ q:'Which TWO ways show the number 5.47? Select TWO correct answers.',
+ o:['5 + 0.4 + 0.07','5 + 4 + 7','5 + 0.47','0.5 + 0.4 + 0.7','54 + 0.7'], a:[0,2],
+ why:'5.47 is 5 ones, 4 tenths and 7 hundredths: 5 + 0.4 + 0.07. Since 0.4 + 0.07 = 0.47, 5 + 0.47 also equals 5.47.'},
+
+{id:'r1224', date:'2026-12-24', subject:'reading', teks:'4.6F', level:'challenge', type:'ab',
+ title:'The Gift',
+ passage:'Sofia had saved her allowance for weeks. At the store, she walked right past the toys and picked out a warm scarf. "Grandpa is always cold on his walks," she said as she paid.',
+ parts:[
+  {q:'What can the reader infer about Sofia?',
+   o:['She does not like toys.','She thinks about other people.','She forgot her money.','She is always cold.'], a:1},
+  {q:'Which detail BEST supports the answer to Part A?',
+   o:['She had saved her allowance for weeks.','She walked to the store.','"Grandpa is always cold on his walks."','She paid at the store.'], a:2}
+ ],
+ why:'Sofia uses her own savings to buy a scarf because Grandpa gets cold. That shows she thinks about other people.'},
+
+{id:'m1225', date:'2026-12-25', subject:'math', teks:'4.10E', level:'easy', type:'mc',
+ q:'Mr. Reed needs money to buy a car now and will pay it back over time. Where can he borrow the money?',
+ o:['A bank','A library','A post office','A grocery store'], a:0,
+ why:'Banks keep money safe, lend money to people, and people pay it back later with interest.'}
 ];
