@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Texas Road Trip 1836</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{
+  --bg:#eef5fb; --paper:#ffffff; --ink:#1b2a3a; --muted:#566b80;
+  --accent:#2a6fb0; --accent-ink:#fff; --sun:#ffd34d; --sun-ink:#3a2a00;
+  --good:#1f9d63; --good-bg:#dcf5e8; --bad:#c9432b; --bad-bg:#fde4de; --line:#d3e2ef;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif; color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;
+  padding:max(20px,env(safe-area-inset-top,0px)) 16px 40px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.back{color:var(--muted);font-weight:800;text-decoration:none;font-size:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-size:clamp(28px,6vw,38px);margin:0}
+.stars{font-family:var(--display);font-size:22px;color:var(--muted)}
+.intro{margin:0;color:var(--muted)}
+.trail{display:flex;gap:6px;align-items:center}
+.step{flex:1;height:12px;border-radius:999px;background:var(--line)}
+.step.on{background:var(--sun)} .step.done{background:var(--good)}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.tag{align-self:flex-start;background:var(--sun);color:var(--sun-ink);font-weight:800;font-size:14px;border-radius:999px;padding:2px 12px}
+.q{font-family:var(--display);font-size:23px;font-weight:600;margin:0}
+.scene{font-size:54px;text-align:center;line-height:1.1}
+.opts{display:flex;flex-direction:column;gap:10px}
+button.opt{font:inherit;font-weight:800;text-align:left;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:56px;cursor:pointer}
+button.opt:focus-visible,.next:focus-visible,.send:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+button.opt.right{background:var(--good-bg);border-color:var(--good)}
+button.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.fb{margin:0;font-weight:700;min-height:1.4em}
+.next,.send{font:inherit;font-family:var(--display);font-size:22px;font-weight:700;border:0;border-radius:18px;padding:16px;background:var(--accent);color:var(--accent-ink);text-align:center;text-decoration:none;cursor:pointer}
+.next[hidden]{display:none}
+.ask{font-family:var(--display);font-size:22px;font-weight:600;margin:0}
+.choice{display:flex;flex-direction:column;gap:12px}
+.choice button{font:inherit;font-family:var(--display);font-size:24px;font-weight:700;min-height:64px;border-radius:18px;border:0;cursor:pointer}
+.yes{background:var(--sun);color:var(--sun-ink)}
+.no{background:var(--paper);color:var(--ink);border:2px solid var(--line)!important}
+.choice button:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
+.talk{background:var(--paper);border:2px dashed var(--line);border-radius:18px;padding:16px}
+.talk h2{font-family:var(--display);font-size:20px;margin:0 0 6px}
+.talk p{margin:0}
+.story{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px 20px}
+.story h2{font-family:var(--display);font-size:21px;margin:0 0 8px}
+.story p{margin:0 0 10px}.story p:last-child{margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Mina's activities</a>
+  <header><h1>🚐 Texas Road Trip 1836</h1><span class="stars" id="stars">⭐ 0</span></header>
+  <p class="intro">Winter break is here! Hop in the van and visit the places where the Texas Revolution happened. 5 stops to go!</p>
+  <div class="story">
+    <h2>🗺️ Road map</h2>
+    <p>The Texas Revolution began in October 1835 and ended in April 1836. People fought and made big decisions in places you can still visit today.</p>
+  </div>
+  <div class="trail" id="trail"></div>
+  <div class="card" id="card"></div>
+  <div class="talk"><h2>💬 Dinner-table question</h2><p>If our family could visit one of these places over break, which would you pick? What would you want to see there?</p></div>
+</div>
+<script src="../assets/log.js"></script>
+<script src="../assets/more.js"></script>
+<script>
+const Q=[
+ {tag:'Stop 1: The Alamo',scene:'🚐🏰',q:'Your first stop is the Alamo. Which Texas city do you drive to?',
+  o:['San Antonio','Dallas','El Paso'],a:0,
+  why:'Yes! The Alamo stands right in the middle of San Antonio.'},
+ {tag:'Stop 2: Before the battle',scene:'⛪🧱',q:'The guide says the Alamo was not built to be a fort. What was it first?',
+  o:['A grocery store','A Spanish mission','A train station'],a:1,
+  why:'Right! It began as a Spanish mission called San Antonio de Valero, long before the 1836 battle.'},
+ {tag:'Stop 3: Moving east',scene:'🥾🗺️',q:'After the Alamo fell, Sam Houston kept his army moving east instead of fighting right away. How did this help?',
+  o:['They wanted to see the ocean','They were going home for good','They got time to train and add more soldiers'],a:2,
+  why:'Great thinking! Houston\'s army was small and new. The extra weeks let it grow and practice.'},
+ {tag:'Stop 4: San Jacinto',scene:'🌾🤫',q:'At San Jacinto, the Mexican army was resting in the afternoon when the Texians charged. Which word describes the attack?',
+  o:['A surprise','A parade','A trade'],a:0,
+  why:'Yes! The surprise attack helped a smaller army win.'},
+ {tag:'Stop 5: Calendar check',scene:'📅🔎',q:'The Alamo fell on March 6, 1836. The Battle of San Jacinto was on April 21, 1836. About how much time passed?',
+  o:['About 6 days','About 6 weeks','About 6 months'],a:1,
+  why:'Exactly! March 6 to April 21 is 46 days, a little more than 6 weeks.'}
+];
+const B=[
+ {tag:'Bonus: A busy cabin',scene:'🏚️📜',q:'At Washington-on-the-Brazos, leaders declared independence. Then they wrote a constitution. What is a constitution for?',
+  o:['Listing who won each battle','Drawing a map of the rivers','Setting up how a government works'],a:2,
+  why:'Right! A new country needs a plan for its government, and that plan is a constitution.'},
+ {tag:'Bonus: Museum case',scene:'🖼️✉️',q:'Which museum item is a PRIMARY source about the Alamo?',
+  o:['A letter William Travis wrote inside the Alamo','A movie made last year','A new library book about Texas'],a:0,
+  why:'Yes! A primary source comes from someone who was there at the time.'},
+ {tag:'Bonus: City names',scene:'🏙️⭐',q:'Two big Texas cities are named after leaders from this time. Which pair is it?',
+  o:['Dallas and Lubbock','Houston and Austin','El Paso and Amarillo'],a:1,
+  why:'Correct! They are named for Sam Houston and Stephen F. Austin.'},
+ {tag:'Bonus: Lone star',scene:'🚩⭐',q:'The Lone Star Flag was adopted in 1839. What was Texas at that time?',
+  o:['A part of Spain','A state in the United States','Its own country'],a:2,
+  why:'Right! Texas was a republic, its own country, from 1836 until it became a state in 1845.'},
+ {tag:'Bonus: Plan the route',scene:'🧭🚐',q:'You want to visit the places in the order things happened: first shot of the revolution, then the Alamo battle, then the last big battle. Which route works?',
+  o:['Gonzales ➜ San Antonio ➜ San Jacinto','San Jacinto ➜ Gonzales ➜ San Antonio','San Antonio ➜ San Jacinto ➜ Gonzales'],a:0,
+  why:'Perfect route! Gonzales was in October 1835, the Alamo in March 1836, and San Jacinto in April 1836.'}
+];
+let round='main',list=Q,i=0,score=0,mainScore=0;
+const card=document.getElementById('card'),trail=document.getElementById('trail'),stars=document.getElementById('stars');
+function drawTrail(){trail.innerHTML=list.map((_,k)=>`<span class="step ${k<i?'done':k===i?'on':''}"></span>`).join('')+'<span aria-hidden="true">🏁</span>'}
+function smsHref(t){t=encodeURIComponent(t);const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);return ios?`sms:&body=${t}`:`sms:?&body=${t}`}
+function log(e,s,t){if(window.studyLog)studyLog(e,s,t)}
+function sendBtn(text){return `<a class="send" href="${smsHref(text)}">Send Dad my score</a>`}
+function mainEnd(){
+  mainScore=score;log('finish',score,Q.length);
+  try{localStorage.setItem('roadTrip1836Best',Math.max(score,+localStorage.getItem('roadTrip1836Best')||0))}catch(e){}
+  card.innerHTML=`<span class="tag">Trip done!</span><p class="q">You got ${score} of ${Q.length} stars! ${score>=4?'🌟 Road trip star!':'💪 Nice exploring!'}</p><p class="ask">Want 5 bonus questions?</p><div class="choice"><button class="yes" id="yes">Yes, more! 🚀</button><button class="no" id="no">I'm done</button></div>`;
+  document.getElementById('yes').onclick=()=>{log('extra_yes');round='bonus';list=B;i=0;score=0;stars.textContent='⭐ 0';show()};
+  document.getElementById('no').onclick=()=>{log('extra_no');
+    card.innerHTML=`<span class="tag">All done!</span><p class="q">You got ${mainScore} of ${Q.length} stars! Great exploring today 🚐</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} stars on Texas Road Trip 1836 🎉`)};
+  document.getElementById('yes').focus();
+}
+function bonusEnd(){
+  log('extra_finish',score,B.length);
+  card.innerHTML=`<span class="tag">Bonus done!</span><p class="q">Bonus round: ${score} of ${B.length} stars! ${score>=4?'🏆 Texas trail boss!':'🚐 Way to keep going!'}</p><p class="intro">Main round: ${mainScore} of ${Q.length}</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} on Texas Road Trip 1836 and ${score}/${B.length} on the bonus round 🎉`);
+}
+function show(){
+  drawTrail();
+  if(i>=list.length){return round==='main'?mainEnd():bonusEnd()}
+  const x=list[i];
+  card.innerHTML=`<span class="tag">${x.tag}</span><div class="scene" aria-hidden="true">${x.scene}</div><p class="q">${x.q}</p><div class="opts">${x.o.map((t,k)=>`<button class="opt" data-k="${k}">${t}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><button class="next" id="next" hidden>Next ➜</button>`;
+  let done=false,first=true;
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(done)return;const k=+b.dataset.k;
+    if(k===x.a){done=true;b.classList.add('right');if(first){score++;stars.textContent='⭐ '+score}
+      document.getElementById('fb').textContent=x.why;const n=document.getElementById('next');n.hidden=false;n.focus()}
+    else{first=false;b.classList.add('wrong');b.disabled=true;document.getElementById('fb').textContent='Hmm, not quite. Try another one!'}
+  });
+  document.getElementById('next').onclick=()=>{i++;show()};
+}
+show();
+</script>
+</body>
+</html>
