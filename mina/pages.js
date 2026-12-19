@@ -6,6 +6,7 @@
 //   date:    the day the page went live, Central time, "YYYY-MM-DD"
 //   blurb:   one short line (optional)
 window.MINA_PAGES = [
+  {url:'2026-12-19.html', title:'The Snowflake Man', subject:'reading', date:'2026-12-19', blurb:'Read the true story of a farm boy who took thousands of snowflake photos'},
   {url:'2026-12-18.html', title:'Texas Road Trip 1836', subject:'social', date:'2026-12-18', blurb:'Ride to the Alamo, San Jacinto and more to see where Texas history happened'},
   {url:'2026-12-17.html', title:'Cocoa Stand Money Plan', subject:'science', date:'2026-12-17', blurb:'Run a winter cocoa stand: find your profit, then spend, save and share'},
   {url:'2026-12-16.html', title:'Snowflake Number Builder', subject:'math', date:'2026-12-16', blurb:'Break giant number snowflakes apart and build them back with place value'},

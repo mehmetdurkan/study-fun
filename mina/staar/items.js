@@ -230,5 +230,50 @@ window.STAAR_ITEMS = [
 {id:'m1225', date:'2026-12-25', subject:'math', teks:'4.10E', level:'easy', type:'mc',
  q:'Mr. Reed needs money to buy a car now and will pay it back over time. Where can he borrow the money?',
  o:['A bank','A library','A post office','A grocery store'], a:0,
- why:'Banks keep money safe, lend money to people, and people pay it back later with interest.'}
+ why:'Banks keep money safe, lend money to people, and people pay it back later with interest.'},
+
+{id:'r1226', date:'2026-12-26', subject:'reading', teks:'4.10A', level:'easy', type:'mc',
+ title:'Try Ice Skating!',
+ passage:'Everyone should try ice skating this winter. It makes your legs strong, and it is a fun way to play with friends. Most rinks even rent skates, so you do not need your own.',
+ q:'What is the author\'s purpose in this paragraph?',
+ o:['To explain how ice is made','To persuade readers to go ice skating','To tell a story about a lost skate','To describe the history of rinks'], a:1,
+ why:'The word "should" and the reasons that follow show the author wants to talk readers into skating. That is persuading.'},
+
+{id:'m1227', date:'2026-12-27', subject:'math', teks:'4.5D', level:'challenge', type:'entry',
+ q:'A rectangular ice rink is 24 meters long and 13 meters wide. What is the area of the rink, in square meters? Type your answer.',
+ a:'312',
+ why:'Area of a rectangle is length × width. 24 × 13 = 24 × 10 + 24 × 3 = 240 + 72 = 312 square meters.'},
+
+{id:'r1228', date:'2026-12-28', subject:'reading', teks:'4.11D', level:'challenge', type:'multi',
+ q:'Which TWO are complete sentences with no mistakes? Select TWO correct answers.',
+ o:['The puppy chased its tail.','Running across the wet grass.','My cousins plays chess.','We baked bread, and Dad sliced it.','I was hungry I ate a pear.'], a:[0,3],
+ why:'"Running across the wet grass" has no subject, "cousins plays" should be "cousins play," and the last one is a run-on. The other two are complete and correct.'},
+
+{id:'m1229', date:'2026-12-29', subject:'math', teks:'4.3E', level:'easy', type:'mc',
+ q:'Ben ate 3/8 of a pie. Kim ate 2/8 of the same pie. What fraction of the pie did they eat together?',
+ o:['5/16','1/8','5/8','6/8'], a:2,
+ why:'The pieces are the same size (eighths), so add only the top numbers: 3 + 2 = 5. They ate 5/8 of the pie.'},
+
+{id:'r1230', date:'2026-12-30', subject:'reading', teks:'4.9D', level:'challenge', type:'ab',
+ title:'Frogs and Toads',
+ passage:'Frogs and toads are both amphibians, and both lay eggs in water. However, they are not the same. Most frogs have smooth, wet skin and long legs for jumping. Toads usually have dry, bumpy skin and shorter legs for hopping.',
+ parts:[
+  {q:'How does the author organize the information in this paragraph?',
+   o:['By telling events in time order','By comparing and contrasting two animals','By giving a problem and its solution','By listing steps to follow'], a:1},
+  {q:'Which word from the paragraph is the BEST clue to the answer in Part A?',
+   o:['water','However','jumping','eggs'], a:1}
+ ],
+ why:'The author tells how frogs and toads are alike, then how they differ. "However" signals the switch to differences.'},
+
+{id:'m1231', date:'2026-12-31', subject:'math', teks:'4.8C', level:'challenge', type:'mc',
+ q:'A New Year\'s Eve party starts at 7:45 p.m. and lasts 2 hours 30 minutes. What time does the party end?',
+ o:['9:15 p.m.','9:75 p.m.','10:15 p.m.','10:45 p.m.'], a:2,
+ why:'7:45 plus 2 hours is 9:45. Add 15 minutes to reach 10:00, then 15 more minutes to reach 10:15 p.m.'},
+
+{id:'r0101', date:'2027-01-01', subject:'reading', teks:'4.3B', level:'easy', type:'mc',
+ title:'Camp Night',
+ passage:'The family reached the campground just before dark. Dad and Lucy pitched the tent while Mom gathered wood for a fire. Soon everyone had a cozy place to sleep.',
+ q:'What does the word pitched mean in this paragraph?',
+ o:['Threw a ball','Set up','Sang a high note','Tore apart'], a:1,
+ why:'Pitched can mean "threw," but here the family needs a place to sleep. Dad and Lucy set up the tent.'}
 ];

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Snowflake Man</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{
+  --bg:#eef5fb; --paper:#ffffff; --ink:#1b2a3a; --muted:#566b80;
+  --accent:#2a6fb0; --accent-ink:#fff; --sun:#ffd34d; --sun-ink:#3a2a00;
+  --good:#1f9d63; --good-bg:#dcf5e8; --bad:#c9432b; --bad-bg:#fde4de; --line:#d3e2ef;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif; color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;
+  padding:max(20px,env(safe-area-inset-top,0px)) 16px 40px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.back{color:var(--muted);font-weight:800;text-decoration:none;font-size:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-size:clamp(28px,6vw,38px);margin:0}
+.stars{font-family:var(--display);font-size:22px;color:var(--muted)}
+.intro{margin:0;color:var(--muted)}
+.trail{display:flex;gap:6px;align-items:center}
+.step{flex:1;height:12px;border-radius:999px;background:var(--line)}
+.step.on{background:var(--sun)} .step.done{background:var(--good)}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.tag{align-self:flex-start;background:var(--sun);color:var(--sun-ink);font-weight:800;font-size:14px;border-radius:999px;padding:2px 12px}
+.q{font-family:var(--display);font-size:23px;font-weight:600;margin:0}
+.scene{font-size:54px;text-align:center;line-height:1.1}
+.opts{display:flex;flex-direction:column;gap:10px}
+button.opt{font:inherit;font-weight:800;text-align:left;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:56px;cursor:pointer}
+button.opt:focus-visible,.next:focus-visible,.send:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+button.opt.right{background:var(--good-bg);border-color:var(--good)}
+button.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.fb{margin:0;font-weight:700;min-height:1.4em}
+.next,.send{font:inherit;font-family:var(--display);font-size:22px;font-weight:700;border:0;border-radius:18px;padding:16px;background:var(--accent);color:var(--accent-ink);text-align:center;text-decoration:none;cursor:pointer}
+.next[hidden]{display:none}
+.ask{font-family:var(--display);font-size:22px;font-weight:600;margin:0}
+.choice{display:flex;flex-direction:column;gap:12px}
+.choice button{font:inherit;font-family:var(--display);font-size:24px;font-weight:700;min-height:64px;border-radius:18px;border:0;cursor:pointer}
+.yes{background:var(--sun);color:var(--sun-ink)}
+.no{background:var(--paper);color:var(--ink);border:2px solid var(--line)!important}
+.choice button:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
+.talk{background:var(--paper);border:2px dashed var(--line);border-radius:18px;padding:16px}
+.talk h2{font-family:var(--display);font-size:20px;margin:0 0 6px}
+.talk p{margin:0}
+.story{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px 20px}
+.story h2{font-family:var(--display);font-size:21px;margin:0 0 8px}
+.story p{margin:0 0 10px}.story p:last-child{margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Mina's activities</a>
+  <header><h1>📷 The Snowflake Man</h1><span class="stars" id="stars">⭐ 0</span></header>
+  <p class="intro">Read this true story about a farm boy who fell in love with snow. Then answer 5 questions. You can scroll back up to look for clues!</p>
+  <div class="story">
+    <h2>❄️ Wilson "Snowflake" Bentley</h2>
+    <p><b>1.</b> Wilson Bentley was born in 1865 on a farm in Jericho, Vermont, where winters were long and snowy. When he was 15, his mother gave him a microscope. He put a snowflake under it and was amazed. The tiny crystal looked like a star made of ice!</p>
+    <p><b>2.</b> Wilson wanted to share what he saw, so he tried to draw the snowflakes. But they melted before he could finish. He needed a faster way, so his family bought him a camera that worked with a microscope. Many of his photos came out badly, but he kept trying. At last, on January 15, 1885, he took his first good photo of a single snow crystal. He was 19.</p>
+    <p><b>3.</b> Snowflakes are delicate, so Wilson had to be careful. He worked in a cold shed. He moved each flake gently with a feather. He even held his breath, because a warm puff of air could melt it.</p>
+    <p><b>4.</b> Some neighbors thought his work was silly. Why take pictures of snow? There was plenty of it! Wilson kept going. He took more than 5,000 photos, and in 1931 many of them were printed in a book called <i>Snow Crystals</i>. People still call him "Snowflake" Bentley today.</p>
+  </div>
+  <div class="trail" id="trail"></div>
+  <div class="card" id="card"></div>
+  <div class="talk"><h2>💬 Dinner-table question</h2><p>Wilson loved looking closely at snow. What is something small that you would like to see under a microscope? Why?</p></div>
+</div>
+<script src="../assets/log.js"></script>
+<script src="../assets/more.js"></script>
+<script>
+const Q=[
+ {tag:'Paragraph 2',scene:'✏️💧',q:'Why did Wilson need a camera instead of just drawing the snowflakes?',
+  o:['He ran out of paper','The snowflakes melted before he could finish','His mother did not like his drawings'],a:1,
+  why:'Yes! Paragraph 2 says the flakes melted too soon, so he needed a faster way.'},
+ {tag:'Paragraph 3: Word detective',scene:'🔍🪶',q:'Read paragraph 3 again. What does the word delicate mean there?',
+  o:['Easy to break or ruin','Very heavy','Bright and colorful'],a:0,
+  why:'Right! He used a feather and held his breath. Those clues tell you the flakes were easy to ruin.'},
+ {tag:'Character clues',scene:'📷💪',q:'Which detail BEST shows that Wilson did not give up?',
+  o:['He was born on a farm in Vermont','His mother gave him a microscope','Many photos came out badly, but he kept trying'],a:2,
+  why:'Great evidence! Trying again after many bad photos shows he was determined.'},
+ {tag:'How it is built',scene:'🧱⏳',q:'How does the author organize MOST of this biography?',
+  o:['In time order, from when he was young to when he was older','By comparing two different people','By listing the steps of a recipe'],a:0,
+  why:'Exactly! 1865, age 15, 1885, 1931. Biographies often move through a life in time order.'},
+ {tag:'Central idea',scene:'💡❄️',q:'What is the central idea of the whole biography?',
+  o:['Vermont has long, snowy winters','Microscopes make tiny things look bigger','Wilson Bentley worked patiently to show people the beauty of snowflakes'],a:2,
+  why:'Yes! Every paragraph adds to that idea. The other two are only small details.'}
+];
+const B=[
+ {tag:'Bonus: Who is telling it?',scene:'🗣️👤',q:'The author writes "Wilson worked in a shed." How would Wilson write it in FIRST person?',
+  o:['He worked in a shed.','I worked in a shed.','They worked in a shed.'],a:1,
+  why:'Right! First person uses I and me. A biography uses he, she or they, because someone else tells the story.'},
+ {tag:'Bonus: Picture words',scene:'⭐🧊',q:'The author says the crystal "looked like a star made of ice." Why use these words?',
+  o:['To help readers picture the snowflake','To prove that stars are cold','To tell readers what time it was'],a:0,
+  why:'Yes! It is a simile. It compares two things with the word like, so you can see it in your mind.'},
+ {tag:'Bonus: Best summary',scene:'📝✨',q:'Which sentence is the BEST summary of paragraph 4?',
+  o:['Some neighbors lived near Wilson','The book was printed in 1931','People doubted Wilson, but he took thousands of photos and became known for them'],a:2,
+  why:'Great choice! A good summary covers the whole paragraph, not just one detail.'},
+ {tag:'Bonus: Text features',scene:'📊🔬',q:'The author wants to show how the camera and microscope fit together. Which text feature would help MOST?',
+  o:['A diagram with labels','A list of Vermont towns','A bigger title'],a:0,
+  why:'Correct! A labeled diagram shows the parts and how they connect.'},
+ {tag:'Bonus: Author\'s purpose',scene:'🎯📖',q:'Why did the author MOST LIKELY write this biography?',
+  o:['To convince readers to buy a camera','To inform readers about a real person and what he did','To teach readers how to ski'],a:1,
+  why:'Yes! It gives true facts about a real life, so the main purpose is to inform.'}
+];
+let round='main',list=Q,i=0,score=0,mainScore=0;
+const card=document.getElementById('card'),trail=document.getElementById('trail'),stars=document.getElementById('stars');
+function drawTrail(){trail.innerHTML=list.map((_,k)=>`<span class="step ${k<i?'done':k===i?'on':''}"></span>`).join('')+'<span aria-hidden="true">🏁</span>'}
+function smsHref(t){t=encodeURIComponent(t);const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);return ios?`sms:&body=${t}`:`sms:?&body=${t}`}
+function log(e,s,t){if(window.studyLog)studyLog(e,s,t)}
+function sendBtn(text){return `<a class="send" href="${smsHref(text)}">Send Dad my score</a>`}
+function mainEnd(){
+  mainScore=score;log('finish',score,Q.length);
+  try{localStorage.setItem('snowflakeManBest',Math.max(score,+localStorage.getItem('snowflakeManBest')||0))}catch(e){}
+  card.innerHTML=`<span class="tag">Story done!</span><p class="q">You got ${score} of ${Q.length} stars! ${score>=4?'🌟 Super reader!':'💪 Nice reading!'}</p><p class="ask">Want 5 bonus questions?</p><div class="choice"><button class="yes" id="yes">Yes, more! 🚀</button><button class="no" id="no">I'm done</button></div>`;
+  document.getElementById('yes').onclick=()=>{log('extra_yes');round='bonus';list=B;i=0;score=0;stars.textContent='⭐ 0';show()};
+  document.getElementById('no').onclick=()=>{log('extra_no');
+    card.innerHTML=`<span class="tag">All done!</span><p class="q">You got ${mainScore} of ${Q.length} stars! Great reading today ❄️</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} stars on The Snowflake Man 🎉`)};
+  document.getElementById('yes').focus();
+}
+function bonusEnd(){
+  log('extra_finish',score,B.length);
+  card.innerHTML=`<span class="tag">Bonus done!</span><p class="q">Bonus round: ${score} of ${B.length} stars! ${score>=4?'🏆 Snowflake expert!':'❄️ Way to keep going!'}</p><p class="intro">Main round: ${mainScore} of ${Q.length}</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} on The Snowflake Man and ${score}/${B.length} on the bonus round 🎉`);
+}
+function show(){
+  drawTrail();
+  if(i>=list.length){return round==='main'?mainEnd():bonusEnd()}
+  const x=list[i];
+  card.innerHTML=`<span class="tag">${x.tag}</span><div class="scene" aria-hidden="true">${x.scene}</div><p class="q">${x.q}</p><div class="opts">${x.o.map((t,k)=>`<button class="opt" data-k="${k}">${t}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><button class="next" id="next" hidden>Next ➜</button>`;
+  let done=false,first=true;
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(done)return;const k=+b.dataset.k;
+    if(k===x.a){done=true;b.classList.add('right');if(first){score++;stars.textContent='⭐ '+score}
+      document.getElementById('fb').textContent=x.why;const n=document.getElementById('next');n.hidden=false;n.focus()}
+    else{first=false;b.classList.add('wrong');b.disabled=true;document.getElementById('fb').textContent='Hmm, not quite. Try another one!'}
+  });
+  document.getElementById('next').onclick=()=>{i++;show()};
+}
+show();
+</script>
+</body>
+</html>
