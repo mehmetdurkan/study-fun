@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Card Draw Number Race</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{
+  --bg:#eef5fb; --paper:#ffffff; --ink:#1b2a3a; --muted:#566b80;
+  --accent:#2a6fb0; --accent-ink:#fff; --sun:#ffd34d; --sun-ink:#3a2a00;
+  --good:#1f9d63; --good-bg:#dcf5e8; --bad:#c9432b; --bad-bg:#fde4de; --line:#d3e2ef;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif; color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;
+  padding:max(20px,env(safe-area-inset-top,0px)) 16px 40px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.back{color:var(--muted);font-weight:800;text-decoration:none;font-size:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-size:clamp(28px,6vw,38px);margin:0}
+.stars{font-family:var(--display);font-size:22px;color:var(--muted)}
+.intro{margin:0;color:var(--muted)}
+.trail{display:flex;gap:6px;align-items:center}
+.step{flex:1;height:12px;border-radius:999px;background:var(--line)}
+.step.on{background:var(--sun)} .step.done{background:var(--good)}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.tag{align-self:flex-start;background:var(--sun);color:var(--sun-ink);font-weight:800;font-size:14px;border-radius:999px;padding:2px 12px}
+.q{font-family:var(--display);font-size:23px;font-weight:600;margin:0}
+.scene{font-size:54px;text-align:center;line-height:1.1}
+.opts{display:flex;flex-direction:column;gap:10px}
+button.opt{font:inherit;font-weight:800;text-align:left;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:56px;cursor:pointer}
+button.opt:focus-visible,.next:focus-visible,.send:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+button.opt.right{background:var(--good-bg);border-color:var(--good)}
+button.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.fb{margin:0;font-weight:700;min-height:1.4em}
+.next,.send{font:inherit;font-family:var(--display);font-size:22px;font-weight:700;border:0;border-radius:18px;padding:16px;background:var(--accent);color:var(--accent-ink);text-align:center;text-decoration:none;cursor:pointer}
+.next[hidden]{display:none}
+.ask{font-family:var(--display);font-size:22px;font-weight:600;margin:0}
+.choice{display:flex;flex-direction:column;gap:12px}
+.choice button{font:inherit;font-family:var(--display);font-size:24px;font-weight:700;min-height:64px;border-radius:18px;border:0;cursor:pointer}
+.yes{background:var(--sun);color:var(--sun-ink)}
+.no{background:var(--paper);color:var(--ink);border:2px solid var(--line)!important}
+.choice button:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
+.talk{background:var(--paper);border:2px dashed var(--line);border-radius:18px;padding:16px}
+.talk h2{font-family:var(--display);font-size:20px;margin:0 0 6px}
+.talk p{margin:0}
+.story{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px 20px}
+.story h2{font-family:var(--display);font-size:21px;margin:0 0 8px}
+.story p{margin:0 0 10px}.story p:last-child{margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Mina's activities</a>
+  <header><h1>🃏 Card Draw Number Race</h1><span class="stars" id="stars">⭐ 0</span></header>
+  <p class="intro">It's a winter break card game! Draw number cards, build big numbers, then compare, order and round them. 5 rounds to win!</p>
+  <div class="story">
+    <h2>🎯 Racer's tip</h2>
+    <p>To compare numbers, line them up by place value and start at the left. The first place where the digits are different tells you which number is greater.</p>
+  </div>
+  <div class="trail" id="trail"></div>
+  <div class="card" id="card"></div>
+  <div class="talk"><h2>💬 Family game idea</h2><p>Grab a deck of cards (no face cards). Everyone draws 6 and builds the biggest number they can. Read them out loud. Who wins?</p></div>
+</div>
+<script src="../assets/log.js"></script>
+<script src="../assets/more.js"></script>
+<script>
+const Q=[
+ {tag:'Round 1: Biggest number',scene:'🃏🃏🃏',q:'You draw the cards 4, 9, 1, 7, 0 and 3. What is the biggest 6-digit number you can build?',
+  o:['974,310','974,301','970,431'],a:0,
+  why:'Yes! Put the biggest digits in the biggest places: 9, 7, 4, 3, 1, 0.'},
+ {tag:'Round 2: Compare',scene:'⚖️🔢',q:'Which symbol makes this true?  2,058,413 ___ 2,085,143',
+  o:['&gt;','&lt;','='],a:1,
+  why:'Right! Millions and hundred thousands match. In the ten thousands place, 5 is less than 8, so 2,058,413 < 2,085,143.'},
+ {tag:'Round 3: Put them in order',scene:'🏆🥈🥉',q:'Three players scored 63,512, 63,251 and 65,312. Which shows them from greatest to least?',
+  o:['65,312 &gt; 63,512 &gt; 63,251','63,512 &gt; 65,312 &gt; 63,251','65,312 &gt; 63,251 &gt; 63,512'],a:0,
+  why:'Great! 65,312 has the most thousands. Then 63,512 beats 63,251 because 5 hundreds is more than 2 hundreds.'},
+ {tag:'Round 4: Round it',scene:'🎯🔵',q:'Dad built 486,729. What is 486,729 rounded to the nearest thousand?',
+  o:['486,000','487,000','490,000'],a:1,
+  why:'Exactly! Look at the hundreds digit: 7 is 5 or more, so 486 thousands rounds up to 487,000.'},
+ {tag:'Round 5: Decimal duel',scene:'☕🪙',q:'A snack costs $2.45 at one stand and $2.50 at another. Which is true?',
+  o:['2.45 &gt; 2.50','2.45 &lt; 2.50','2.45 = 2.50'],a:1,
+  why:'Yes! Both have 2 ones. Then 4 tenths is less than 5 tenths, so 2.45 < 2.50.'}
+];
+const B=[
+ {tag:'Bonus: Round big',scene:'🌟🎯',q:'What is 3,451,962 rounded to the nearest hundred thousand?',
+  o:['3,400,000','3,500,000','3,450,000'],a:1,
+  why:'Right! The ten thousands digit is 5, so 4 hundred thousands rounds up to 5: 3,500,000.'},
+ {tag:'Bonus: Smallest number',scene:'🃏🔽',q:'You draw 5, 0, 8, 2, 6 and 1. What is the smallest 6-digit number you can build? (It can\'t start with 0.)',
+  o:['102,568','125,068','120,568'],a:0,
+  why:'Great! Start with the smallest digit that isn\'t 0, which is 1. Then put the 0 next and the rest from least to greatest.'},
+ {tag:'Bonus: Decimal order',scene:'📏✨',q:'Which shows 0.7, 0.07 and 0.17 from least to greatest?',
+  o:['0.07, 0.17, 0.7','0.7, 0.17, 0.07','0.17, 0.07, 0.7'],a:0,
+  why:'Yes! 0.07 has 0 tenths, 0.17 has 1 tenth and 0.7 has 7 tenths.'},
+ {tag:'Bonus: Which one rounds?',scene:'🧐🔢',q:'Which number rounds to 250,000 when you round to the nearest ten thousand?',
+  o:['244,999','253,800','256,000'],a:1,
+  why:'Correct! 253,800 has 3 thousands, which is less than 5, so it rounds down to 250,000.'},
+ {tag:'Bonus: Giant compare',scene:'🌌⚖️',q:'Which symbol makes this true?  1,000,000,000 ___ 999,999,999',
+  o:['&gt;','&lt;','='],a:0,
+  why:'Wow! One billion has 10 digits and 999,999,999 has only 9, so one billion is greater.'}
+];
+let round='main',list=Q,i=0,score=0,mainScore=0;
+const card=document.getElementById('card'),trail=document.getElementById('trail'),stars=document.getElementById('stars');
+function drawTrail(){trail.innerHTML=list.map((_,k)=>`<span class="step ${k<i?'done':k===i?'on':''}"></span>`).join('')+'<span aria-hidden="true">🏁</span>'}
+function smsHref(t){t=encodeURIComponent(t);const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);return ios?`sms:&body=${t}`:`sms:?&body=${t}`}
+function log(e,s,t){if(window.studyLog)studyLog(e,s,t)}
+function sendBtn(text){return `<a class="send" href="${smsHref(text)}">Send Dad my score</a>`}
+function mainEnd(){
+  mainScore=score;log('finish',score,Q.length);
+  try{localStorage.setItem('cardRaceBest',Math.max(score,+localStorage.getItem('cardRaceBest')||0))}catch(e){}
+  card.innerHTML=`<span class="tag">Race done!</span><p class="q">You got ${score} of ${Q.length} stars! ${score>=4?'🌟 Number champ!':'💪 Nice racing!'}</p><p class="ask">Want 5 bonus questions?</p><div class="choice"><button class="yes" id="yes">Yes, more! 🚀</button><button class="no" id="no">I'm done</button></div>`;
+  document.getElementById('yes').onclick=()=>{log('extra_yes');round='bonus';list=B;i=0;score=0;stars.textContent='⭐ 0';show()};
+  document.getElementById('no').onclick=()=>{log('extra_no');
+    card.innerHTML=`<span class="tag">All done!</span><p class="q">You got ${mainScore} of ${Q.length} stars! Great card racing today 🃏</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} stars on Card Draw Number Race 🎉`)};
+  document.getElementById('yes').focus();
+}
+function bonusEnd(){
+  log('extra_finish',score,B.length);
+  card.innerHTML=`<span class="tag">Bonus done!</span><p class="q">Bonus round: ${score} of ${B.length} stars! ${score>=4?'🏆 Card race master!':'🃏 Way to keep going!'}</p><p class="intro">Main round: ${mainScore} of ${Q.length}</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} on Card Draw Number Race and ${score}/${B.length} on the bonus round 🎉`);
+}
+function show(){
+  drawTrail();
+  if(i>=list.length){return round==='main'?mainEnd():bonusEnd()}
+  const x=list[i];
+  card.innerHTML=`<span class="tag">${x.tag}</span><div class="scene" aria-hidden="true">${x.scene}</div><p class="q">${x.q}</p><div class="opts">${x.o.map((t,k)=>`<button class="opt" data-k="${k}">${t}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><button class="next" id="next" hidden>Next ➜</button>`;
+  let done=false,first=true;
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(done)return;const k=+b.dataset.k;
+    if(k===x.a){done=true;b.classList.add('right');if(first){score++;stars.textContent='⭐ '+score}
+      document.getElementById('fb').textContent=x.why;const n=document.getElementById('next');n.hidden=false;n.focus()}
+    else{first=false;b.classList.add('wrong');b.disabled=true;document.getElementById('fb').textContent='Hmm, not quite. Try another one!'}
+  });
+  document.getElementById('next').onclick=()=>{i++;show()};
+}
+show();
+</script>
+</body>
+</html>
