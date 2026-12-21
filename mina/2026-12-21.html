@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Snow Globe Mass Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{
+  --bg:#eef5fb; --paper:#ffffff; --ink:#1b2a3a; --muted:#566b80;
+  --accent:#2a6fb0; --accent-ink:#fff; --sun:#ffd34d; --sun-ink:#3a2a00;
+  --good:#1f9d63; --good-bg:#dcf5e8; --bad:#c9432b; --bad-bg:#fde4de; --line:#d3e2ef;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif; color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;
+  padding:max(20px,env(safe-area-inset-top,0px)) 16px 40px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.back{color:var(--muted);font-weight:800;text-decoration:none;font-size:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-size:clamp(28px,6vw,38px);margin:0}
+.stars{font-family:var(--display);font-size:22px;color:var(--muted)}
+.intro{margin:0;color:var(--muted)}
+.trail{display:flex;gap:6px;align-items:center}
+.step{flex:1;height:12px;border-radius:999px;background:var(--line)}
+.step.on{background:var(--sun)} .step.done{background:var(--good)}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.tag{align-self:flex-start;background:var(--sun);color:var(--sun-ink);font-weight:800;font-size:14px;border-radius:999px;padding:2px 12px}
+.q{font-family:var(--display);font-size:23px;font-weight:600;margin:0}
+.scene{font-size:54px;text-align:center;line-height:1.1}
+.opts{display:flex;flex-direction:column;gap:10px}
+button.opt{font:inherit;font-weight:800;text-align:left;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:56px;cursor:pointer}
+button.opt:focus-visible,.next:focus-visible,.send:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+button.opt.right{background:var(--good-bg);border-color:var(--good)}
+button.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.fb{margin:0;font-weight:700;min-height:1.4em}
+.next,.send{font:inherit;font-family:var(--display);font-size:22px;font-weight:700;border:0;border-radius:18px;padding:16px;background:var(--accent);color:var(--accent-ink);text-align:center;text-decoration:none;cursor:pointer}
+.next[hidden]{display:none}
+.ask{font-family:var(--display);font-size:22px;font-weight:600;margin:0}
+.choice{display:flex;flex-direction:column;gap:12px}
+.choice button{font:inherit;font-family:var(--display);font-size:24px;font-weight:700;min-height:64px;border-radius:18px;border:0;cursor:pointer}
+.yes{background:var(--sun);color:var(--sun-ink)}
+.no{background:var(--paper);color:var(--ink);border:2px solid var(--line)!important}
+.choice button:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
+.talk{background:var(--paper);border:2px dashed var(--line);border-radius:18px;padding:16px}
+.talk h2{font-family:var(--display);font-size:20px;margin:0 0 6px}
+.talk p{margin:0}
+.story{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px 20px}
+.story h2{font-family:var(--display);font-size:21px;margin:0 0 8px}
+.story p{margin:0 0 10px}.story p:last-child{margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Mina's activities</a>
+  <header><h1>❄️ Snow Globe Mass Lab</h1><span class="stars" id="stars">⭐ 0</span></header>
+  <p class="intro">Welcome to the winter lab! Mix things together, put them on the balance, and find out what happens to the mass. 5 experiments to finish!</p>
+  <div class="story">
+    <h2>🔬 Scientist's tip</h2>
+    <p>When you mix things, nothing disappears. Even if sugar dissolves and you can't see it, it's still there. So the mass of a mixture equals the masses of its parts added together. Scientists say matter is conserved.</p>
+  </div>
+  <div class="trail" id="trail"></div>
+  <div class="card" id="card"></div>
+  <div class="talk"><h2>💬 Kitchen experiment</h2><p>Put a cup of water on a kitchen scale and write the number. Add a spoon of salt on a paper next to it and weigh that too. Stir the salt in and weigh again. Is it the sum?</p></div>
+</div>
+<script src="../assets/log.js"></script>
+<script src="../assets/more.js"></script>
+<script>
+const Q=[
+ {tag:'Experiment 1: Glitter globe',scene:'🫙✨',q:'A jar of water has a mass of 400 g. You add 20 g of glitter and close the lid. What is the mass now?',
+  o:['400 g','420 g','380 g'],a:1,
+  why:'Yes! 400 g + 20 g = 420 g. The glitter is still in the jar, so its mass counts.'},
+ {tag:'Experiment 2: Mud mix',scene:'🪴💧',q:'You stir 150 g of soil into 250 g of water. What is the mass of the muddy mixture?',
+  o:['250 g','150 g','400 g'],a:2,
+  why:'Right! 150 g + 250 g = 400 g. Mixing does not make matter disappear.'},
+ {tag:'Experiment 3: Disappearing sugar?',scene:'🍬🥛',q:'You stir 30 g of sugar into 200 g of warm water. The sugar dissolves and you can\'t see it anymore. What is the mass of the solution?',
+  o:['200 g, the sugar is gone','230 g','170 g'],a:1,
+  why:'Great! The sugar dissolved, but it is still in the water. 200 g + 30 g = 230 g.'},
+ {tag:'Experiment 4: Pick the tool',scene:'🧰⚖️',q:'Which tool should a scientist use to measure the mass of a mixture?',
+  o:['A thermometer','A balance','A hand lens'],a:1,
+  why:'Exactly! A balance (or a digital scale) measures mass. A thermometer measures temperature.'},
+ {tag:'Experiment 5: Missing part',scene:'🏖️❓',q:'A sand and water mixture has a mass of 500 g. The water was 320 g. How much sand was added?',
+  o:['180 g','820 g','220 g'],a:0,
+  why:'Yes! The parts add up to the total, so 500 g − 320 g = 180 g of sand.'}
+];
+const B=[
+ {tag:'Bonus: Shake it',scene:'🔮❄️',q:'A closed snow globe has a mass of 350 g. You shake it hard and the snow swirls. What does the balance show now?',
+  o:['More than 350 g','Less than 350 g','350 g'],a:2,
+  why:'Right! Shaking only moves the pieces around. Nothing went in or out, so it is still 350 g.'},
+ {tag:'Bonus: Melting ice',scene:'🧊➡️💧',q:'A 50 g ice cube melts in a closed cup. What is the mass of the water?',
+  o:['50 g','Less than 50 g','More than 50 g'],a:0,
+  why:'Great! Melting changes the state from solid to liquid, but the mass stays 50 g.'},
+ {tag:'Bonus: Trail mix',scene:'🥜🍇',q:'You mix 60 g of raisins, 90 g of nuts and 150 g of cereal. What is the mass of the trail mix?',
+  o:['240 g','300 g','210 g'],a:1,
+  why:'Yes! 60 + 90 + 150 = 300 g. Each part keeps its mass in the mixture.'},
+ {tag:'Bonus: Prove it',scene:'🧂☀️',q:'Salt dissolved in a cup of water and you can\'t see it. How could you show the salt is still there?',
+  o:['Let the water evaporate and look for salt','Shake the cup harder','Add more water'],a:0,
+  why:'Exactly! When the water evaporates, the salt crystals are left behind in the cup.'},
+ {tag:'Bonus: Oil on top',scene:'🫗🛢️',q:'You pour 100 g of oil onto 300 g of water. The oil floats on top and does not mix in. What is the total mass?',
+  o:['300 g','400 g','200 g'],a:1,
+  why:'Right! Even when oil floats, its mass still counts: 100 g + 300 g = 400 g.'}
+];
+let round='main',list=Q,i=0,score=0,mainScore=0;
+const card=document.getElementById('card'),trail=document.getElementById('trail'),stars=document.getElementById('stars');
+function drawTrail(){trail.innerHTML=list.map((_,k)=>`<span class="step ${k<i?'done':k===i?'on':''}"></span>`).join('')+'<span aria-hidden="true">🏁</span>'}
+function smsHref(t){t=encodeURIComponent(t);const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);return ios?`sms:&body=${t}`:`sms:?&body=${t}`}
+function log(e,s,t){if(window.studyLog)studyLog(e,s,t)}
+function sendBtn(text){return `<a class="send" href="${smsHref(text)}">Send Dad my score</a>`}
+function mainEnd(){
+  mainScore=score;log('finish',score,Q.length);
+  try{localStorage.setItem('snowMassBest',Math.max(score,+localStorage.getItem('snowMassBest')||0))}catch(e){}
+  card.innerHTML=`<span class="tag">Lab done!</span><p class="q">You got ${score} of ${Q.length} stars! ${score>=4?'🌟 Mass master!':'💪 Nice lab work!'}</p><p class="ask">Want 5 bonus questions?</p><div class="choice"><button class="yes" id="yes">Yes, more! 🚀</button><button class="no" id="no">I'm done</button></div>`;
+  document.getElementById('yes').onclick=()=>{log('extra_yes');round='bonus';list=B;i=0;score=0;stars.textContent='⭐ 0';show()};
+  document.getElementById('no').onclick=()=>{log('extra_no');
+    card.innerHTML=`<span class="tag">All done!</span><p class="q">You got ${mainScore} of ${Q.length} stars! Great lab work today ❄️</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} stars on Snow Globe Mass Lab 🎉`)};
+  document.getElementById('yes').focus();
+}
+function bonusEnd(){
+  log('extra_finish',score,B.length);
+  card.innerHTML=`<span class="tag">Bonus done!</span><p class="q">Bonus round: ${score} of ${B.length} stars! ${score>=4?'🏆 Super scientist!':'❄️ Way to keep going!'}</p><p class="intro">Main round: ${mainScore} of ${Q.length}</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} on Snow Globe Mass Lab and ${score}/${B.length} on the bonus round 🎉`);
+}
+function show(){
+  drawTrail();
+  if(i>=list.length){return round==='main'?mainEnd():bonusEnd()}
+  const x=list[i];
+  card.innerHTML=`<span class="tag">${x.tag}</span><div class="scene" aria-hidden="true">${x.scene}</div><p class="q">${x.q}</p><div class="opts">${x.o.map((t,k)=>`<button class="opt" data-k="${k}">${t}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><button class="next" id="next" hidden>Next ➜</button>`;
+  let done=false,first=true;
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(done)return;const k=+b.dataset.k;
+    if(k===x.a){done=true;b.classList.add('right');if(first){score++;stars.textContent='⭐ '+score}
+      document.getElementById('fb').textContent=x.why;const n=document.getElementById('next');n.hidden=false;n.focus()}
+    else{first=false;b.classList.add('wrong');b.disabled=true;document.getElementById('fb').textContent='Hmm, not quite. Try another one!'}
+  });
+  document.getElementById('next').onclick=()=>{i++;show()};
+}
+show();
+</script>
+</body>
+</html>
