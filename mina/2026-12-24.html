@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Winter Bake Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{
+  --bg:#eef5fb; --paper:#ffffff; --ink:#1b2a3a; --muted:#566b80;
+  --accent:#2a6fb0; --accent-ink:#fff; --sun:#ffd34d; --sun-ink:#3a2a00;
+  --good:#1f9d63; --good-bg:#dcf5e8; --bad:#c9432b; --bad-bg:#fde4de; --line:#d3e2ef;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif; color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;
+  padding:max(20px,env(safe-area-inset-top,0px)) 16px 40px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.back{color:var(--muted);font-weight:800;text-decoration:none;font-size:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-size:clamp(28px,6vw,38px);margin:0}
+.stars{font-family:var(--display);font-size:22px;color:var(--muted)}
+.intro{margin:0;color:var(--muted)}
+.trail{display:flex;gap:6px;align-items:center}
+.step{flex:1;height:12px;border-radius:999px;background:var(--line)}
+.step.on{background:var(--sun)} .step.done{background:var(--good)}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.tag{align-self:flex-start;background:var(--sun);color:var(--sun-ink);font-weight:800;font-size:14px;border-radius:999px;padding:2px 12px}
+.q{font-family:var(--display);font-size:23px;font-weight:600;margin:0}
+.scene{font-size:54px;text-align:center;line-height:1.1}
+.opts{display:flex;flex-direction:column;gap:10px}
+button.opt{font:inherit;font-weight:800;text-align:left;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:56px;cursor:pointer}
+button.opt:focus-visible,.next:focus-visible,.send:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+button.opt.right{background:var(--good-bg);border-color:var(--good)}
+button.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.fb{margin:0;font-weight:700;min-height:1.4em}
+.next,.send{font:inherit;font-family:var(--display);font-size:22px;font-weight:700;border:0;border-radius:18px;padding:16px;background:var(--accent);color:var(--accent-ink);text-align:center;text-decoration:none;cursor:pointer}
+.next[hidden]{display:none}
+.ask{font-family:var(--display);font-size:22px;font-weight:600;margin:0}
+.choice{display:flex;flex-direction:column;gap:12px}
+.choice button{font:inherit;font-family:var(--display);font-size:24px;font-weight:700;min-height:64px;border-radius:18px;border:0;cursor:pointer}
+.yes{background:var(--sun);color:var(--sun-ink)}
+.no{background:var(--paper);color:var(--ink);border:2px solid var(--line)!important}
+.choice button:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
+.talk{background:var(--paper);border:2px dashed var(--line);border-radius:18px;padding:16px}
+.talk h2{font-family:var(--display);font-size:20px;margin:0 0 6px}
+.talk p{margin:0}
+.story{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px 20px}
+.story h2{font-family:var(--display);font-size:21px;margin:0 0 8px}
+.story p{margin:0 0 10px}.story p:last-child{margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Mina's activities</a>
+  <header><h1>🧁 Winter Bake Shop</h1><span class="stars" id="stars">⭐ 0</span></header>
+  <p class="intro">You run the bake shop today! Pack muffins, price treats and count the coins. 5 orders to fill!</p>
+  <div class="story">
+    <h2>👩‍🍳 Baker's tip</h2>
+    <p>Each place is worth 10 times the place to its right. When you add or subtract money, line up the decimal points first.</p>
+  </div>
+  <div class="trail" id="trail"></div>
+  <div class="card" id="card"></div>
+  <div class="talk"><h2>💬 Kitchen challenge</h2><p>Find two foods with prices on a receipt. About how much do they cost together? Add to check your guess!</p></div>
+</div>
+<script src="../assets/log.js"></script>
+<script src="../assets/more.js"></script>
+<script>
+const Q=[
+ {tag:'Order 1: Pack the muffins',scene:'🧁📦',q:'A tray holds 10 muffins. The shop baked 3,460 muffins. How many trays can you fill?',
+  o:['34','346','34,600'],a:1,
+  why:'Yes! 3,460 is 346 tens, so 346 trays of 10 are full.'},
+ {tag:'Order 2: Two treats',scene:'🍪🥛',q:'A giant cookie is $2.75 and warm milk is $1.60. What do they cost together?',
+  o:['$3.35','$4.35','$4.45'],a:1,
+  why:'Right! 75 cents + 60 cents = $1.35. Then $2 + $1 + $1.35 = $4.35.'},
+ {tag:'Order 3: Make change',scene:'💵🥧',q:'A slice of pie costs $3.85. A customer hands you $5.00. How much change do you give back?',
+  o:['$1.15','$2.15','$1.25'],a:0,
+  why:'Great! Count up: $3.85 + $0.15 = $4.00, and one more dollar makes $5.00. That is $1.15.'},
+ {tag:'Order 4: Sprinkle scale',scene:'✨⚖️',q:'The scale shows 4 tenths and 6 hundredths of a pound of sprinkles. Which decimal is that?',
+  o:['4.6','0.406','0.46'],a:2,
+  why:'Exactly! 4 goes in the tenths place and 6 goes in the hundredths place: 0.46.'},
+ {tag:'Order 5: Flour mystery',scene:'🌾🔍',q:'The flour sacks weigh 55,218 grams in all. How does the 5 on the left compare with the 5 next to it?',
+  o:['They are worth the same','It is worth 10 more','It is worth 10 times as much'],a:2,
+  why:'Yes! The left 5 is 50,000 and the next 5 is 5,000. 50,000 is 10 times 5,000.'}
+];
+const B=[
+ {tag:'Bonus: Two-step order',scene:'🍩🍩☕',q:'Donuts are $1.25 each. You buy 2 donuts and a $2.40 cocoa. What is the total?',
+  o:['$3.65','$4.90','$5.90'],a:1,
+  why:'Right! $1.25 + $1.25 = $2.50, and $2.50 + $2.40 = $4.90.'},
+ {tag:'Bonus: Break it apart',scene:'🧱🔢',q:'The shop used 70,000 + 2,000 + 90 + 4 chocolate chips. What is that number in standard form?',
+  o:['72,094','72,904','7,294'],a:0,
+  why:'Great! There are no hundreds, so a 0 holds that place: 72,094.'},
+ {tag:'Bonus: Ribbon left over',scene:'🎀✂️',q:'A ribbon is 6.5 meters long. You cut off 2.35 meters to tie a cake box. How much is left?',
+  o:['4.25 meters','4.15 meters','3.15 meters'],a:1,
+  why:'Yes! Write 6.5 as 6.50. Then 6.50 - 2.35 = 4.15.'},
+ {tag:'Bonus: Spot the mistake',scene:'🕵️🧾',q:'A new helper wrote $4.20 + $0.35 = $7.70. What went wrong?',
+  o:['The helper did not line up the decimal points','The helper subtracted','Nothing, it is correct'],a:0,
+  why:'Good catch! $0.35 was added as if it were $3.50. The right total is $4.55.'},
+ {tag:'Bonus: Going down',scene:'🪜🍬',q:'In 8,888 candies, the 8 in the tens place is worth 80. What is the 8 just to its right worth?',
+  o:['800','0.8','8'],a:2,
+  why:'Correct! Moving one place right makes a digit worth one tenth as much: 80 becomes 8.'}
+];
+let round='main',list=Q,i=0,score=0,mainScore=0;
+const card=document.getElementById('card'),trail=document.getElementById('trail'),stars=document.getElementById('stars');
+function drawTrail(){trail.innerHTML=list.map((_,k)=>`<span class="step ${k<i?'done':k===i?'on':''}"></span>`).join('')+'<span aria-hidden="true">🏁</span>'}
+function smsHref(t){t=encodeURIComponent(t);const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);return ios?`sms:&body=${t}`:`sms:?&body=${t}`}
+function log(e,s,t){if(window.studyLog)studyLog(e,s,t)}
+function sendBtn(text){return `<a class="send" href="${smsHref(text)}">Send Dad my score</a>`}
+function mainEnd(){
+  mainScore=score;log('finish',score,Q.length);
+  try{localStorage.setItem('bakeShopBest',Math.max(score,+localStorage.getItem('bakeShopBest')||0))}catch(e){}
+  card.innerHTML=`<span class="tag">Shop closed!</span><p class="q">You got ${score} of ${Q.length} stars! ${score>=4?'🌟 Star baker!':'💪 Nice baking!'}</p><p class="ask">Want 5 bonus questions?</p><div class="choice"><button class="yes" id="yes">Yes, more! 🚀</button><button class="no" id="no">I'm done</button></div>`;
+  document.getElementById('yes').onclick=()=>{log('extra_yes');round='bonus';list=B;i=0;score=0;stars.textContent='⭐ 0';show()};
+  document.getElementById('no').onclick=()=>{log('extra_no');
+    card.innerHTML=`<span class="tag">All done!</span><p class="q">You got ${mainScore} of ${Q.length} stars! Great baking today 🧁</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} stars on Winter Bake Shop 🎉`)};
+  document.getElementById('yes').focus();
+}
+function bonusEnd(){
+  log('extra_finish',score,B.length);
+  card.innerHTML=`<span class="tag">Bonus done!</span><p class="q">Bonus round: ${score} of ${B.length} stars! ${score>=4?'🏆 Master baker!':'🧁 Way to keep going!'}</p><p class="intro">Main round: ${mainScore} of ${Q.length}</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} on Winter Bake Shop and ${score}/${B.length} on the bonus round 🎉`);
+}
+function show(){
+  drawTrail();
+  if(i>=list.length){return round==='main'?mainEnd():bonusEnd()}
+  const x=list[i];
+  card.innerHTML=`<span class="tag">${x.tag}</span><div class="scene" aria-hidden="true">${x.scene}</div><p class="q">${x.q}</p><div class="opts">${x.o.map((t,k)=>`<button class="opt" data-k="${k}">${t}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><button class="next" id="next" hidden>Next ➜</button>`;
+  let done=false,first=true;
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(done)return;const k=+b.dataset.k;
+    if(k===x.a){done=true;b.classList.add('right');if(first){score++;stars.textContent='⭐ '+score}
+      document.getElementById('fb').textContent=x.why;const n=document.getElementById('next');n.hidden=false;n.focus()}
+    else{first=false;b.classList.add('wrong');b.disabled=true;document.getElementById('fb').textContent='Hmm, not quite. Try another one!'}
+  });
+  document.getElementById('next').onclick=()=>{i++;show()};
+}
+show();
+</script>
+</body>
+</html>
