@@ -275,5 +275,48 @@ window.STAAR_ITEMS = [
  passage:'The family reached the campground just before dark. Dad and Lucy pitched the tent while Mom gathered wood for a fire. Soon everyone had a cozy place to sleep.',
  q:'What does the word pitched mean in this paragraph?',
  o:['Threw a ball','Set up','Sang a high note','Tore apart'], a:1,
- why:'Pitched can mean "threw," but here the family needs a place to sleep. Dad and Lucy set up the tent.'}
+ why:'Pitched can mean "threw," but here the family needs a place to sleep. Dad and Lucy set up the tent.'},
+
+{id:'m0102', date:'2027-01-02', subject:'math', teks:'4.4H', level:'challenge', type:'entry',
+ q:'Nora has 94 photos. Each page of her album holds 6 photos. What is the fewest pages she needs to hold ALL of her photos? Type your answer.',
+ a:'16',
+ why:'94 ÷ 6 = 15 with 4 left over. The 4 extra photos need one more page, so she needs 15 + 1 = 16 pages.'},
+
+{id:'r0103', date:'2027-01-03', subject:'reading', teks:'4.3C', level:'easy', type:'mc',
+ title:'The Wrong Box',
+ passage:'Eli opened the box marked "Puzzles," but it was full of socks. Someone had mislabeled it. He crossed out the old word and wrote the right one.',
+ q:'The prefix mis- helps the reader know that mislabeled means',
+ o:['labeled again','labeled wrongly','labeled before','not able to be labeled'], a:1,
+ why:'The prefix mis- means "wrongly" or "badly." The box said "Puzzles" but held socks, so it was labeled wrongly.'},
+
+{id:'m0104', date:'2027-01-04', subject:'math', teks:'4.3D', level:'challenge', type:'multi',
+ q:'Which TWO fraction comparisons are correct? Select TWO correct answers.',
+ o:['3/4 > 2/3','1/2 < 3/8','5/6 < 2/3','2/5 < 1/2','3/10 > 1/2'], a:[0,3],
+ why:'3/4 = 9/12 and 2/3 = 8/12, so 3/4 is greater. 2/5 = 4/10 and 1/2 = 5/10, so 2/5 is less.'},
+
+{id:'r0105', date:'2027-01-05', subject:'reading', teks:'4.8B', level:'challenge', type:'ab',
+ title:'The Solo',
+ passage:'On Monday, Priya hid behind the piano when the teacher asked for a singer. Her friend Tess practiced with her every day at recess. On Friday, Priya raised her hand first. "I would like to try the solo," she said with a smile.',
+ parts:[
+  {q:'How does Priya change from Monday to Friday?',
+   o:['She becomes more confident.','She becomes angry at Tess.','She decides to stop singing.','She learns to play the piano.'], a:0},
+  {q:'What causes this change?',
+   o:['The teacher gives her a prize.','The solo is given to Tess.','Tess practices with her every day.','She hides behind the piano.'], a:2}
+ ],
+ why:'Priya goes from hiding to raising her hand first. Practicing with Tess every day helped her feel ready.'},
+
+{id:'m0106', date:'2027-01-06', subject:'math', teks:'4.5B', level:'easy', type:'mc',
+ q:'A table follows one rule. Input 1 gives output 6. Input 2 gives output 12. Input 3 gives output 18. What output does input 7 give?',
+ o:['24','36','42','13'], a:2,
+ why:'The rule is multiply the input by 6. So 7 × 6 = 42.'},
+
+{id:'r0107', date:'2027-01-07', subject:'reading', teks:'4.11D', level:'easy', type:'mc',
+ q:'Read the sentence: "The wind was strong but we flew our kite anyway." What change should be made?',
+ o:['Add a comma after "strong"','Add a comma after "but"','Change "flew" to "flied"','No change is needed'], a:0,
+ why:'"The wind was strong" and "we flew our kite anyway" are both complete sentences. When "but" joins them, a comma goes before "but."'},
+
+{id:'m0108', date:'2027-01-08', subject:'math', teks:'4.7E', level:'challenge', type:'entry',
+ q:'A right angle is split into two smaller angles. One of the smaller angles measures 35 degrees. How many degrees is the other angle? Type your answer.',
+ a:'55',
+ why:'A right angle measures 90 degrees. 90 - 35 = 55, so the other angle is 55 degrees.'}
 ];

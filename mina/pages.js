@@ -6,6 +6,7 @@
 //   date:    the day the page went live, Central time, "YYYY-MM-DD"
 //   blurb:   one short line (optional)
 window.MINA_PAGES = [
+  {url:'2026-12-26.html', title:'Winter Clean-Up Lab', subject:'science', date:'2026-12-26', blurb:'Everything got mixed up! Use magnets, water and strainers to sort the mess'},
   {url:'2026-12-24.html', title:'Winter Bake Shop', subject:'math', date:'2026-12-24', blurb:'Pack muffins, price treats and make change with place value and decimals'},
   {url:'2026-12-23.html', title:'The Girl Who Built Things', subject:'reading', date:'2026-12-23', blurb:'Read the true story of a girl with a toolbox who invented a better paper bag'},
   {url:'2026-12-22.html', title:'President of Texas for a Day', subject:'social', date:'2026-12-22', blurb:'Run the brand-new Republic of Texas and solve 5 big problems.'},
