@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Statue Who Sneezed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{
+  --bg:#eef5fb; --paper:#ffffff; --ink:#1b2a3a; --muted:#566b80;
+  --accent:#2a6fb0; --accent-ink:#fff; --sun:#ffd34d; --sun-ink:#3a2a00;
+  --good:#1f9d63; --good-bg:#dcf5e8; --bad:#c9432b; --bad-bg:#fde4de; --line:#d3e2ef;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif; color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;
+  padding:max(20px,env(safe-area-inset-top,0px)) 16px 40px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.back{color:var(--muted);font-weight:800;text-decoration:none;font-size:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-size:clamp(28px,6vw,38px);margin:0}
+.stars{font-family:var(--display);font-size:22px;color:var(--muted)}
+.intro{margin:0;color:var(--muted)}
+.trail{display:flex;gap:6px;align-items:center}
+.step{flex:1;height:12px;border-radius:999px;background:var(--line)}
+.step.on{background:var(--sun)} .step.done{background:var(--good)}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.tag{align-self:flex-start;background:var(--sun);color:var(--sun-ink);font-weight:800;font-size:14px;border-radius:999px;padding:2px 12px}
+.q{font-family:var(--display);font-size:23px;font-weight:600;margin:0}
+.scene{font-size:54px;text-align:center;line-height:1.1}
+.opts{display:flex;flex-direction:column;gap:10px}
+button.opt{font:inherit;font-weight:800;text-align:left;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:56px;cursor:pointer}
+button.opt:focus-visible,.next:focus-visible,.send:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+button.opt.right{background:var(--good-bg);border-color:var(--good)}
+button.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.fb{margin:0;font-weight:700;min-height:1.4em}
+.next,.send{font:inherit;font-family:var(--display);font-size:22px;font-weight:700;border:0;border-radius:18px;padding:16px;background:var(--accent);color:var(--accent-ink);text-align:center;text-decoration:none;cursor:pointer}
+.next[hidden]{display:none}
+.ask{font-family:var(--display);font-size:22px;font-weight:600;margin:0}
+.choice{display:flex;flex-direction:column;gap:12px}
+.choice button{font:inherit;font-family:var(--display);font-size:24px;font-weight:700;min-height:64px;border-radius:18px;border:0;cursor:pointer}
+.yes{background:var(--sun);color:var(--sun-ink)}
+.no{background:var(--paper);color:var(--ink);border:2px solid var(--line)!important}
+.choice button:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
+.talk{background:var(--paper);border:2px dashed var(--line);border-radius:18px;padding:16px}
+.talk h2{font-family:var(--display);font-size:20px;margin:0 0 6px}
+.talk p{margin:0}
+.story{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px 20px}
+.story h2{font-family:var(--display);font-size:21px;margin:0 0 8px}
+.story p{margin:0 0 10px}.story p:last-child{margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Mina's activities</a>
+  <header><h1>🤧 The Statue Who Sneezed</h1><span class="stars" id="stars">⭐ 0</span></header>
+  <p class="intro">It is wax museum night, and Ravi must stand perfectly still. Uh-oh! Read the story, then answer 5 questions. You can scroll back up to look for clues!</p>
+  <div class="story">
+    <h2>🎭 Wax Museum Night</h2>
+    <p><b>1.</b> Ravi had practiced all week. Tonight he would be a famous inventor in the class wax museum. He had to stand as still as a statue until a visitor pressed his paper button. Then he would give his speech.</p>
+    <p><b>2.</b> June hurried over in her feathered explorer hat. She was holding a crumpled note card. "What if I forget everything?" she whispered. Ravi was fixing his bow tie in the mirror. "I'm busy getting ready," he said, and he did not look up. June walked away slowly.</p>
+    <p><b>3.</b> The doors opened, and visitors poured in. Just then, a tiny feather from June's hat floated by. It drifted closer and closer to Ravi's nose. He held his breath. His nose twitched. AH-CHOO! His cardboard machine crashed to the floor, and paper gears rolled everywhere.</p>
+    <p><b>4.</b> The room went silent. Ravi's face burned, and he could not think of one word of his speech. Then June left her spot and picked up a gear. "Every inventor has a few crashes," she said with a smile. "Tell them what you tried next!" The visitors laughed kindly. Ravi took a deep breath, and the words came back.</p>
+    <p><b>5.</b> Later, a crowd gathered around June, and her hands began to shake. This time Ravi noticed. He walked right over and pressed her button himself. "I'd love to hear your story," he said. June stood tall and began to speak.</p>
+  </div>
+  <div class="trail" id="trail"></div>
+  <div class="card" id="card"></div>
+  <div class="talk"><h2>💬 Dinner-table question</h2><p>When did a friend help you feel brave? What did they say or do?</p></div>
+</div>
+<script src="../assets/log.js"></script>
+<script src="../assets/more.js"></script>
+<script>
+const Q=[
+ {tag:'Paragraph 2: Feelings clue',scene:'🪶😔',q:'Why does June most likely walk away SLOWLY from Ravi?',
+  o:['She wants to practice standing still','Her explorer hat is too heavy','She is hurt that he did not listen to her'],a:2,
+  why:'Yes! June shared a worry, and Ravi did not even look up. Her slow walk shows how she feels.'},
+ {tag:'Paragraph 4: Say it another way',scene:'😳🔥',q:'"Ravi\'s face burned." What does the author want you to understand?',
+  o:['He felt embarrassed','He stood near a hot lamp','He was angry at the visitors'],a:0,
+  why:'Right! Everyone was staring after the crash. A hot, red face is a clue that he was embarrassed.'},
+ {tag:'Plot: The big moment',scene:'📈🤧',q:'The climax is the turning point, when the problem is at its biggest. Which event is the climax?',
+  o:['Ravi practices all week','Ravi sneezes and his machine crashes','June stands tall and begins to speak'],a:1,
+  why:'Great! The feather builds up the tension, and the sneeze is when everything goes wrong.'},
+ {tag:'Character change',scene:'🌱🤝',q:'How does Ravi change from paragraph 2 to paragraph 5?',
+  o:['He goes from ignoring a worried friend to helping her','He goes from liking inventors to liking explorers','He goes from being calm to being scared of crowds'],a:0,
+  why:'Exactly! First he was too busy for June. After she helped him, he noticed her worry and helped back.'},
+ {tag:'Theme: The big lesson',scene:'💡💛',q:'Which lesson does this story teach BEST?',
+  o:['Practice always stops mistakes','It is better to work alone','Kindness can help a friend be brave'],a:2,
+  why:'Yes! June\'s kind words help Ravi, and Ravi\'s kind words help June. Ravi practiced all week and still sneezed!'}
+];
+const B=[
+ {tag:'Bonus: Picture words',scene:'🗿👀',q:'Which words from paragraph 1 make a simile, a comparison that uses like or as?',
+  o:['"a famous inventor"','"as still as a statue"','"pressed his paper button"'],a:1,
+  why:'Correct! It uses "as" to compare Ravi with a statue, so you can picture him not moving at all.'},
+ {tag:'Bonus: Tiny detail',scene:'🗒️✊',q:'June\'s note card is crumpled. What does that detail hint about her?',
+  o:['She has been squeezing it because she is nervous','She found it on the museum floor','She plans to throw a paper ball'],a:0,
+  why:'Super clue work! Next she whispers, "What if I forget everything?" That fits a nervous squeeze.'},
+ {tag:'Bonus: Prove it',scene:'🔎💬',q:'Which detail is the STRONGEST proof that June is a caring friend?',
+  o:['She wears a hat with feathers','She has a speech to give','She leaves her own spot to help Ravi'],a:2,
+  why:'Yes! She stopped what she was doing to help, even after he had ignored her.'},
+ {tag:'Bonus: Who is telling it?',scene:'📖🗣️',q:'Who tells this story?',
+  o:['Ravi, using the word I','A narrator who is not in the story','One of the museum visitors'],a:1,
+  why:'Right! The narrator says "he" and "she" for the characters. That is third-person point of view.'},
+ {tag:'Bonus: How it wraps up',scene:'🎬🎉',q:'What happens in the resolution, the part where the last problem gets solved?',
+  o:['Ravi helps June get started on her speech','A feather floats off a hat','Visitors come through the doors'],a:0,
+  why:'Perfect! June\'s worry began in paragraph 2, and it is finally solved in paragraph 5.'}
+];
+let round='main',list=Q,i=0,score=0,mainScore=0;
+const card=document.getElementById('card'),trail=document.getElementById('trail'),stars=document.getElementById('stars');
+function drawTrail(){trail.innerHTML=list.map((_,k)=>`<span class="step ${k<i?'done':k===i?'on':''}"></span>`).join('')+'<span aria-hidden="true">🏁</span>'}
+function smsHref(t){t=encodeURIComponent(t);const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);return ios?`sms:&body=${t}`:`sms:?&body=${t}`}
+function log(e,s,t){if(window.studyLog)studyLog(e,s,t)}
+function sendBtn(text){return `<a class="send" href="${smsHref(text)}">Send Dad my score</a>`}
+function mainEnd(){
+  mainScore=score;log('finish',score,Q.length);
+  try{localStorage.setItem('statueSneezedBest',Math.max(score,+localStorage.getItem('statueSneezedBest')||0))}catch(e){}
+  card.innerHTML=`<span class="tag">Story done!</span><p class="q">You got ${score} of ${Q.length} stars! ${score>=4?'🌟 Super reader!':'💪 Nice reading!'}</p><p class="ask">Want 5 bonus questions?</p><div class="choice"><button class="yes" id="yes">Yes, more! 🚀</button><button class="no" id="no">I'm done</button></div>`;
+  document.getElementById('yes').onclick=()=>{log('extra_yes');round='bonus';list=B;i=0;score=0;stars.textContent='⭐ 0';show()};
+  document.getElementById('no').onclick=()=>{log('extra_no');
+    card.innerHTML=`<span class="tag">All done!</span><p class="q">You got ${mainScore} of ${Q.length} stars! Great reading today 🎭</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} stars on The Statue Who Sneezed 🎉`)};
+  document.getElementById('yes').focus();
+}
+function bonusEnd(){
+  log('extra_finish',score,B.length);
+  card.innerHTML=`<span class="tag">Bonus done!</span><p class="q">Bonus round: ${score} of ${B.length} stars! ${score>=4?'🏆 Story detective!':'🎭 Way to keep going!'}</p><p class="intro">Main round: ${mainScore} of ${Q.length}</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} on The Statue Who Sneezed and ${score}/${B.length} on the bonus round 🎉`);
+}
+function show(){
+  drawTrail();
+  if(i>=list.length){return round==='main'?mainEnd():bonusEnd()}
+  const x=list[i];
+  card.innerHTML=`<span class="tag">${x.tag}</span><div class="scene" aria-hidden="true">${x.scene}</div><p class="q">${x.q}</p><div class="opts">${x.o.map((t,k)=>`<button class="opt" data-k="${k}">${t}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><button class="next" id="next" hidden>Next ➜</button>`;
+  let done=false,first=true;
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(done)return;const k=+b.dataset.k;
+    if(k===x.a){done=true;b.classList.add('right');if(first){score++;stars.textContent='⭐ '+score}
+      document.getElementById('fb').textContent=x.why;const n=document.getElementById('next');n.hidden=false;n.focus()}
+    else{first=false;b.classList.add('wrong');b.disabled=true;document.getElementById('fb').textContent='Hmm, not quite. Try another one!'}
+  });
+  document.getElementById('next').onclick=()=>{i++;show()};
+}
+show();
+</script>
+</body>
+</html>
