@@ -30,7 +30,8 @@ const LOG='https://script.google.com/macros/s/AKfycbxR4LNhRuWGWF62GkCftSlAQhIM43
 let who='';try{const q=new URLSearchParams(location.search).get('who');
 if(q!=null){const n=q.trim().toLowerCase();if(/^[a-z-]{1,20}$/.test(n)&&n!=='reset')localStorage.setItem('eggWho',n);else localStorage.removeItem('eggWho')}
 who=localStorage.getItem('eggWho')||''}catch(e){}
-function log(ev,score){if(!who)return;const b=new URLSearchParams({kid:who==='mina'||who==='beren'?who:'friend-'+who,page:'game-egg-catch',event:ev,score:score==null?'':String(score),total:''});
+// The log needs a total and takes scores up to 100, so 150 eggs goes as page "game-egg-catch#plus-100" with score 50.
+function log(ev,score){if(!who)return;const h=score?Math.floor(score/100)*100:0,sc=score==null?'':score-h;const b=new URLSearchParams({kid:who==='mina'||who==='beren'?who:'friend-'+who,page:'game-egg-catch'+(h?'#plus-'+h:''),event:ev,score:String(sc),total:score==null?'':String(Math.max(1,sc))});
 try{if(navigator.sendBeacon&&navigator.sendBeacon(LOG,b))return}catch(e){}try{fetch(LOG,{method:'POST',mode:'no-cors',keepalive:true,body:b})}catch(e){}}
 if(who)$('t').textContent='Hi '+who[0].toUpperCase()+who.slice(1)+'!';log('open');
 const roll=()=>Math.max(1.0,3.0*Math.pow(.88,g.level-1)); // seconds down the ramp

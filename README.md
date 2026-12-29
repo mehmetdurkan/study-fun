@@ -103,4 +103,5 @@ on pages with a bonus round, after `extra_no` / `extra_finish`. Nothing to wire 
 
 `games/egg-catch.html` has its own small logger (not `assets/log.js`). `?who=mina` logs as `mina`, any other first name
 as `friend-name`, with page `game-egg-catch`: one `open` row per visit and one `finish` row per game (`score` = eggs
-caught, `total` empty; level = 1 + score/10 rounded down). No name means nothing is sent. `?who=reset` forgets the name.
+caught; level = 1 + eggs/10 rounded down). The log needs a total and takes scores up to 100, so `total` repeats the
+score (at least 1) and 150 eggs logs as page `game-egg-catch#plus-100` with score 50. No name means nothing is sent. `?who=reset` forgets the name.
