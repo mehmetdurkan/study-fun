@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sled Dogs of Planet Frost</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{
+  --bg:#eef5fb; --paper:#ffffff; --ink:#1b2a3a; --muted:#566b80;
+  --accent:#2a6fb0; --accent-ink:#fff; --sun:#ffd34d; --sun-ink:#3a2a00;
+  --good:#1f9d63; --good-bg:#dcf5e8; --bad:#c9432b; --bad-bg:#fde4de; --line:#d3e2ef;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif; color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;
+  padding:max(20px,env(safe-area-inset-top,0px)) 16px 40px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.back{color:var(--muted);font-weight:800;text-decoration:none;font-size:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-size:clamp(28px,6vw,38px);margin:0}
+.stars{font-family:var(--display);font-size:22px;color:var(--muted)}
+.intro{margin:0;color:var(--muted)}
+.trail{display:flex;gap:6px;align-items:center}
+.step{flex:1;height:12px;border-radius:999px;background:var(--line)}
+.step.on{background:var(--sun)} .step.done{background:var(--good)}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.tag{align-self:flex-start;background:var(--sun);color:var(--sun-ink);font-weight:800;font-size:14px;border-radius:999px;padding:2px 12px}
+.q{font-family:var(--display);font-size:23px;font-weight:600;margin:0}
+.scene{font-size:54px;text-align:center;line-height:1.1}
+.opts{display:flex;flex-direction:column;gap:10px}
+button.opt{font:inherit;font-weight:800;text-align:left;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:56px;cursor:pointer}
+button.opt:focus-visible,.next:focus-visible,.send:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+button.opt.right{background:var(--good-bg);border-color:var(--good)}
+button.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.fb{margin:0;font-weight:700;min-height:1.4em}
+.next,.send{font:inherit;font-family:var(--display);font-size:22px;font-weight:700;border:0;border-radius:18px;padding:16px;background:var(--accent);color:var(--accent-ink);text-align:center;text-decoration:none;cursor:pointer}
+.next[hidden]{display:none}
+.ask{font-family:var(--display);font-size:22px;font-weight:600;margin:0}
+.choice{display:flex;flex-direction:column;gap:12px}
+.choice button{font:inherit;font-family:var(--display);font-size:24px;font-weight:700;min-height:64px;border-radius:18px;border:0;cursor:pointer}
+.yes{background:var(--sun);color:var(--sun-ink)}
+.no{background:var(--paper);color:var(--ink);border:2px solid var(--line)!important}
+.choice button:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
+.talk{background:var(--paper);border:2px dashed var(--line);border-radius:18px;padding:16px}
+.talk h2{font-family:var(--display);font-size:20px;margin:0 0 6px}
+.talk p{margin:0}
+.story{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px 20px}
+.story h2{font-family:var(--display);font-size:21px;margin:0 0 8px}
+.story p{margin:0 0 10px}.story p:last-child{margin:0}
+.strip{font-family:var(--body);font-size:17px;font-weight:800;line-height:1.2;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.strip>div{padding:10px 4px;background:var(--sun);color:var(--sun-ink)}
+.strip>.parts{display:grid;padding:0;background:none;color:var(--ink);border-top:2px solid var(--ink)}
+.strip .parts span{padding:10px 4px;border-right:2px solid var(--ink)}.strip .parts span:last-child{border-right:0}
+.sum{font-family:ui-monospace,Menlo,monospace;font-size:26px;font-weight:700;display:inline-block;text-align:right;white-space:pre;line-height:1.3}
+.sum i{display:block;border-top:3px solid var(--ink);font-style:normal}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Mina's activities</a>
+  <header><h1>🛷 Sled Dogs of Planet Frost</h1><span class="stars" id="stars">⭐ 0</span></header>
+  <p class="intro">Far away on Planet Frost, a sled team is racing to bring books and blankets to Ice Village. The robot map is broken, so YOU are the trail navigator. Grab scratch paper and solve 5 trail jobs!</p>
+  <div class="trail" id="trail"></div>
+  <div class="card" id="card"></div>
+  <div class="talk"><h2>💬 Dinner-table question</h2><p>Pick a 4-digit number and say it out loud. Can someone at the table find a partner number that makes exactly 10,000?</p></div>
+</div>
+<script src="../assets/log.js"></script>
+<script src="../assets/more.js"></script>
+<script>
+const strip=(t,p)=>`<div class="strip"><div>${t}</div><div class="parts" style="grid-template-columns:repeat(${p.length},1fr)">${p.map(x=>`<span>${x}</span>`).join('')}</div></div>`;
+const sum=(a,b,c)=>`<div class="sum">${a}\n${b}<i>${c}</i></div>`;
+const Q=[
+ {tag:'Job 1: How far so far?',scene:'🐕🐕🛷',q:'The team ran 2,685 miles on Monday and 1,947 miles on Tuesday. How many miles is that altogether?',
+  o:['3,522 miles','4,532 miles','4,632 miles'],a:2,
+  why:'Yes! 2,685 + 1,947 = 4,632. You regrouped in the ones, tens and hundreds places.'},
+ {tag:'Job 2: Zeros in the snow',scene:'🏔️❄️',q:'Ice Village is 6,000 miles from the start. The team has gone 4,632 miles. How many miles are left?',
+  o:['1,368 miles','2,632 miles','1,478 miles'],a:0,
+  why:'Super! 6,000 − 4,632 = 1,368. Check it: 1,368 + 4,632 = 6,000.'},
+ {tag:'Job 3: Fix the robot',scene:sum('5,204','− 1,867','4,663')+' 🤖',q:'The robot map got this WRONG. The real answer is 3,337. What mistake did the robot make?',
+  o:['It added the two numbers','It took the smaller digit from the bigger digit in every column','It forgot to subtract the thousands'],a:1,
+  why:'Great detective work! It did 7 − 4 in the ones place, but 4 − 7 needs regrouping first.'},
+ {tag:'Job 4: Read the strip diagram',scene:strip('8,450 dog biscuits',['3,275 red','2,140 blue','<b>b</b> green']),q:'The bar shows all the biscuits on the sled. Which equation finds b, the green biscuits?',
+  o:['b = 8,450 − 3,275 − 2,140','b = 8,450 − 3,275 + 2,140','b = 8,450 + 3,275 + 2,140'],a:0,
+  why:'Right! Take the red and blue parts away from the whole. That leaves 3,035 green biscuits.'},
+ {tag:'Job 5: Drop off, pick up',scene:'📚📦🧣',q:'The sled carries 4,815 pounds. The team drops off 1,290 pounds of books, then picks up 675 pounds of blankets. How heavy is the load now?',
+  o:['2,850 pounds','6,780 pounds','4,200 pounds'],a:2,
+  why:'You did it! 4,815 − 1,290 = 3,525. Then 3,525 + 675 = 4,200. Ice Village is cheering!'}
+];
+const B=[
+ {tag:'Bonus: Double-check it',scene:'🔁✅',q:'The robot says 7,310 − 2,586 = 4,724. Which addition problem checks its work?',
+  o:['7,310 + 2,586','4,724 + 2,586','7,310 + 4,724'],a:1,
+  why:'Yes! Add the answer to the number you took away. 4,724 + 2,586 = 7,310, so the robot is right this time.'},
+ {tag:'Bonus: Quick estimate',scene:'⏱️🌨️',q:'A storm is coming, so there is no time for exact math! About how much is 5,912 + 3,089?',
+  o:['about 9,000','about 8,000','about 10,000'],a:0,
+  why:'Fast thinking! 5,912 is close to 6,000 and 3,089 is close to 3,000. That makes about 9,000.'},
+ {tag:'Bonus: Snowed-in digit',scene:sum('3,4❓8','+ 1,256','4,734'),q:'Snow is covering one digit on the trail sign. Which digit is hiding?',
+  o:['6','8','7'],a:2,
+  why:'Correct! 4,734 − 1,256 = 3,478, so a 7 was under the snow.'},
+ {tag:'Bonus: Rival teams',scene:'☄️🆚🌟',q:'This winter Team Comet ran 9,105 miles and Team Nova ran 6,748 miles. How many MORE miles did Team Comet run?',
+  o:['3,643 miles','2,357 miles','15,853 miles'],a:1,
+  why:'Perfect! "How many more" means subtract: 9,105 − 6,748 = 2,357.'},
+ {tag:'Bonus: Race to 10,000',scene:strip('10,000 star points',['4,375 first','3,890 next','<b>n</b> to go']),q:'The team needs 10,000 star points to win the Golden Paw. How many more points, n, do they need?',
+  o:['1,735 points','8,265 points','5,625 points'],a:0,
+  why:'Golden Paw winner! 4,375 + 3,890 = 8,265, and 10,000 − 8,265 = 1,735.'}
+];
+let round='main',list=Q,i=0,score=0,mainScore=0;
+const card=document.getElementById('card'),trail=document.getElementById('trail'),stars=document.getElementById('stars');
+function drawTrail(){trail.innerHTML=list.map((_,k)=>`<span class="step ${k<i?'done':k===i?'on':''}"></span>`).join('')+'<span aria-hidden="true">🏁</span>'}
+function smsHref(t){t=encodeURIComponent(t);const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);return ios?`sms:&body=${t}`:`sms:?&body=${t}`}
+function log(e,s,t){if(window.studyLog)studyLog(e,s,t)}
+function sendBtn(text){return `<a class="send" href="${smsHref(text)}">Send Dad my score</a>`}
+function mainEnd(){
+  mainScore=score;log('finish',score,Q.length);
+  try{localStorage.setItem('planetFrostBest',Math.max(score,+localStorage.getItem('planetFrostBest')||0))}catch(e){}
+  card.innerHTML=`<span class="tag">Trail done!</span><p class="q">You got ${score} of ${Q.length} stars! ${score>=4?'🌟 Super navigator!':'💪 Nice navigating!'}</p><p class="ask">Want 5 bonus questions?</p><div class="choice"><button class="yes" id="yes">Yes, more! 🚀</button><button class="no" id="no">I'm done</button></div>`;
+  document.getElementById('yes').onclick=()=>{log('extra_yes');round='bonus';list=B;i=0;score=0;stars.textContent='⭐ 0';show()};
+  document.getElementById('no').onclick=()=>{log('extra_no');
+    card.innerHTML=`<span class="tag">All done!</span><p class="q">You got ${mainScore} of ${Q.length} stars! Great math today 🛷</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} stars on Sled Dogs of Planet Frost 🎉`)};
+  document.getElementById('yes').focus();
+}
+function bonusEnd(){
+  log('extra_finish',score,B.length);
+  card.innerHTML=`<span class="tag">Bonus done!</span><p class="q">Bonus round: ${score} of ${B.length} stars! ${score>=4?'🏆 Golden Paw!':'🐾 Way to keep going!'}</p><p class="intro">Main round: ${mainScore} of ${Q.length}</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} on Sled Dogs of Planet Frost and ${score}/${B.length} on the bonus round 🎉`);
+}
+function show(){
+  drawTrail();
+  if(i>=list.length){return round==='main'?mainEnd():bonusEnd()}
+  const x=list[i];
+  card.innerHTML=`<span class="tag">${x.tag}</span><div class="scene" aria-hidden="true">${x.scene}</div><p class="q">${x.q}</p><div class="opts">${x.o.map((t,k)=>`<button class="opt" data-k="${k}">${t}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><button class="next" id="next" hidden>Next ➜</button>`;
+  let done=false,first=true;
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(done)return;const k=+b.dataset.k;
+    if(k===x.a){done=true;b.classList.add('right');if(first){score++;stars.textContent='⭐ '+score}
+      document.getElementById('fb').textContent=x.why;const n=document.getElementById('next');n.hidden=false;n.focus()}
+    else{first=false;b.classList.add('wrong');b.disabled=true;document.getElementById('fb').textContent='Hmm, not quite. Try another one!'}
+  });
+  document.getElementById('next').onclick=()=>{i++;show()};
+}
+show();
+</script>
+</body>
+</html>

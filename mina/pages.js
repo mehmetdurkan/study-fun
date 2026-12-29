@@ -6,6 +6,7 @@
 //   date:    the day the page went live, Central time, "YYYY-MM-DD"
 //   blurb:   one short line (optional)
 window.MINA_PAGES = [
+  {url:'2026-12-29.html', title:'Sled Dogs of Planet Frost', subject:'math', date:'2026-12-29', blurb:'Be the trail navigator: add and subtract big numbers to reach Ice Village'},
   {url:'2026-12-28.html', title:'The Statue Who Sneezed', subject:'reading', date:'2026-12-28', blurb:'A funny story: Ravi must stand perfectly still on wax museum night. Uh-oh!'},
   {url:'../games/egg-catch.html?from=mina', title:'🥚 Egg Catch (game)', subject:'game', date:'2026-12-28', blurb:'Catch the eggs before they fall. It gets faster!'},
   {url:'2026-12-27.html', title:'The Long Muddy Road', subject:'social', date:'2026-12-27', blurb:'A true story: 10-year-old Dilue has to leave home in the spring of 1836'},
