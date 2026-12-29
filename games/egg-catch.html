@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><meta name="robots" content="noindex"><title>Egg Catch</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#2f6b4f;font-family:system-ui,sans-serif;touch-action:manipulation}
+#w{height:100dvh;max-width:720px;margin:auto;display:flex;flex-direction:column;padding:10px;gap:10px}
+#hud{display:flex;justify-content:space-between;color:#fff;font-weight:700;font-size:18px}
+#stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+canvas{max-width:100%;max-height:100%;border-radius:16px;background:#cfeaf5}
+#ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:#fff;background:#173a2bd9;border-radius:16px;padding:20px}
+#ov h1{margin:0;font-size:30px}#ov p{margin:0;font-size:17px;line-height:1.5}
+#ov[hidden]{display:none}
+#go{font:700 20px system-ui;padding:14px 34px;border:0;border-radius:14px;background:#ffc83d;color:#3a2600}
+#pad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#pad button{height:72px;border:0;border-radius:16px;font-size:30px;background:#ffc83d;color:#3a2600;touch-action:none}
+#pad button.on{background:#fff}
+</style></head><body><div id="w">
+<div id="hud"><span id="sc">🥚 0</span><span id="lv">Level 1</span><span id="li">❤️❤️❤️</span></div>
+<div id="stage"><canvas id="c" width="640" height="480"></canvas>
+<div id="ov"><h1 id="t">Egg Catch</h1><p id="m">Move the basket to catch every egg.<br>Every 10 eggs, it gets faster.<br>Three broken eggs and it's over.</p><button id="go">Play</button></div></div>
+<div id="pad"><button data-l="0" aria-label="Top left"><svg width="34" height="34" viewBox="0 0 24 24" style="transform:rotate(-45deg);pointer-events:none"><path d="M12 21V4M5 11l7-7 7 7" fill="none" stroke="#3a2600" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button data-l="2" aria-label="Top right"><svg width="34" height="34" viewBox="0 0 24 24" style="transform:rotate(45deg);pointer-events:none"><path d="M12 21V4M5 11l7-7 7 7" fill="none" stroke="#3a2600" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button data-l="1" aria-label="Bottom left"><svg width="34" height="34" viewBox="0 0 24 24" style="transform:rotate(-135deg);pointer-events:none"><path d="M12 21V4M5 11l7-7 7 7" fill="none" stroke="#3a2600" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button data-l="3" aria-label="Bottom right"><svg width="34" height="34" viewBox="0 0 24 24" style="transform:rotate(135deg);pointer-events:none"><path d="M12 21V4M5 11l7-7 7 7" fill="none" stroke="#3a2600" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+</div><script>
+const $=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d');
+// lanes: 0 top-left, 1 bottom-left, 2 top-right, 3 bottom-right
+const L=[[70,120,215,185],[70,270,215,335],[570,120,425,185],[570,270,425,335]];
+let g={on:false,score:0,level:1,lives:3,eggs:[],pos:0,gap:0,splat:[],pop:[],last:-1};
+let best=0;try{best=+localStorage.getItem('eggBest')||0}catch(e){}
+const roll=()=>Math.max(1.0,3.0*Math.pow(.88,g.level-1)); // seconds down the ramp
+const gap=()=>Math.max(.42,.95-.06*(g.level-1));          // spacing, share of a ramp
+function hud(){$('sc').textContent='🥚 '+g.score;$('lv').textContent='Level '+g.level;$('li').textContent='❤️'.repeat(g.lives)+'🤍'.repeat(3-g.lives)}
+function start(){g={on:true,score:0,level:1,lives:3,eggs:[],pos:0,gap:.3,splat:[],pop:[],last:-1};$('ov').hidden=true;hud()}
+function over(){g.on=false;const rec=g.score>best;if(rec){best=g.score;try{localStorage.setItem('eggBest',best)}catch(e){}}
+$('t').textContent=rec?'New record!':'Game over';$('m').innerHTML='You caught <b>'+g.score+'</b> eggs and reached level '+g.level+'.<br>Best: '+best;$('go').textContent='Play again';$('ov').hidden=false}
+function step(dt){if(!g.on)return;const d=dt/roll();g.gap-=d;
+if(g.gap<=0){let l=Math.floor(Math.random()*4);if(l===g.last&&Math.random()<.6)l=(l+1+Math.floor(Math.random()*3))%4;g.last=l;g.eggs.push({l,p:0});g.gap+=gap()}
+for(const e of g.eggs)e.p+=d;
+while(g.eggs.length&&g.eggs[0].p>=1){const e=g.eggs.shift();
+ if(e.l===g.pos){g.score++;g.pop.push({l:e.l,t:.4});const n=1+Math.floor(g.score/10);if(n>g.level){g.level=n;g.pop.push({l:-1,t:1.2})}hud()}
+ else{g.lives--;g.splat.push({x:L[e.l][2],t:1.3});g.eggs=[];g.gap=.5;hud();if(!g.lives){over();return}}}
+for(const k of['splat','pop'])g[k]=g[k].filter(o=>(o.t-=dt)>0)}
+const el=(a,b,r,s,f)=>{x.fillStyle=f;x.beginPath();x.ellipse(a,b,r,s,0,0,7);x.fill()};
+const tri=(p,f)=>{x.fillStyle=f;x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(p[2],p[3]);x.lineTo(p[4],p[5]);x.fill()};
+function hen(hx,hy,s,busy){x.save();x.translate(hx,hy);x.scale(s,1);
+el(-14,-14,30,22,'#fff');tri([-40,-22,-56,-42,-26,-32],'#f0e3d0');el(12,-36,13,13,'#fff');
+for(const i of[5,12,19])el(i,-49,5,6,'#d8342c');tri([24,-38,38,-33,24,-29],'#f39a1f');el(16,-38,2.4,2.4,'#222');el(-16,-13,15,10,'#f0e3d0');
+if(busy){x.fillStyle='#8a5a2b';x.font='700 15px system-ui';}x.restore()}
+function draw(){x.fillStyle='#cfeaf5';x.fillRect(0,0,640,480);el(560,45,26,26,'#ffd95e');
+el(150,440,260,70,'#a5d487');el(500,445,280,70,'#96cb78');x.fillStyle='#7dba5f';x.fillRect(0,420,640,60);
+L.forEach((r,i)=>{const s=i<2?1:-1;x.strokeStyle='#8a5a2b';x.lineWidth=9;x.lineCap='round';x.beginPath();x.moveTo(r[0]-s*62,r[1]+10);x.lineTo(r[0],r[1]+10);x.lineTo(r[2],r[3]+10);x.stroke();
+x.lineWidth=6;x.beginPath();x.moveTo(r[0]-s*45,r[1]+12);x.lineTo(r[0]-s*45,r[1]+62);x.stroke();hen(r[0]-s*18,r[1],s)});
+for(const e of g.eggs){const r=L[e.l],ex=r[0]+(r[2]-r[0])*e.p,ey=r[1]-4+(r[3]-r[1])*e.p;x.save();x.translate(ex,ey);x.rotate(e.p*9*(e.l<2?1:-1));el(0,0,9,12,'#c99a5b');el(0,0,7.5,10.5,'#fff3dc');x.restore()}
+// farmer and basket
+const r=L[g.pos],s=g.pos<2?-1:1,up=g.pos%2===0,bx=r[2]-s*16,by=r[3]+34;
+x.strokeStyle='#3b5fa8';x.lineWidth=16;x.beginPath();x.moveTo(309,370);x.lineTo(305,425);x.moveTo(331,370);x.lineTo(335,425);x.stroke();
+el(303,430,14,7,'#5b3a1e');el(337,430,14,7,'#5b3a1e');x.fillStyle='#d8574a';x.beginPath();x.roundRect(292,275,56,102,18);x.fill();
+x.strokeStyle='#f0bf95';x.lineWidth=10;for(const o of[290,350]){x.beginPath();x.moveTo(320+(o-320)*.8,295);x.lineTo(bx-s*8,by+8);x.stroke()}
+el(320,245,27,29,'#f0bf95');x.fillStyle='#e0b13c';x.beginPath();x.roundRect(276,216,88,11,5);x.fill();x.beginPath();x.roundRect(298,192,44,28,8);x.fill();
+el(320+s*9-6,245,3,3.6,'#222');el(320+s*9+7,245,3,3.6,'#222');x.strokeStyle='#a5483c';x.lineWidth=3;x.beginPath();x.arc(320+s*9,253,8,.3,2.8);x.stroke();
+x.fillStyle='#b9792f';x.beginPath();x.moveTo(bx-34,by-8);x.lineTo(bx+34,by-8);x.lineTo(bx+24,by+24);x.lineTo(bx-24,by+24);x.fill();x.fillStyle='#8f5a1f';x.fillRect(bx-37,by-12,74,8);
+for(const o of g.splat){x.globalAlpha=Math.min(1,o.t*2);el(o.x,440,28,9,'#fffdf5');el(o.x,437,11,6,'#ffb81f');x.globalAlpha=1}
+x.textAlign='center';for(const o of g.pop){if(o.l<0){x.fillStyle='#b3261e';x.font='800 40px system-ui';x.fillText('Faster!',320,80)}else{const q=L[o.l];x.fillStyle='#1d6b35';x.font='800 24px system-ui';x.fillText('+1',q[2]-(o.l<2?-16:16),q[3]-30-(.4-o.t)*50)}}}
+function mv(l){g.pos=l;document.querySelectorAll('#pad button').forEach(b=>b.classList.toggle('on',+b.dataset.l===l))}
+document.querySelectorAll('#pad button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();mv(+b.dataset.l)}));
+c.addEventListener('pointerdown',e=>{const b=c.getBoundingClientRect();mv((e.clientX-b.left>b.width/2?2:0)+(e.clientY-b.top>b.height*.55?1:0))});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase(),m={q:0,a:1,p:2,l:3};
+if(k in m)mv(m[k]);else if(k==='arrowleft')mv(g.pos%2);else if(k==='arrowright')mv(2+g.pos%2);else if(k==='arrowup')mv(g.pos&2);else if(k==='arrowdown')mv(g.pos|1);else if((k===' '||k==='enter')&&!g.on&&e.target!==$('go'))start();else return;if(k!==' '&&k!=='enter')e.preventDefault()});
+$('go').onclick=start;let t0=0;function loop(t){const dt=Math.min(.05,(t-t0)/1000);t0=t;if(!document.hidden)step(dt);draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+</script></body></html>
