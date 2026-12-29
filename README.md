@@ -98,3 +98,9 @@ on pages with a bonus round, after `extra_no` / `extra_finish`. Nothing to wire 
 - The list loads `../assets/log.js` with `data-nolog`, so it greets friends and remembers `?who=` but sends no rows.
 
 **Beren:** every new page, including the Mac's nightly notes (`beren/YYYY-MM-DD.html`), still gets a card added by hand on `beren/index.html`, newest first, in the same style as the cards there.
+
+## Games (`games/`, since 2026-12-28)
+
+`games/egg-catch.html` has its own small logger (not `assets/log.js`). `?who=mina` logs as `mina`, any other first name
+as `friend-name`, with page `game-egg-catch`: one `open` row per visit and one `finish` row per game (`score` = eggs
+caught, `total` empty; level = 1 + score/10 rounded down). No name means nothing is sent. `?who=reset` forgets the name.

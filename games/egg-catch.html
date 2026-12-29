@@ -24,11 +24,20 @@ const $=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d');
 const L=[[70,120,215,185],[70,270,215,335],[570,120,425,185],[570,270,425,335]];
 let g={on:false,score:0,level:1,lives:3,eggs:[],pos:0,gap:0,splat:[],pop:[],last:-1};
 let best=0;try{best=+localStorage.getItem('eggBest')||0}catch(e){}
+// Score log: a link with ?who=NAME (first name only) sends {kid,page,event,score} to the family study log.
+// The name stays on this device. No name = nothing is sent. ?who=reset forgets it.
+const LOG='https://script.google.com/macros/s/AKfycbxR4LNhRuWGWF62GkCftSlAQhIM43bVFnkBczcJoYNNGIRmjixRORIeOTxSonpYKsM3/exec';
+let who='';try{const q=new URLSearchParams(location.search).get('who');
+if(q!=null){const n=q.trim().toLowerCase();if(/^[a-z-]{1,20}$/.test(n)&&n!=='reset')localStorage.setItem('eggWho',n);else localStorage.removeItem('eggWho')}
+who=localStorage.getItem('eggWho')||''}catch(e){}
+function log(ev,score){if(!who)return;const b=new URLSearchParams({kid:who==='mina'||who==='beren'?who:'friend-'+who,page:'game-egg-catch',event:ev,score:score==null?'':String(score),total:''});
+try{if(navigator.sendBeacon&&navigator.sendBeacon(LOG,b))return}catch(e){}try{fetch(LOG,{method:'POST',mode:'no-cors',keepalive:true,body:b})}catch(e){}}
+if(who)$('t').textContent='Hi '+who[0].toUpperCase()+who.slice(1)+'!';log('open');
 const roll=()=>Math.max(1.0,3.0*Math.pow(.88,g.level-1)); // seconds down the ramp
 const gap=()=>Math.max(.42,.95-.06*(g.level-1));          // spacing, share of a ramp
 function hud(){$('sc').textContent='🥚 '+g.score;$('lv').textContent='Level '+g.level;$('li').textContent='❤️'.repeat(g.lives)+'🤍'.repeat(3-g.lives)}
 function start(){g={on:true,score:0,level:1,lives:3,eggs:[],pos:0,gap:.3,splat:[],pop:[],last:-1};$('ov').hidden=true;hud()}
-function over(){g.on=false;const rec=g.score>best;if(rec){best=g.score;try{localStorage.setItem('eggBest',best)}catch(e){}}
+function over(){g.on=false;log('finish',g.score);const rec=g.score>best;if(rec){best=g.score;try{localStorage.setItem('eggBest',best)}catch(e){}}
 $('t').textContent=rec?'New record!':'Game over';$('m').innerHTML='You caught <b>'+g.score+'</b> eggs and reached level '+g.level+'.<br>Best: '+best;$('go').textContent='Play again';$('ov').hidden=false}
 function step(dt){if(!g.on)return;const d=dt/roll();g.gap-=d;
 if(g.gap<=0){let l=Math.floor(Math.random()*4);if(l===g.last&&Math.random()<.6)l=(l+1+Math.floor(Math.random()*3))%4;g.last=l;g.eggs.push({l,p:0});g.gap+=gap()}
