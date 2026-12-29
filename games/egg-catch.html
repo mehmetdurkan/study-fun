@@ -29,7 +29,9 @@ let best=0;try{best=+localStorage.getItem('eggBest')||0}catch(e){}
 const LOG='https://script.google.com/macros/s/AKfycbxR4LNhRuWGWF62GkCftSlAQhIM43bVFnkBczcJoYNNGIRmjixRORIeOTxSonpYKsM3/exec';
 let who='';try{const q=new URLSearchParams(location.search).get('who');
 if(q!=null){const n=q.trim().toLowerCase();if(/^[a-z-]{1,20}$/.test(n)&&n!=='reset')localStorage.setItem('eggWho',n);else localStorage.removeItem('eggWho')}
-who=localStorage.getItem('eggWho')||''}catch(e){}
+who=localStorage.getItem('eggWho')||'';
+// Cards on the girls' lists use ?from=mina / ?from=beren: that name, unless a friend uses this device (then nothing is sent).
+const f=new URLSearchParams(location.search).get('from');if(!who&&(f==='mina'||f==='beren')&&!localStorage.getItem('studyFriend'))who=f}catch(e){}
 // The log needs a total and takes scores up to 100, so 150 eggs goes as page "game-egg-catch#plus-100" with score 50.
 function log(ev,score){if(!who)return;const h=score?Math.floor(score/100)*100:0,sc=score==null?'':score-h;const b=new URLSearchParams({kid:who==='mina'||who==='beren'?who:'friend-'+who,page:'game-egg-catch'+(h?'#plus-'+h:''),event:ev,score:String(sc),total:score==null?'':String(Math.max(1,sc))});
 try{if(navigator.sendBeacon&&navigator.sendBeacon(LOG,b))return}catch(e){}try{fetch(LOG,{method:'POST',mode:'no-cors',keepalive:true,body:b})}catch(e){}}

@@ -7,6 +7,7 @@
 //   blurb:   one short line (optional)
 window.MINA_PAGES = [
   {url:'2026-12-28.html', title:'The Statue Who Sneezed', subject:'reading', date:'2026-12-28', blurb:'A funny story: Ravi must stand perfectly still on wax museum night. Uh-oh!'},
+  {url:'../games/egg-catch.html?from=mina', title:'🥚 Egg Catch (game)', subject:'game', date:'2026-12-28', blurb:'Catch the eggs before they fall. It gets faster!'},
   {url:'2026-12-27.html', title:'The Long Muddy Road', subject:'social', date:'2026-12-27', blurb:'A true story: 10-year-old Dilue has to leave home in the spring of 1836'},
   {url:'2026-12-26.html', title:'Winter Clean-Up Lab', subject:'science', date:'2026-12-26', blurb:'Everything got mixed up! Use magnets, water and strainers to sort the mess'},
   {url:'2026-12-24.html', title:'Winter Bake Shop', subject:'math', date:'2026-12-24', blurb:'Pack muffins, price treats and make change with place value and decimals'},

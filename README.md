@@ -105,3 +105,5 @@ on pages with a bonus round, after `extra_no` / `extra_finish`. Nothing to wire 
 as `friend-name`, with page `game-egg-catch`: one `open` row per visit and one `finish` row per game (`score` = eggs
 caught; level = 1 + eggs/10 rounded down). The log needs a total and takes scores up to 100, so `total` repeats the
 score (at least 1) and 150 eggs logs as page `game-egg-catch#plus-100` with score 50. No name means nothing is sent. `?who=reset` forgets the name.
+The cards on the two lists use `?from=mina` / `?from=beren`: they log as that girl only when no name is saved on the
+device; on a friend's device (`studyFriend` in localStorage) they send nothing. In `mina/pages.js` the game has subject `game`.
