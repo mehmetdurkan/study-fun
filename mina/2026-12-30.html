@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Light Up the Lighthouse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{
+  --bg:#eef5fb; --paper:#ffffff; --ink:#1b2a3a; --muted:#566b80;
+  --accent:#2a6fb0; --accent-ink:#fff; --sun:#ffd34d; --sun-ink:#3a2a00;
+  --good:#1f9d63; --good-bg:#dcf5e8; --bad:#c9432b; --bad-bg:#fde4de; --line:#d3e2ef;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif; color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;
+  padding:max(20px,env(safe-area-inset-top,0px)) 16px 40px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.back{color:var(--muted);font-weight:800;text-decoration:none;font-size:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-size:clamp(28px,6vw,38px);margin:0}
+.stars{font-family:var(--display);font-size:22px;color:var(--muted)}
+.intro{margin:0;color:var(--muted)}
+.trail{display:flex;gap:6px;align-items:center}
+.step{flex:1;height:12px;border-radius:999px;background:var(--line)}
+.step.on{background:var(--sun)} .step.done{background:var(--good)}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.tag{align-self:flex-start;background:var(--sun);color:var(--sun-ink);font-weight:800;font-size:14px;border-radius:999px;padding:2px 12px}
+.q{font-family:var(--display);font-size:23px;font-weight:600;margin:0}
+.scene{font-size:54px;text-align:center;line-height:1.1}
+.opts{display:flex;flex-direction:column;gap:10px}
+button.opt{font:inherit;font-weight:800;text-align:left;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:56px;cursor:pointer}
+button.opt:focus-visible,.next:focus-visible,.send:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+button.opt.right{background:var(--good-bg);border-color:var(--good)}
+button.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.fb{margin:0;font-weight:700;min-height:1.4em}
+.next,.send{font:inherit;font-family:var(--display);font-size:22px;font-weight:700;border:0;border-radius:18px;padding:16px;background:var(--accent);color:var(--accent-ink);text-align:center;text-decoration:none;cursor:pointer}
+.next[hidden]{display:none}
+.ask{font-family:var(--display);font-size:22px;font-weight:600;margin:0}
+.choice{display:flex;flex-direction:column;gap:12px}
+.choice button{font:inherit;font-family:var(--display);font-size:24px;font-weight:700;min-height:64px;border-radius:18px;border:0;cursor:pointer}
+.yes{background:var(--sun);color:var(--sun-ink)}
+.no{background:var(--paper);color:var(--ink);border:2px solid var(--line)!important}
+.choice button:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
+.talk{background:var(--paper);border:2px dashed var(--line);border-radius:18px;padding:16px}
+.talk h2{font-family:var(--display);font-size:20px;margin:0 0 6px}
+.talk p{margin:0}
+.story{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px 20px}
+.story h2{font-family:var(--display);font-size:21px;margin:0 0 8px}
+.story p{margin:0 0 10px}.story p:last-child{margin:0}
+.scene svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-family:var(--body);font-size:16px;font-weight:800;line-height:1.2}
+.tests{width:100%;border-collapse:collapse;font-family:var(--body);font-size:17px;line-height:1.3}
+.tests th,.tests td{border:2px solid var(--line);padding:8px;text-align:left}
+.tests th{background:var(--sun);color:var(--sun-ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Mina's activities</a>
+  <header><h1>💡 Light Up the Lighthouse</h1><span class="stars" id="stars">⭐ 0</span></header>
+  <p class="intro">A storm hit Pebble Point and the lighthouse went dark. Ships are coming! YOU are the fix-it engineer. Solve 5 repair jobs to get the big lamp shining again.</p>
+  <div class="trail" id="trail"></div>
+  <div class="card" id="card"></div>
+  <div class="talk"><h2>💬 Dinner-table question</h2><p>Look at a phone charger cord. Which part is metal, which part is covered, and why? (Just look! Wall outlets are never for experiments.)</p></div>
+</div>
+<script src="../assets/log.js"></script>
+<script src="../assets/more.js"></script>
+<script>
+// circuit picture: the top wire has a gap at the right side when gap=true; item = emoji that bridges it
+const circuit=(o={})=>`<svg viewBox="0 0 240 150"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M95 125H30V35H100"/><path d="M140 35H210V${o.gap||o.item?58:125}"/>${o.gap||o.item?'<path d="M210 102V125"/>':''}<path d="M210 125H145"/></g><rect x="95" y="110" width="50" height="30" rx="5" fill="var(--good)"/><text x="120" y="132" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">+ −</text><circle cx="120" cy="35" r="24" fill="${o.lit?'#ffd34d':'var(--line)'}" stroke="currentColor" stroke-width="4"/><text x="120" y="43" text-anchor="middle" font-size="22">${o.lit?'😀':'😴'}</text>${o.item?`<text x="210" y="91" text-anchor="middle" font-size="32">${o.item}</text>`:''}</svg>`;
+const Q=[
+ {tag:'Job 1: Find the problem',scene:circuit({gap:true}),q:'The battery and the bulb both work. Look closely at the picture. Why is the lamp dark?',
+  o:['The battery is too small to see','There is a gap, so the path is not closed','The bulb is above the battery'],a:1,
+  why:'You found it! Electricity needs a closed path, all the way around with no gaps.'},
+ {tag:'Job 2: Bridge the gap',scene:'🔑➰🪵',q:'You have no more wire! Which thing from the tool drawer could fill the gap and light the lamp?',
+  o:['A steel key','A rubber band','A wooden stick'],a:0,
+  why:'Yes! Steel is a metal, and metals are good conductors. Electricity can travel through the key.'},
+ {tag:'Job 3: Safety check',scene:'🔌🧤',q:'The new wires are copper on the inside and plastic on the outside. What is the plastic for?',
+  o:['It makes the electricity go faster','It stores extra electricity for later','It is an insulator that keeps people safe from the electricity'],a:2,
+  why:'Safe engineer! Electricity does not move easily through plastic, so it stays in the copper.'},
+ {tag:'Job 4: The lamp is on!',scene:circuit({lit:true}),q:'The old bulb glows. After a while, the air around it feels warm. What did the electrical energy change into?',
+  o:['Light energy only','Light energy and thermal energy','Sound energy only'],a:1,
+  why:'Right! The bulb gives off light you can see and thermal energy (heat) you can feel.'},
+ {tag:'Job 5: Soup for the keeper',scene:'🍲🥄',q:'The lighthouse keeper stirs a pot of hot soup. Which spoon will keep her hand the coolest?',
+  o:['A copper spoon','A steel spoon','A wooden spoon'],a:2,
+  why:'Soup is served! Wood is a thermal insulator, so heat moves through it slowly. The ships are safe, too!'}
+];
+const B=[
+ {tag:'Bonus: Flip the switch',scene:'🎚️🌙',q:'It is morning, so the keeper turns the switch OFF. What does the switch do to the circuit?',
+  o:['It uses up the battery','It opens a gap in the path','It turns the wire into plastic'],a:1,
+  why:'Exactly! OFF opens the path and ON closes it again. A switch is a gap you control.'},
+ {tag:'Bonus: Read the test table',scene:'<table class="tests"><tr><th>Object in the gap</th><th>Lamp</th></tr><tr><td>Foil strip</td><td>💡 on</td></tr><tr><td>Eraser</td><td>🌑 off</td></tr><tr><td>Steel nail</td><td>💡 on</td></tr><tr><td>Plastic lid</td><td>🌑 off</td></tr></table>',q:'Look for a pattern in the tests. Which new object would most likely turn the lamp on?',
+  o:['A glass marble','A craft stick','A copper coin'],a:2,
+  why:'Great pattern spotting! The metal objects worked, and copper is a metal.'},
+ {tag:'Bonus: Where next?',scene:'🔋➡️💡➡️❓',q:'Electricity leaves the battery and goes through the lamp. Where must it go next so the lamp stays on?',
+  o:['Back to the battery','Out into the air','Nowhere, it stops in the lamp'],a:0,
+  why:'Yes! It travels in a loop: battery, lamp, and back to the battery.'},
+ {tag:'Bonus: Design a pot',scene:'🍳🔥',q:'Design the best cooking pot. The bottom should heat up quickly, and the handle should stay cool. What do you choose?',
+  o:['Wooden bottom, metal handle','Metal bottom, wooden handle','Metal bottom, metal handle'],a:1,
+  why:'Smart design! Metal conducts heat to the food, and wood insulates your hand.'},
+ {tag:'Bonus: Three lamps',scene:`<div class="three"><div>A${circuit({gap:true})}empty gap</div><div>B${circuit({item:'🪵'})}wood</div><div>C${circuit({item:'🔑'})}steel key</div></div>`,q:'Each circuit has a good battery and a good bulb. Which lamp will wake up and shine?',
+  o:['Lamp A','Lamp B','Lamp C'],a:2,
+  why:'Master engineer! Only C has a closed path made of conductors all the way around.'}
+];
+let round='main',list=Q,i=0,score=0,mainScore=0;
+const card=document.getElementById('card'),trail=document.getElementById('trail'),stars=document.getElementById('stars');
+function drawTrail(){trail.innerHTML=list.map((_,k)=>`<span class="step ${k<i?'done':k===i?'on':''}"></span>`).join('')+'<span aria-hidden="true">🏁</span>'}
+function smsHref(t){t=encodeURIComponent(t);const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);return ios?`sms:&body=${t}`:`sms:?&body=${t}`}
+function log(e,s,t){if(window.studyLog)studyLog(e,s,t)}
+function sendBtn(text){return `<a class="send" href="${smsHref(text)}">Send Dad my score</a>`}
+function mainEnd(){
+  mainScore=score;log('finish',score,Q.length);
+  try{localStorage.setItem('lighthouseBest',Math.max(score,+localStorage.getItem('lighthouseBest')||0))}catch(e){}
+  card.innerHTML=`<span class="tag">Lamp fixed!</span><p class="q">You got ${score} of ${Q.length} stars! ${score>=4?'🌟 Super engineer!':'💪 Nice fixing!'}</p><p class="ask">Want 5 bonus questions?</p><div class="choice"><button class="yes" id="yes">Yes, more! 🚀</button><button class="no" id="no">I'm done</button></div>`;
+  document.getElementById('yes').onclick=()=>{log('extra_yes');round='bonus';list=B;i=0;score=0;stars.textContent='⭐ 0';show()};
+  document.getElementById('no').onclick=()=>{log('extra_no');
+    card.innerHTML=`<span class="tag">All done!</span><p class="q">You got ${mainScore} of ${Q.length} stars! Great science today 💡</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} stars on Light Up the Lighthouse 🎉`)};
+  document.getElementById('yes').focus();
+}
+function bonusEnd(){
+  log('extra_finish',score,B.length);
+  card.innerHTML=`<span class="tag">Bonus done!</span><p class="q">Bonus round: ${score} of ${B.length} stars! ${score>=4?'🏆 Master engineer!':'🔧 Way to keep going!'}</p><p class="intro">Main round: ${mainScore} of ${Q.length}</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} on Light Up the Lighthouse and ${score}/${B.length} on the bonus round 🎉`);
+}
+function show(){
+  drawTrail();
+  if(i>=list.length){return round==='main'?mainEnd():bonusEnd()}
+  const x=list[i];
+  card.innerHTML=`<span class="tag">${x.tag}</span><div class="scene" aria-hidden="true">${x.scene}</div><p class="q">${x.q}</p><div class="opts">${x.o.map((t,k)=>`<button class="opt" data-k="${k}">${t}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><button class="next" id="next" hidden>Next ➜</button>`;
+  let done=false,first=true;
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(done)return;const k=+b.dataset.k;
+    if(k===x.a){done=true;b.classList.add('right');if(first){score++;stars.textContent='⭐ '+score}
+      document.getElementById('fb').textContent=x.why;const n=document.getElementById('next');n.hidden=false;n.focus()}
+    else{first=false;b.classList.add('wrong');b.disabled=true;document.getElementById('fb').textContent='Hmm, not quite. Try another one!'}
+  });
+  document.getElementById('next').onclick=()=>{i++;show()};
+}
+show();
+</script>
+</body>
+</html>
