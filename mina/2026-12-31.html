@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>New Year's Flag Parade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{
+  --bg:#eef5fb; --paper:#ffffff; --ink:#1b2a3a; --muted:#566b80;
+  --accent:#2a6fb0; --accent-ink:#fff; --sun:#ffd34d; --sun-ink:#3a2a00;
+  --good:#1f9d63; --good-bg:#dcf5e8; --bad:#c9432b; --bad-bg:#fde4de; --line:#d3e2ef;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif; color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;
+  padding:max(20px,env(safe-area-inset-top,0px)) 16px 40px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.back{color:var(--muted);font-weight:800;text-decoration:none;font-size:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-size:clamp(28px,6vw,38px);margin:0}
+.stars{font-family:var(--display);font-size:22px;color:var(--muted)}
+.intro{margin:0;color:var(--muted)}
+.trail{display:flex;gap:6px;align-items:center}
+.step{flex:1;height:12px;border-radius:999px;background:var(--line)}
+.step.on{background:var(--sun)} .step.done{background:var(--good)}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.tag{align-self:flex-start;background:var(--sun);color:var(--sun-ink);font-weight:800;font-size:14px;border-radius:999px;padding:2px 12px}
+.q{font-family:var(--display);font-size:23px;font-weight:600;margin:0}
+.scene{font-size:54px;text-align:center;line-height:1.1}
+.opts{display:flex;flex-direction:column;gap:10px}
+button.opt{font:inherit;font-weight:800;text-align:left;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:56px;cursor:pointer}
+button.opt:focus-visible,.next:focus-visible,.send:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+button.opt.right{background:var(--good-bg);border-color:var(--good)}
+button.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.fb{margin:0;font-weight:700;min-height:1.4em}
+.next,.send{font:inherit;font-family:var(--display);font-size:22px;font-weight:700;border:0;border-radius:18px;padding:16px;background:var(--accent);color:var(--accent-ink);text-align:center;text-decoration:none;cursor:pointer}
+.next[hidden]{display:none}
+.ask{font-family:var(--display);font-size:22px;font-weight:600;margin:0}
+.choice{display:flex;flex-direction:column;gap:12px}
+.choice button{font:inherit;font-family:var(--display);font-size:24px;font-weight:700;min-height:64px;border-radius:18px;border:0;cursor:pointer}
+.yes{background:var(--sun);color:var(--sun-ink)}
+.no{background:var(--paper);color:var(--ink);border:2px solid var(--line)!important}
+.choice button:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
+.talk{background:var(--paper);border:2px dashed var(--line);border-radius:18px;padding:16px}
+.talk h2{font-family:var(--display);font-size:20px;margin:0 0 6px}
+.talk p{margin:0}
+.story{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px 20px}
+.story h2{font-family:var(--display);font-size:21px;margin:0 0 8px}
+.story p{margin:0 0 10px}.story p:last-child{margin:0}
+.scene svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-family:var(--body);font-size:16px;font-weight:800;line-height:1.2}
+.tests{width:100%;border-collapse:collapse;font-family:var(--body);font-size:17px;line-height:1.3}
+.tests th,.tests td{border:2px solid var(--line);padding:8px;text-align:left}
+.tests th{background:var(--sun);color:var(--sun-ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Mina's activities</a>
+  <header><h1>🎉 New Year's Flag Parade</h1><span class="stars" id="stars">⭐ 0</span></header>
+  <p class="intro">It is almost New Year! The town parade has six flags, one for each country whose flag flew over Texas. YOU are the parade captain. Keep the floats in order!</p>
+  <div class="story"><h2>📋 Your parade list</h2><table class="tests"><tr><th>Flag</th><th>Years over Texas</th></tr><tr><td>Spain</td><td>1519–1685 and 1690–1821</td></tr><tr><td>France</td><td>1685–1690</td></tr><tr><td>Mexico</td><td>1821–1836</td></tr><tr><td>Republic of Texas</td><td>1836–1845</td></tr><tr><td>United States</td><td>1845–1861 and 1865–today</td></tr><tr><td>Confederate States</td><td>1861–1865</td></tr></table></div>
+  <div class="trail" id="trail"></div>
+  <div class="card" id="card"></div>
+  <div class="talk"><h2>💬 Dinner-table question</h2><p>If your family had its own flag for the new year, what colors and pictures would be on it? What would each one mean?</p></div>
+</div>
+<script src="../assets/log.js"></script>
+<script src="../assets/more.js"></script>
+<script>
+const flag='<svg viewBox="0 0 240 160" style="max-width:220px"><rect width="240" height="160" fill="#fff"/><rect x="80" y="80" width="160" height="80" fill="#bf0a30"/><rect width="80" height="160" fill="#00285e"/><path fill="#fff" d="M40 50l7 21.5h22.500l-18.200 13.200 7 21.500-18.300-13.300-18.300 13.300 7-21.500-18.200-13.200h22.500z"/><rect x="1" y="1" width="238" height="158" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const Q=[
+ {tag:'Float 1: Read the list',scene:'📋🔎',q:'Three floats are waiting: Spain, France and Mexico. Use your parade list. Which of these three flags flew over Texas for the shortest time?',
+  o:['Spain','Mexico','France'],a:2,
+  why:'Sharp eyes! France had only about 5 years, from 1685 to 1690.'},
+ {tag:'Float 2: Time to switch',scene:'🎺🔔',q:'In 1821 the flag of Spain came down and the flag of Mexico went up. What made this change happen?',
+  o:['Mexico won its independence from Spain','France sold Texas to Mexico','Settlers won the Battle of the Alamo'],a:0,
+  why:'Yes! Mexico became its own country in 1821, and Texas was part of it.'},
+ {tag:'Float 3: One big star',scene:flag,q:'Long ago, this flag stood for a whole country, the Republic of Texas. What does the very same flag stand for today?',
+  o:['The city of Austin','The state of Texas','The Texas Rangers only'],a:1,
+  why:'Right! The country became a state and kept its Lone Star Flag.'},
+ {tag:'Float 4: Who is next?',scene:'🚚❓',q:'On December 29, 1845, Texas became the 28th state. Which float should roll right behind the Republic of Texas float?',
+  o:['The United States','Mexico','Spain'],a:0,
+  why:'Perfect order! When Texas became a state, the flag of the United States went up.'},
+ {tag:'Float 5: Fix the mix-up',scene:'🔀📜',q:'Oh no, three signs fell off the last float! Which order puts them back from earliest to latest?',
+  o:['Texas becomes a state → Battle of San Jacinto → Mexico wins independence','Battle of San Jacinto → Mexico wins independence → Texas becomes a state','Mexico wins independence → Battle of San Jacinto → Texas becomes a state'],a:2,
+  why:'Parade saved! 1821, then 1836, then 1845. Happy New Year, captain!'}
+];
+const B=[
+ {tag:'Bonus: Countdown',scene:'🗓️🎆',q:'Texas became a state on December 29, 1845. How many days later was New Year\'s Day, January 1, 1846?',
+  o:['1 day','3 days','10 days'],a:1,
+  why:'Yes! December 30, December 31, January 1. What a way to start a new year!'},
+ {tag:'Bonus: A star in the sky',scene:'🗼⭐',q:'Near Houston stands a very tall tower with a giant star on top, the San Jacinto Monument. What does it help people remember?',
+  o:['The day Austin became the capital','The first railroad in Texas','The battle that won independence for Texas'],a:2,
+  why:'Right! It stands where the Texian army won on April 21, 1836.'},
+ {tag:'Bonus: Roller coaster history',scene:'🎢🚩',q:'The first Six Flags theme park opened in Texas in 1961. Where did its name come from?',
+  o:['The six countries whose flags flew over Texas','The six tallest rides in the park','The six biggest cities in Texas'],a:0,
+  why:'You got it! Its full name is Six Flags Over Texas, just like your parade.'},
+ {tag:'Bonus: Seen it twice',scene:'🔁📋',q:'On your parade list, the United States has two sets of years. What does that tell you?',
+  o:['Texas has two state flags','Texas left the United States for a while and later came back','Somebody counted the years wrong'],a:1,
+  why:'Great list reading! Texas left in 1861, at the start of the Civil War, and came back after the war.'},
+ {tag:'Bonus: Famous last words',scene:'🎙️🚩',q:'In February 1846, Anson Jones gave a speech while the Lone Star Flag was lowered. He said, "The Republic of Texas is no more." What did he mean?',
+  o:['Everyone had to move away from Texas','Texas belonged to Mexico again','Texas was not its own country now, because it was a U.S. state'],a:2,
+  why:'Master captain! It was a goodbye to the country and a hello to the state.'}
+];
+let round='main',list=Q,i=0,score=0,mainScore=0;
+const card=document.getElementById('card'),trail=document.getElementById('trail'),stars=document.getElementById('stars');
+function drawTrail(){trail.innerHTML=list.map((_,k)=>`<span class="step ${k<i?'done':k===i?'on':''}"></span>`).join('')+'<span aria-hidden="true">🏁</span>'}
+function smsHref(t){t=encodeURIComponent(t);const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);return ios?`sms:&body=${t}`:`sms:?&body=${t}`}
+function log(e,s,t){if(window.studyLog)studyLog(e,s,t)}
+function sendBtn(text){return `<a class="send" href="${smsHref(text)}">Send Dad my score</a>`}
+function mainEnd(){
+  mainScore=score;log('finish',score,Q.length);
+  try{localStorage.setItem('flagParadeBest',Math.max(score,+localStorage.getItem('flagParadeBest')||0))}catch(e){}
+  card.innerHTML=`<span class="tag">Parade done!</span><p class="q">You got ${score} of ${Q.length} stars! ${score>=4?'🌟 Super captain!':'💪 Nice marching!'}</p><p class="ask">Want 5 bonus questions?</p><div class="choice"><button class="yes" id="yes">Yes, more! 🚀</button><button class="no" id="no">I'm done</button></div>`;
+  document.getElementById('yes').onclick=()=>{log('extra_yes');round='bonus';list=B;i=0;score=0;stars.textContent='⭐ 0';show()};
+  document.getElementById('no').onclick=()=>{log('extra_no');
+    card.innerHTML=`<span class="tag">All done!</span><p class="q">You got ${mainScore} of ${Q.length} stars! Happy New Year 🎉</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} stars on the Flag Parade 🎉`)};
+  document.getElementById('yes').focus();
+}
+function bonusEnd(){
+  log('extra_finish',score,B.length);
+  card.innerHTML=`<span class="tag">Bonus done!</span><p class="q">Bonus round: ${score} of ${B.length} stars! ${score>=4?'🏆 Parade master!':'🥁 Way to keep going!'}</p><p class="intro">Main round: ${mainScore} of ${Q.length}</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} on the Flag Parade and ${score}/${B.length} on the bonus round 🎉`);
+}
+function show(){
+  drawTrail();
+  if(i>=list.length){return round==='main'?mainEnd():bonusEnd()}
+  const x=list[i];
+  card.innerHTML=`<span class="tag">${x.tag}</span><div class="scene" aria-hidden="true">${x.scene}</div><p class="q">${x.q}</p><div class="opts">${x.o.map((t,k)=>`<button class="opt" data-k="${k}">${t}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><button class="next" id="next" hidden>Next ➜</button>`;
+  let done=false,first=true;
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(done)return;const k=+b.dataset.k;
+    if(k===x.a){done=true;b.classList.add('right');if(first){score++;stars.textContent='⭐ '+score}
+      document.getElementById('fb').textContent=x.why;const n=document.getElementById('next');n.hidden=false;n.focus()}
+    else{first=false;b.classList.add('wrong');b.disabled=true;document.getElementById('fb').textContent='Hmm, not quite. Try another one!'}
+  });
+  document.getElementById('next').onclick=()=>{i++;show()};
+}
+show();
+</script>
+</body>
+</html>
