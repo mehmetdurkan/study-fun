@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Clock Who Said No</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{
+  --bg:#eef5fb; --paper:#ffffff; --ink:#1b2a3a; --muted:#566b80;
+  --accent:#2a6fb0; --accent-ink:#fff; --sun:#ffd34d; --sun-ink:#3a2a00;
+  --good:#1f9d63; --good-bg:#dcf5e8; --bad:#c9432b; --bad-bg:#fde4de; --line:#d3e2ef;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif; color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1822; --paper:#182433; --ink:#e8f1fa; --muted:#a3b6c9;
+  --accent:#6fb4ff; --accent-ink:#0f1822; --sun:#e8c043; --sun-ink:#221a00;
+  --good:#4fd093; --good-bg:#173a2a; --bad:#ff8a73; --bad-bg:#432019; --line:#2c3d50; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;
+  padding:max(20px,env(safe-area-inset-top,0px)) 16px 40px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.back{color:var(--muted);font-weight:800;text-decoration:none;font-size:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-size:clamp(28px,6vw,38px);margin:0}
+.stars{font-family:var(--display);font-size:22px;color:var(--muted)}
+.intro{margin:0;color:var(--muted)}
+.trail{display:flex;gap:6px;align-items:center}
+.step{flex:1;height:12px;border-radius:999px;background:var(--line)}
+.step.on{background:var(--sun)} .step.done{background:var(--good)}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.tag{align-self:flex-start;background:var(--sun);color:var(--sun-ink);font-weight:800;font-size:14px;border-radius:999px;padding:2px 12px}
+.q{font-family:var(--display);font-size:23px;font-weight:600;margin:0}
+.scene{font-size:54px;text-align:center;line-height:1.1}
+.opts{display:flex;flex-direction:column;gap:10px}
+button.opt{font:inherit;font-weight:800;text-align:left;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:56px;cursor:pointer}
+button.opt:focus-visible,.next:focus-visible,.send:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+button.opt.right{background:var(--good-bg);border-color:var(--good)}
+button.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.fb{margin:0;font-weight:700;min-height:1.4em}
+.next,.send{font:inherit;font-family:var(--display);font-size:22px;font-weight:700;border:0;border-radius:18px;padding:16px;background:var(--accent);color:var(--accent-ink);text-align:center;text-decoration:none;cursor:pointer}
+.next[hidden]{display:none}
+.ask{font-family:var(--display);font-size:22px;font-weight:600;margin:0}
+.choice{display:flex;flex-direction:column;gap:12px}
+.choice button{font:inherit;font-family:var(--display);font-size:24px;font-weight:700;min-height:64px;border-radius:18px;border:0;cursor:pointer}
+.yes{background:var(--sun);color:var(--sun-ink)}
+.no{background:var(--paper);color:var(--ink);border:2px solid var(--line)!important}
+.choice button:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
+.talk{background:var(--paper);border:2px dashed var(--line);border-radius:18px;padding:16px}
+.talk h2{font-family:var(--display);font-size:20px;margin:0 0 6px}
+.talk p{margin:0}
+.story{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px 20px}
+.story h2{font-family:var(--display);font-size:21px;margin:0 0 8px}
+.story p{margin:0 0 10px}.story p:last-child{margin:0}
+.scene svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-family:var(--body);font-size:16px;font-weight:800;line-height:1.2}
+.tests{width:100%;border-collapse:collapse;font-family:var(--body);font-size:17px;line-height:1.3}
+.tests th,.tests td{border:2px solid var(--line);padding:8px;text-align:left}
+.tests th{background:var(--sun);color:var(--sun-ink)}
+.play p{margin:0 0 9px}
+.play b{letter-spacing:.02em}
+.play i{color:var(--muted)}
+.play h3{font-family:var(--display);font-size:18px;margin:14px 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Mina's activities</a>
+  <header><h1>🕛 The Clock Who Said No</h1><span class="stars" id="stars">⭐ 0</span></header>
+  <p class="intro">Today you get a play! Read it out loud, and use a different voice for each character. Then help the director get the show ready.</p>
+  <div class="story play"><h2>🎭 The play</h2>
+  <p><b>Characters:</b> NELL, age ten. GRANDPA GUS, who takes care of the town clock. TOCK, the clock.</p>
+  <p><b>Setting:</b> The top of a clock tower on New Year's Eve, 11:50 p.m.</p>
+  <h3>Scene 1</h3>
+  <p><i>(The clock's hands are stuck. GRANDPA GUS taps them with a tiny hammer.)</i></p>
+  <p><b>GRANDPA GUS:</b> Ten minutes until midnight, and this clock won't budge!</p>
+  <p><b>NELL</b> <i>(whispering)</i><b>:</b> Grandpa, I think it is shivering.</p>
+  <p><b>TOCK:</b> No! I will not ring twelve. When I do, this good old year will be gone, and I will miss it.</p>
+  <p><b>GRANDPA GUS</b> <i>(dropping his hammer)</i><b>:</b> Jumping jelly beans! It talks!</p>
+  <h3>Scene 2</h3>
+  <p><i>(Nine minutes later. NELL sits beside the clock with her scrapbook open.)</i></p>
+  <p><b>NELL:</b> Look, Tock. This is our summer picnic. It ended, but I can still smile about it.</p>
+  <p><b>TOCK</b> <i>(slowly)</i><b>:</b> So the old year does not disappear when I ring?</p>
+  <p><b>NELL:</b> No. We just turn to a clean page.</p>
+  <p><i>(The hands creak forward. BONG! Twelve bells ring. People cheer in the street below.)</i></p>
+  <p><b>TOCK</b> <i>(proudly)</i><b>:</b> Happy New Year! Now, who brought cake?</p></div>
+  <div class="trail" id="trail"></div>
+  <div class="card" id="card"></div>
+  <div class="talk"><h2>💬 Dinner-table question</h2><p>Pick parts and act out the play together. What is one memory from last year that you would put in the scrapbook?</p></div>
+</div>
+<script src="../assets/log.js"></script>
+<script src="../assets/more.js"></script>
+<script>
+const Q=[
+ {tag:'Job 1: Hand out the parts',scene:'🎭📄',q:'Your actors want to know which lines are theirs. What in the script shows who is speaking?',
+  o:['The words inside the parentheses','The scene numbers','The name in capital letters before each line'],a:2,
+  why:'Yes! That name is called a character tag. It tells each actor when to talk.'},
+ {tag:'Job 2: Coach an actor',scene:'🤫👧',q:'In Scene 1, the word (whispering) comes right after the name NELL. What should the actor do with it?',
+  o:['Say the line in a very quiet voice','Say the word "whispering" out loud','Leave the stage'],a:0,
+  why:'Great coaching! It is a stage direction. Actors do it, but they never read it out loud.'},
+ {tag:'Job 3: Know the problem',scene:'🕛🙅',q:'The actor who plays Tock asks, "Why do I refuse to ring twelve?" What is the best answer?',
+  o:['Grandpa Gus hit you too hard with the hammer','You do not want to lose the old year','You do not know how to count to twelve'],a:1,
+  why:'Right! Tock says the good old year will be gone, and that Tock will miss it.'},
+ {tag:'Job 4: Change the scene',scene:'🎬⏱️',q:'The curtain closes and opens again for Scene 2. What is different now?',
+  o:['Nine minutes have passed, and Nell has her scrapbook','It is the next morning, and the tower is empty','Everyone has moved down to the street'],a:0,
+  why:'Sharp director! A new scene can show a new time or a new place. Here the time changed.'},
+ {tag:'Job 5: The big change',scene:'😟➡️😄',q:'At first Tock says no. At the end Tock rings proudly. What causes this change?',
+  o:['Grandpa Gus fixes the hands with his tiny hammer','The people in the street bring Tock a cake','Nell shows that happy memories stay, even after something ends'],a:2,
+  why:'Bravo! Nell uses her picnic picture to help Tock understand.'}
+];
+const B=[
+ {tag:'Bonus: Hidden meaning',scene:'📖✨',q:'Nell says, "We just turn to a clean page." She is not really talking about paper. What does she mean?',
+  o:['The scrapbook is too messy','Everyone gets a fresh start','It is time to do homework'],a:1,
+  why:'Yes! A clean page is a picture in words for a new beginning.'},
+ {tag:'Bonus: A clock with feelings',scene:'🕰️💬',q:'Tock shivers, talks and misses the old year. What do we call it when a writer makes an object act like a person?',
+  o:['Personification','A fact','A rhyme'],a:0,
+  why:'You got it! Look inside the word and you can spot "person."'},
+ {tag:'Bonus: Write a stage direction',scene:'✏️🎭',q:'Nell\'s line "Look, Tock. This is our summer picnic" has no stage direction. Which one fits her best?',
+  o:['(stomping away)','(yawning and closing the book)','(pointing to a photo)'],a:2,
+  why:'Perfect! She says "Look," so pointing to a photo makes sense.'},
+ {tag:'Bonus: The best moment',scene:'🔔📈',q:'The climax is the most exciting point, when the problem gets solved. Which moment is the climax of this play?',
+  o:['Grandpa Gus taps the hands','The hands creak forward and twelve bells ring','Tock asks about cake'],a:1,
+  why:'BONG! That is when we find out Tock will ring after all.'},
+ {tag:'Bonus: Make the poster',scene:'🖼️🌟',q:'The theater needs a poster with the lesson of the play on it. Which sentence should you print?',
+  o:['Never touch a clock with a hammer','Cake tastes better at midnight','You can keep your memories and still enjoy something new'],a:2,
+  why:'Standing ovation! That is the theme, the big idea the play leaves with you.'}
+];
+let round='main',list=Q,i=0,score=0,mainScore=0;
+const card=document.getElementById('card'),trail=document.getElementById('trail'),stars=document.getElementById('stars');
+function drawTrail(){trail.innerHTML=list.map((_,k)=>`<span class="step ${k<i?'done':k===i?'on':''}"></span>`).join('')+'<span aria-hidden="true">🏁</span>'}
+function smsHref(t){t=encodeURIComponent(t);const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);return ios?`sms:&body=${t}`:`sms:?&body=${t}`}
+function log(e,s,t){if(window.studyLog)studyLog(e,s,t)}
+function sendBtn(text){return `<a class="send" href="${smsHref(text)}">Send Dad my score</a>`}
+function mainEnd(){
+  mainScore=score;log('finish',score,Q.length);
+  try{localStorage.setItem('clockPlayBest',Math.max(score,+localStorage.getItem('clockPlayBest')||0))}catch(e){}
+  card.innerHTML=`<span class="tag">Show ready!</span><p class="q">You got ${score} of ${Q.length} stars! ${score>=4?'🌟 Super director!':'💪 Nice directing!'}</p><p class="ask">Want 5 bonus questions?</p><div class="choice"><button class="yes" id="yes">Yes, more! 🚀</button><button class="no" id="no">I'm done</button></div>`;
+  document.getElementById('yes').onclick=()=>{log('extra_yes');round='bonus';list=B;i=0;score=0;stars.textContent='⭐ 0';show()};
+  document.getElementById('no').onclick=()=>{log('extra_no');
+    card.innerHTML=`<span class="tag">All done!</span><p class="q">You got ${mainScore} of ${Q.length} stars! Take a bow 🎭</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} stars on The Clock Who Said No 🕛`)};
+  document.getElementById('yes').focus();
+}
+function bonusEnd(){
+  log('extra_finish',score,B.length);
+  card.innerHTML=`<span class="tag">Bonus done!</span><p class="q">Bonus round: ${score} of ${B.length} stars! ${score>=4?'🏆 Star of the show!':'👏 Way to keep going!'}</p><p class="intro">Main round: ${mainScore} of ${Q.length}</p>`+sendBtn(`Mina here! I got ${mainScore}/${Q.length} on The Clock Who Said No and ${score}/${B.length} on the bonus round 🕛`);
+}
+function show(){
+  drawTrail();
+  if(i>=list.length){return round==='main'?mainEnd():bonusEnd()}
+  const x=list[i];
+  card.innerHTML=`<span class="tag">${x.tag}</span><div class="scene" aria-hidden="true">${x.scene}</div><p class="q">${x.q}</p><div class="opts">${x.o.map((t,k)=>`<button class="opt" data-k="${k}">${t}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><button class="next" id="next" hidden>Next ➜</button>`;
+  let done=false,first=true;
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(done)return;const k=+b.dataset.k;
+    if(k===x.a){done=true;b.classList.add('right');if(first){score++;stars.textContent='⭐ '+score}
+      document.getElementById('fb').textContent=x.why;const n=document.getElementById('next');n.hidden=false;n.focus()}
+    else{first=false;b.classList.add('wrong');b.disabled=true;document.getElementById('fb').textContent='Hmm, not quite. Try another one!'}
+  });
+  document.getElementById('next').onclick=()=>{i++;show()};
+}
+show();
+</script>
+</body>
+</html>

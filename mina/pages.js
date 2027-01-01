@@ -6,6 +6,7 @@
 //   date:    the day the page went live, Central time, "YYYY-MM-DD"
 //   blurb:   one short line (optional)
 window.MINA_PAGES = [
+  {url:'2027-01-01.html', title:'The Clock Who Said No', subject:'reading', date:'2027-01-01', blurb:'A mini play! The town clock will not ring in the new year. Can you direct the show?'},
   {url:'2026-12-31.html', title:"New Year's Flag Parade", subject:'social', date:'2026-12-31', blurb:'Be the parade captain and line up the six flags that flew over Texas'},
   {url:'2026-12-30.html', title:'Light Up the Lighthouse', subject:'science', date:'2026-12-30', blurb:'The lighthouse went dark! Fix the circuit before the ships arrive'},
   {url:'2026-12-29.html', title:'Sled Dogs of Planet Frost', subject:'math', date:'2026-12-29', blurb:'Be the trail navigator: add and subtract big numbers to reach Ice Village'},
