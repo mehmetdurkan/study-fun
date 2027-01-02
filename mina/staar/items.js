@@ -318,5 +318,48 @@ window.STAAR_ITEMS = [
 {id:'m0108', date:'2027-01-08', subject:'math', teks:'4.7E', level:'challenge', type:'entry',
  q:'A right angle is split into two smaller angles. One of the smaller angles measures 35 degrees. How many degrees is the other angle? Type your answer.',
  a:'55',
- why:'A right angle measures 90 degrees. 90 - 35 = 55, so the other angle is 55 degrees.'}
+ why:'A right angle measures 90 degrees. 90 - 35 = 55, so the other angle is 55 degrees.'},
+
+{id:'r0109', date:'2027-01-09', subject:'reading', teks:'4.9B', level:'easy', type:'mc',
+ title:'First Frost',
+ passage:'The frost is a painter who works in the night,\nBrushing each window with feathers of white.\nBy breakfast the sun tiptoes over the hill\nAnd wipes off the pictures that gleamed on the sill.',
+ q:'Why does the poet call the frost a painter?',
+ o:['To show that frost comes in many colors','To show that frost leaves pretty designs on the windows','To explain how to paint a window','To tell about an artist who works late'], a:1,
+ why:'This is a metaphor. Frost makes feathery white patterns on the glass, just like an artist making pictures.'},
+
+{id:'m0110', date:'2027-01-10', subject:'math', teks:'4.3F', level:'challenge', type:'mc',
+ q:'Rosa ran 5/12 of a mile before lunch and 6/12 of a mile after lunch. Which is the BEST estimate of how far she ran in all?',
+ o:['About 0 miles','About 1/2 mile','About 1 mile','About 2 miles'], a:2,
+ why:'5/12 is close to 1/2, and 6/12 is exactly 1/2. Two halves make 1, so she ran about 1 mile.'},
+
+{id:'r0111', date:'2027-01-11', subject:'reading', teks:'4.3D', level:'easy', type:'mc',
+ q:'Read the sentence: "The knight road his horse along the narrow path." Which word is the wrong homophone?',
+ o:['knight','road','horse','path'], a:1,
+ why:'A road is a street. The word for sitting on a moving horse is "rode." They sound the same but have different meanings.'},
+
+{id:'m0112', date:'2027-01-12', subject:'math', teks:'4.8B', level:'challenge', type:'entry',
+ q:'A cooler holds 3 gallons of lemonade. There are 4 quarts in 1 gallon and 4 cups in 1 quart. How many cups of lemonade does the cooler hold? Type your answer.',
+ a:'48',
+ why:'3 gallons × 4 = 12 quarts. Then 12 quarts × 4 = 48 cups.'},
+
+{id:'r0113', date:'2027-01-13', subject:'reading', teks:'4.9E', level:'challenge', type:'ab',
+ title:'A Garden for Our School',
+ passage:'Our school should plant a vegetable garden. Students who grow vegetables are more willing to taste them. A garden also gives science classes a place to study insects and soil. Best of all, the extra food could help families in our town.',
+ parts:[
+  {q:'What is the author\'s claim?',
+   o:['Insects live in soil.','The school should plant a vegetable garden.','Vegetables are hard to grow.','Science class should be longer.'], a:1},
+  {q:'Which sentence gives a reason that supports the claim?',
+   o:['Gardens need sun and water.','Some students bring lunch from home.','Students who grow vegetables are more willing to taste them.','Our school should plant a vegetable garden.'], a:2}
+ ],
+ why:'The claim is what the author wants you to believe or do. Being more willing to taste vegetables is one reason the author gives.'},
+
+{id:'m0114', date:'2027-01-14', subject:'math', teks:'4.9B', level:'challenge', type:'multi',
+ q:'A frequency table shows how long students read last night. 10 minutes: 3 students. 20 minutes: 5 students. 30 minutes: 4 students. Which TWO statements are true? Select TWO correct answers.',
+ o:['12 students are in the table','More students read for 30 minutes than for 20 minutes','9 students read for 20 minutes or longer','5 students read for 30 minutes','Only 3 students read for more than 10 minutes'], a:[0,2],
+ why:'3 + 5 + 4 = 12 students in all. The 20-minute and 30-minute groups together have 5 + 4 = 9 students.'},
+
+{id:'r0115', date:'2027-01-15', subject:'reading', teks:'4.11C', level:'easy', type:'mc',
+ q:'Which sentence BEST combines these ideas? "Maya packed her lunch. Maya packed a book. She did it before the trip."',
+ o:['Maya packed her lunch, Maya packed a book before the trip.','Before the trip, Maya packed her lunch and a book.','Maya packed before the trip her lunch and she packed a book too.','Packed her lunch and a book before the trip.'], a:1,
+ why:'It joins all three ideas without repeating words, and it is a complete sentence. The first choice is a run-on, and the last one has no subject.'}
 ];
